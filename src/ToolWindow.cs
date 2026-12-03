@@ -81,24 +81,30 @@ namespace AntigravityHansManager
     {
         public int CornerRadius { get; set; }
         public Color CardBackColor { get; set; }
+        public Color CardBottomColor { get; set; }
         public Color BorderColor { get; set; }
+        public Color TopHighlightColor { get; set; }
+        public Color AccentColor { get; set; }
 
         public M3Card()
         {
-            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             DoubleBuffered = true;
-            CornerRadius = 10;
-            CardBackColor = Color.FromArgb(25, 26, 30);
-            BorderColor = Color.FromArgb(42, 44, 50);
-            BackColor = Color.FromArgb(16, 17, 20);
+            CornerRadius = 12;
+            CardBackColor = Color.FromArgb(22, 25, 33);
+            CardBottomColor = Color.FromArgb(18, 20, 27);
+            BorderColor = Color.FromArgb(44, 50, 64);
+            TopHighlightColor = Color.FromArgb(62, 70, 88);
+            AccentColor = Color.Transparent;
+            BackColor = Color.FromArgb(11, 13, 18);
         }
 
         protected override void OnControlAdded(ControlEventArgs e)
         {
             base.OnControlAdded(e);
-            if (e.Control != null && !(e.Control is M3Button) && !(e.Control is M3PillBadge) && !(e.Control is TextBox) && !(e.Control is ListView))
+            if (e.Control != null && (e.Control is Label))
             {
-                e.Control.BackColor = CardBackColor;
+                e.Control.BackColor = Color.Transparent;
             }
         }
 
@@ -115,18 +121,64 @@ namespace AntigravityHansManager
                 {
                     if (path != null)
                     {
-                        using (SolidBrush brush = new SolidBrush(CardBackColor))
+                        using (LinearGradientBrush lgb = new LinearGradientBrush(rect, CardBackColor, CardBottomColor, LinearGradientMode.Vertical))
                         {
-                            g.FillPath(brush, path);
+                            g.FillPath(lgb, path);
                         }
                         using (Pen pen = new Pen(BorderColor, 1f))
                         {
                             g.DrawPath(pen, path);
                         }
+                        if (TopHighlightColor != Color.Transparent)
+                        {
+                            using (Pen hiPen = new Pen(Color.FromArgb(85, TopHighlightColor), 1f))
+                            {
+                                g.DrawLine(hiPen, CornerRadius, 1, Width - 1 - CornerRadius, 1);
+                            }
+                        }
+                        if (AccentColor != Color.Transparent)
+                        {
+                            int barHeight = Math.Max(16, Height - 28);
+                            int barY = (Height - barHeight) / 2;
+                            Rectangle barRect = new Rectangle(2, barY, 3, barHeight);
+                            using (GraphicsPath barPath = CreateRoundedRectanglePath(barRect, 2))
+                            {
+                                if (barPath != null)
+                                {
+                                    using (SolidBrush ab = new SolidBrush(AccentColor))
+                                    {
+                                        g.FillPath(ab, barPath);
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
             catch {}
+        }
+
+        public static void PaintAlignedHostBackground(Control ctrl, Graphics g)
+        {
+            if (ctrl == null || g == null) return;
+            Control parent = ctrl.Parent;
+            if (parent is M3Card)
+            {
+                M3Card card = (M3Card)parent;
+                Rectangle gradRect = new Rectangle(-ctrl.Left, -ctrl.Top, Math.Max(card.Width - 1, 1), Math.Max(card.Height - 1, 1));
+                using (LinearGradientBrush bg = new LinearGradientBrush(gradRect, card.CardBackColor, card.CardBottomColor, LinearGradientMode.Vertical))
+                {
+                    g.FillRectangle(bg, 0, 0, ctrl.Width, ctrl.Height);
+                }
+            }
+            else
+            {
+                Color c = (parent != null && parent.BackColor != Color.Transparent) ? parent.BackColor : Color.FromArgb(11, 13, 18);
+                using (SolidBrush sb = new SolidBrush(c))
+                {
+                    g.FillRectangle(sb, 0, 0, ctrl.Width, ctrl.Height);
+                }
+            }
         }
 
         public static GraphicsPath CreateRoundedRectanglePath(Rectangle rect, int radius)
@@ -150,32 +202,209 @@ namespace AntigravityHansManager
         }
     }
 
-    public class M3Button : Button
+    public class AntigravityLogoBox : Control
+    {
+        public AntigravityLogoBox()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            DoubleBuffered = true;
+            Size = new Size(46, 46);
+            BackColor = Color.FromArgb(20, 24, 34);
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs pevent)
+        {
+            // 由 OnPaint 负责完整双缓冲背景填充，杜绝重影与闪烁
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            try
+            {
+                Graphics g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                M3Card.PaintAlignedHostBackground(this, g);
+                Rectangle boxRect = new Rectangle(0, 0, Width - 1, Height - 1);
+                using (GraphicsPath bgPath = M3Card.CreateRoundedRectanglePath(boxRect, 11))
+                {
+                    using (LinearGradientBrush bgBrush = new LinearGradientBrush(boxRect, Color.FromArgb(37, 99, 235), Color.FromArgb(109, 40, 217), 45f))
+                    {
+                        g.FillPath(bgBrush, bgPath);
+                    }
+                    using (Pen rimPen = new Pen(Color.FromArgb(120, 147, 197, 253), 1f))
+                    {
+                        g.DrawPath(rimPen, bgPath);
+                    }
+                }
+                // 绘制优雅极简 A 字流线徽标
+                using (GraphicsPath iconPath = new GraphicsPath())
+                {
+                    float cx = Width / 2f;
+                    float cy = Height / 2f;
+                    PointF[] outer = new PointF[] {
+                        new PointF(cx, cy - 12f),
+                        new PointF(cx + 10.5f, cy + 10.5f),
+                        new PointF(cx + 4.5f, cy + 10.5f),
+                        new PointF(cx, cy + 1.5f),
+                        new PointF(cx - 4.5f, cy + 10.5f),
+                        new PointF(cx - 10.5f, cy + 10.5f)
+                    };
+                    iconPath.AddPolygon(outer);
+                    using (SolidBrush wb = new SolidBrush(Color.FromArgb(245, 250, 255)))
+                    {
+                        g.FillPath(wb, iconPath);
+                    }
+                    using (SolidBrush dotB = new SolidBrush(Color.FromArgb(125, 211, 252)))
+                    {
+                        g.FillEllipse(dotB, cx - 2.6f, cy + 5.8f, 5.2f, 5.2f);
+                    }
+                }
+            }
+            catch {}
+        }
+    }
+
+    public class M3ToggleSwitch : Control
+    {
+        private bool isChecked = false;
+        private bool isHovered = false;
+        public event EventHandler CheckedChanged;
+
+        public bool Checked
+        {
+            get { return isChecked; }
+            set
+            {
+                if (isChecked != value)
+                {
+                    isChecked = value;
+                    Invalidate();
+                    if (CheckedChanged != null) CheckedChanged(this, EventArgs.Empty);
+                }
+            }
+        }
+
+        public M3ToggleSwitch()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            DoubleBuffered = true;
+            Size = new Size(44, 24);
+            Cursor = Cursors.Hand;
+            BackColor = Color.FromArgb(20, 23, 31);
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs pevent)
+        {
+        }
+
+        protected override void OnMouseEnter(EventArgs e) { isHovered = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { isHovered = false; Invalidate(); base.OnMouseLeave(e); }
+        protected override void OnClick(EventArgs e)
+        {
+            Checked = !Checked;
+            base.OnClick(e);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            try
+            {
+                Graphics g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                M3Card.PaintAlignedHostBackground(this, g);
+                Rectangle track = new Rectangle(1, 2, Width - 3, Height - 5);
+                int r = track.Height / 2;
+                using (GraphicsPath tp = M3Card.CreateRoundedRectanglePath(track, r))
+                {
+                    if (isChecked)
+                    {
+                        Color c1 = isHovered ? Color.FromArgb(56, 189, 248) : Color.FromArgb(37, 99, 235);
+                        Color c2 = isHovered ? Color.FromArgb(96, 165, 250) : Color.FromArgb(59, 130, 246);
+                        using (LinearGradientBrush tb = new LinearGradientBrush(track, c1, c2, 0f))
+                        {
+                            g.FillPath(tb, tp);
+                        }
+                        using (Pen pen = new Pen(Color.FromArgb(147, 197, 253), 1f))
+                        {
+                            g.DrawPath(pen, tp);
+                        }
+                    }
+                    else
+                    {
+                        Color bg = isHovered ? Color.FromArgb(55, 62, 78) : Color.FromArgb(38, 43, 55);
+                        using (SolidBrush tb = new SolidBrush(bg))
+                        {
+                            g.FillPath(tb, tp);
+                        }
+                        using (Pen pen = new Pen(Color.FromArgb(72, 80, 99), 1f))
+                        {
+                            g.DrawPath(pen, tp);
+                        }
+                    }
+                }
+                int knobSize = track.Height - 4;
+                int knobX = isChecked ? (track.Right - knobSize - 2) : (track.Left + 2);
+                int knobY = track.Top + 2;
+                using (SolidBrush kb = new SolidBrush(isChecked ? Color.White : Color.FromArgb(176, 184, 200)))
+                {
+                    g.FillEllipse(kb, knobX, knobY, knobSize, knobSize);
+                }
+            }
+            catch {}
+        }
+    }
+
+    public class M3Button : Control
     {
         public bool IsPrimary { get; set; }
         public bool IsAccent { get; set; }
         public bool IsDanger { get; set; }
         public bool IsSelected { get; set; }
+        public bool IsSegmentedTab { get; set; }
         public int CornerRadius { get; set; }
         private bool isHovered = false;
         private bool isPressed = false;
 
         public M3Button()
         {
-            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.Selectable, true);
             DoubleBuffered = true;
-            FlatStyle = FlatStyle.Flat;
-            FlatAppearance.BorderSize = 0;
-            CornerRadius = 8;
+            TabStop = false;
+            CornerRadius = 9;
             Cursor = Cursors.Hand;
             Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
-            BackColor = Color.FromArgb(25, 26, 30);
+            BackColor = Color.FromArgb(20, 23, 31);
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs pevent)
+        {
+            // 完全由 OnPaint 精确铺设对齐父背景，彻底消除 Win32 Button 系统蓝角与文本重影
+        }
+
+        protected override void OnTextChanged(EventArgs e)
+        {
+            base.OnTextChanged(e);
+            Invalidate();
+        }
+
+        protected override void OnEnabledChanged(EventArgs e)
+        {
+            base.OnEnabledChanged(e);
+            Invalidate();
         }
 
         protected override void OnMouseEnter(EventArgs e) { isHovered = true; Invalidate(); base.OnMouseEnter(e); }
         protected override void OnMouseLeave(EventArgs e) { isHovered = false; isPressed = false; Invalidate(); base.OnMouseLeave(e); }
-        protected override void OnMouseDown(MouseEventArgs mevent) { isPressed = true; Invalidate(); base.OnMouseDown(mevent); }
-        protected override void OnMouseUp(MouseEventArgs mevent) { isPressed = false; Invalidate(); base.OnMouseUp(mevent); }
+        protected override void OnMouseDown(MouseEventArgs mevent)
+        {
+            if (mevent.Button == MouseButtons.Left) { isPressed = true; Invalidate(); }
+            base.OnMouseDown(mevent);
+        }
+        protected override void OnMouseUp(MouseEventArgs mevent)
+        {
+            if (isPressed) { isPressed = false; Invalidate(); }
+            base.OnMouseUp(mevent);
+        }
 
         protected override void OnPaint(PaintEventArgs pevent)
         {
@@ -184,48 +413,76 @@ namespace AntigravityHansManager
                 if (Width <= 4 || Height <= 4) return;
                 Graphics g = pevent.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
+                M3Card.PaintAlignedHostBackground(this, g);
                 Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
 
-                Color bg;
+                Color bgTop;
+                Color bgBottom;
                 Color fg;
                 Color border;
+                bool drawBottomIndicator = false;
 
-                if (IsPrimary || IsAccent)
+                if (!Enabled)
+                {
+                    fg = Color.FromArgb(110, 118, 134);
+                    bgTop = Color.FromArgb(26, 29, 37);
+                    bgBottom = Color.FromArgb(22, 25, 32);
+                    border = Color.FromArgb(40, 45, 56);
+                }
+                else if (IsPrimary || IsAccent)
                 {
                     fg = Color.FromArgb(255, 255, 255);
-                    border = Color.Transparent;
-                    if (isPressed) bg = Color.FromArgb(21, 88, 214);
-                    else if (isHovered) bg = Color.FromArgb(30, 136, 229);
-                    else bg = Color.FromArgb(26, 115, 232);
+                    border = Color.FromArgb(96, 165, 250);
+                    if (isPressed)
+                    {
+                        bgTop = Color.FromArgb(29, 78, 216);
+                        bgBottom = Color.FromArgb(30, 64, 175);
+                    }
+                    else if (isHovered)
+                    {
+                        bgTop = Color.FromArgb(59, 145, 255);
+                        bgBottom = Color.FromArgb(37, 110, 245);
+                    }
+                    else
+                    {
+                        bgTop = Color.FromArgb(48, 128, 246);
+                        bgBottom = Color.FromArgb(29, 95, 224);
+                    }
                 }
                 else if (IsDanger)
                 {
-                    fg = Color.FromArgb(252, 165, 165);
-                    if (isPressed) { bg = Color.FromArgb(32, 27, 27); border = Color.FromArgb(90, 50, 50); }
-                    else if (isHovered) { bg = Color.FromArgb(51, 37, 37); border = Color.FromArgb(110, 68, 68); }
-                    else { bg = Color.FromArgb(37, 38, 43); border = Color.FromArgb(74, 53, 53); }
+                    fg = Color.FromArgb(254, 180, 180);
+                    if (isPressed) { bgTop = Color.FromArgb(44, 24, 28); bgBottom = Color.FromArgb(36, 20, 24); border = Color.FromArgb(135, 55, 62); }
+                    else if (isHovered) { bgTop = Color.FromArgb(62, 32, 38); bgBottom = Color.FromArgb(48, 25, 30); border = Color.FromArgb(168, 70, 80); }
+                    else { bgTop = Color.FromArgb(45, 28, 32); bgBottom = Color.FromArgb(34, 22, 26); border = Color.FromArgb(110, 48, 56); }
                 }
                 else if (IsSelected)
                 {
                     fg = Color.FromArgb(255, 255, 255);
-                    border = Color.FromArgb(37, 99, 235);
-                    bg = Color.FromArgb(30, 41, 59);
+                    border = Color.FromArgb(59, 130, 246);
+                    bgTop = Color.FromArgb(34, 48, 74);
+                    bgBottom = Color.FromArgb(26, 36, 56);
+                    drawBottomIndicator = IsSegmentedTab;
                 }
                 else
                 {
-                    fg = Color.FromArgb(229, 231, 235);
-                    if (isPressed) { bg = Color.FromArgb(30, 31, 35); border = Color.FromArgb(50, 53, 60); }
-                    else if (isHovered) { bg = Color.FromArgb(47, 49, 55); border = Color.FromArgb(78, 81, 93); }
-                    else { bg = Color.FromArgb(37, 38, 43); border = Color.FromArgb(56, 58, 66); }
+                    fg = Color.FromArgb(226, 232, 240);
+                    if (isPressed) { bgTop = Color.FromArgb(28, 32, 42); bgBottom = Color.FromArgb(24, 27, 36); border = Color.FromArgb(55, 63, 80); }
+                    else if (isHovered) { bgTop = Color.FromArgb(44, 50, 65); bgBottom = Color.FromArgb(36, 41, 54); border = Color.FromArgb(84, 96, 122); }
+                    else if (IsSegmentedTab) { fg = Color.FromArgb(148, 163, 184); bgTop = Color.Transparent; bgBottom = Color.Transparent; border = Color.Transparent; }
+                    else { bgTop = Color.FromArgb(34, 38, 48); bgBottom = Color.FromArgb(28, 32, 41); border = Color.FromArgb(56, 63, 78); }
                 }
 
                 using (GraphicsPath path = M3Card.CreateRoundedRectanglePath(rect, CornerRadius))
                 {
                     if (path != null)
                     {
-                        using (SolidBrush brush = new SolidBrush(bg))
+                        if (bgTop != Color.Transparent)
                         {
-                            g.FillPath(brush, path);
+                            using (LinearGradientBrush lgb = new LinearGradientBrush(rect, bgTop, bgBottom, LinearGradientMode.Vertical))
+                            {
+                                g.FillPath(lgb, path);
+                            }
                         }
                         if (border != Color.Transparent)
                         {
@@ -234,6 +491,16 @@ namespace AntigravityHansManager
                                 g.DrawPath(pen, path);
                             }
                         }
+                    }
+                }
+
+                if (drawBottomIndicator)
+                {
+                    int indW = Math.Max(28, Width / 2);
+                    int indX = (Width - indW) / 2;
+                    using (SolidBrush ib = new SolidBrush(Color.FromArgb(96, 165, 250)))
+                    {
+                        g.FillRectangle(ib, indX, Height - 3, indW, 2);
                     }
                 }
 
@@ -256,18 +523,22 @@ namespace AntigravityHansManager
             DoubleBuffered = true;
             BadgeText = "正在检测";
             Font = new Font("Microsoft YaHei UI", 8.5f, FontStyle.Bold);
-            Size = new Size(182, 30);
-            BackColor = Color.FromArgb(25, 26, 30);
+            Size = new Size(192, 32);
+            BackColor = Color.FromArgb(20, 24, 34);
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs pevent)
+        {
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            base.OnPaint(e);
             try
             {
                 if (Width <= 4 || Height <= 4) return;
                 Graphics g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
+                M3Card.PaintAlignedHostBackground(this, g);
                 Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
 
                 Color bg;
@@ -277,31 +548,31 @@ namespace AntigravityHansManager
 
                 if (IsSafeMode)
                 {
-                    bg = Color.FromArgb(19, 46, 31);
-                    border = Color.FromArgb(30, 86, 53);
+                    bg = Color.FromArgb(16, 44, 32);
+                    border = Color.FromArgb(34, 110, 68);
                     textCol = Color.FromArgb(134, 239, 172);
                     dotColor = Color.FromArgb(74, 222, 128);
                 }
                 else if (IsSuccess)
                 {
-                    bg = Color.FromArgb(23, 37, 84);
-                    border = Color.FromArgb(30, 64, 175);
+                    bg = Color.FromArgb(20, 38, 82);
+                    border = Color.FromArgb(50, 96, 200);
                     textCol = Color.FromArgb(147, 197, 253);
                     dotColor = Color.FromArgb(96, 165, 250);
                 }
                 else if (IsWarning)
                 {
-                    bg = Color.FromArgb(51, 39, 20);
-                    border = Color.FromArgb(107, 79, 27);
+                    bg = Color.FromArgb(52, 38, 18);
+                    border = Color.FromArgb(128, 90, 28);
                     textCol = Color.FromArgb(253, 230, 138);
                     dotColor = Color.FromArgb(251, 191, 36);
                 }
                 else
                 {
-                    bg = Color.FromArgb(37, 38, 42);
-                    border = Color.FromArgb(61, 64, 70);
-                    textCol = Color.FromArgb(209, 213, 219);
-                    dotColor = Color.FromArgb(156, 163, 175);
+                    bg = Color.FromArgb(30, 34, 44);
+                    border = Color.FromArgb(62, 70, 86);
+                    textCol = Color.FromArgb(203, 213, 225);
+                    dotColor = Color.FromArgb(148, 163, 184);
                 }
 
                 using (GraphicsPath path = M3Card.CreateRoundedRectanglePath(rect, Height / 2))
@@ -320,8 +591,12 @@ namespace AntigravityHansManager
                 }
 
                 int dotRadius = 3;
-                int dotX = 14;
+                int dotX = 15;
                 int dotY = Height / 2;
+                using (SolidBrush haloBrush = new SolidBrush(Color.FromArgb(60, dotColor)))
+                {
+                    g.FillEllipse(haloBrush, dotX - 6, dotY - 6, 12, 12);
+                }
                 using (SolidBrush dotBrush = new SolidBrush(dotColor))
                 {
                     g.FillEllipse(dotBrush, dotX - dotRadius, dotY - dotRadius, dotRadius * 2, dotRadius * 2);
@@ -343,15 +618,15 @@ namespace AntigravityHansManager
         public M3LinearProgressBar()
         {
             DoubleBuffered = true;
-            Height = 2;
-            BackColor = Color.FromArgb(30, 31, 34);
+            Height = 3;
+            BackColor = Color.FromArgb(18, 22, 30);
             animTimer = new System.Windows.Forms.Timer();
-            animTimer.Interval = 20;
+            animTimer.Interval = 18;
             animTimer.Tick += (s, e) =>
             {
                 try
                 {
-                    offset = (offset + 6) % (Math.Max(Width, 1) + 120);
+                    offset = (offset + 8) % (Math.Max(Width, 1) + 150);
                     Invalidate();
                 }
                 catch {}
@@ -391,9 +666,9 @@ namespace AntigravityHansManager
             {
                 if (!isRunning || Width <= 0 || Height <= 0) return;
                 Graphics g = e.Graphics;
-                int barWidth = 120;
+                int barWidth = 150;
                 Rectangle barRect = new Rectangle(offset - barWidth, 0, barWidth, Height);
-                using (SolidBrush brush = new SolidBrush(Color.FromArgb(168, 199, 250)))
+                using (LinearGradientBrush brush = new LinearGradientBrush(barRect, Color.FromArgb(56, 189, 248), Color.FromArgb(129, 140, 248), 0f))
                 {
                     g.FillRectangle(brush, barRect);
                 }
@@ -796,6 +1071,11 @@ namespace AntigravityHansManager
                     {
                         pageWsUrls.Add(ws);
                     }
+                    else if ((block.Contains("\"type\":\"iframe\"") || Regex.IsMatch(block, @"""type""\s*:\s*""iframe""")) &&
+                             (block.Contains("plugin://") || block.Contains("127.0.0.1")))
+                    {
+                        pageWsUrls.Add(ws);
+                    }
                     else if (!block.Contains("\"type\":\"worker\"") && !Regex.IsMatch(block, @"""type""\s*:\s*""worker"""))
                     {
                         otherWsUrls.Add(ws);
@@ -1110,13 +1390,43 @@ const __zh_native_menu_dict = {
   'Close Other Tabs': '关闭其他标签页',
   'Close Tabs to the Right': '关闭右侧标签页',
   'Close Saved Tabs': '关闭已保存标签页',
-  'Close All': '全部关闭'
+  'Close All': '全部关闭',
+  'Move to...': '移动到...',
+  'Move to Group': '移动到分组',
+  'Move to New Window': '移动到新窗口',
+  'New Group': '新建分组',
+  'Remove from Group': '从分组中移除',
+  'Remove from Recent': '从最近使用中移除',
+  'Hide from this list': '从此列表中隐藏',
+  'Show in the list again': '重新在列表中显示',
+  'Open in File Manager': '在文件资源管理器中打开',
+  'Open in Side Panel': '在侧边栏中打开',
+  'Open in tab': '在新标签页中打开',
+  'Undo to this point': '撤销到此节点',
+  'Connect': '连接',
+  'Open SSH Host': '打开 SSH 远程主机',
+  'Connect to SSH Host': '连接到 SSH 远程主机',
+  'Customize Sidebar': '自定义侧边栏',
+  'Clear filter': '清除筛选',
+  'Table options': '表格操作选项',
+  'More options': '更多选项',
+  'Return to Inbox': '放回收件箱',
+  'Resolve': '标记为已解决',
+  'Open conversation': '打开对话',
+  'Reply in thread': '在子线程中回复',
+  'Pin This Conversation': '置顶此对话',
+  'Unpin This Conversation': '取消置顶此对话',
+  'Archive This Conversation': '归档此对话',
+  'Delete This Conversation': '删除此对话'
 };
 
 function __zh_translateMenuLabel(str) {
   if (!str || typeof str !== 'string') return str;
   const t = str.trim();
   if (__zh_native_menu_dict[t]) return str.replace(t, __zh_native_menu_dict[t]);
+  if (/^Move\s+to\s+Group:\s*(.+)$/i.test(t)) return t.replace(/^Move\s+to\s+Group:\s*(.+)$/i, '移动到分组：$1');
+  if (/^Remove\s+(.+?)\s+from\s+Recent$/i.test(t)) return t.replace(/^Remove\s+(.+?)\s+from\s+Recent$/i, '从最近使用中移除 $1');
+  if (/^Open\s+in\s+(.+)$/i.test(t)) return t.replace(/^Open\s+in\s+(.+)$/i, '在 $1 中打开');
   return str;
 }
 
@@ -1222,13 +1532,22 @@ try {
 
     public class MainForm : Form
     {
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, string lParam);
+        private const int EM_SETCUEBANNER = 0x1501;
+
         // 顶部 Header 与导航栏
         private M3Card cardHeader;
+        private AntigravityLogoBox logoBox;
         private Label lblAppTitle;
+        private Label lblVerPill;
         private Label lblSubTitle;
         private M3PillBadge pillStatus;
         private M3LinearProgressBar progressBar;
 
+        private M3Card cardNavBar;
         private M3Button btnNavControl;
         private M3Button btnNavDict;
         private M3Button btnNavAbout;
@@ -1240,6 +1559,7 @@ try {
 
         // 面板三：关于与致谢控件
         private M3Card cardSponsor;
+        private M3Card cardQrFrame;
         private PictureBox picSponsor;
         private Label lblSponsorQuote;
         private Label lblSponsorDesc;
@@ -1263,11 +1583,14 @@ try {
 
         private M3Card cardSettings;
         private Label lblSettingsHeader;
-        private CheckBox chkAutoHeal;
+        private M3ToggleSwitch chkAutoHeal;
+        private Label lblAutoHealTitle;
         private Label lblAutoHealDesc;
-        private CheckBox chkLargeMemory;
+        private M3ToggleSwitch chkLargeMemory;
+        private Label lblLargeMemoryTitle;
         private Label lblLargeMemoryDesc;
-        private CheckBox chkHookShortcut;
+        private M3ToggleSwitch chkHookShortcut;
+        private Label lblHookShortcutTitle;
         private Label lblHookShortcutDesc;
 
         private M3Card cardMaintenance;
@@ -1277,15 +1600,19 @@ try {
 
         // 面板二：词条自定义中心控件
         private M3Card cardDictSearch;
+        private M3Card boxSearchInput;
         private TextBox txtSearch;
         private Label lblDictStats;
-        private CheckBox chkOnlyCustom;
+        private M3ToggleSwitch chkOnlyCustom;
+        private Label lblOnlyCustomText;
 
         private M3Card cardDictList;
         private ListView listDict;
 
         private M3Card cardDictEdit;
         private Label lblEditTitle;
+        private M3Card boxEditEn;
+        private M3Card boxEditZh;
         private TextBox txtEditEn;
         private TextBox txtEditZh;
         private M3Button btnSaveWord;
@@ -1302,7 +1629,7 @@ try {
         private System.Windows.Forms.Timer pollTimer;
         private bool memoryZhEnabled = true;
 
-        public const string APP_VERSION = "v2.29.0";
+        public const string APP_VERSION = "v2.35.2";
         private string latestVersion = "";
         private string latestDownloadUrl = "";
         private string latestReleaseNotes = "";
@@ -1323,17 +1650,32 @@ try {
             isInitializing = false;
         }
 
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            try
+            {
+                int darkMode = 1;
+                // DWMWA_USE_IMMERSIVE_DARK_MODE (Win10 20H1+ = 20, 兼容旧版 = 19)
+                if (DwmSetWindowAttribute(Handle, 20, ref darkMode, sizeof(int)) != 0)
+                {
+                    DwmSetWindowAttribute(Handle, 19, ref darkMode, sizeof(int));
+                }
+                int cornerPref = 2; // DWMWCP_ROUND
+                DwmSetWindowAttribute(Handle, 33, ref cornerPref, sizeof(int));
+            }
+            catch {}
+        }
+
         private void InitializeComponent()
         {
-            Text = "Antigravity 汉化工具 " + APP_VERSION;
-            ClientSize = new Size(640, 740);
-            MinimumSize = new Size(640, 740);
-            MaximumSize = new Size(640, 740);
+            Text = "Antigravity 汉化管理中心 " + APP_VERSION;
+            ClientSize = new Size(660, 756);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            BackColor = Color.FromArgb(16, 17, 20);
-            ForeColor = Color.FromArgb(227, 227, 227);
+            BackColor = Color.FromArgb(11, 13, 18);
+            ForeColor = Color.FromArgb(241, 245, 249);
             Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Regular);
 
             try
@@ -1352,30 +1694,54 @@ try {
 
             progressBar = new M3LinearProgressBar();
             progressBar.Location = new Point(0, 0);
-            progressBar.Width = 640;
+            progressBar.Width = 660;
             progressBar.Visible = false;
             Controls.Add(progressBar);
 
             // ====================================================================
-            // 1. 顶部 Header 卡片 (宽 600)
+            // 1. 顶部 Header 英雄卡片 (宽 620)
             // ====================================================================
             cardHeader = new M3Card();
             cardHeader.Location = new Point(20, 14);
-            cardHeader.Size = new Size(600, 76);
+            cardHeader.Size = new Size(620, 82);
+            cardHeader.CardBackColor = Color.FromArgb(24, 29, 41);
+            cardHeader.CardBottomColor = Color.FromArgb(18, 22, 31);
+            cardHeader.BorderColor = Color.FromArgb(48, 56, 74);
+
+            logoBox = new AntigravityLogoBox();
+            logoBox.Location = new Point(16, 18);
 
             lblAppTitle = new Label();
-            lblAppTitle.Text = "Antigravity 汉化工具 " + APP_VERSION;
-            lblAppTitle.Font = new Font("Microsoft YaHei UI", 12f, FontStyle.Bold);
-            lblAppTitle.ForeColor = Color.FromArgb(243, 244, 246);
-            lblAppTitle.BackColor = Color.FromArgb(25, 26, 30);
-            lblAppTitle.Location = new Point(18, 14);
+            lblAppTitle.Text = "Antigravity 汉化工具";
+            lblAppTitle.Font = new Font("Microsoft YaHei UI", 12.5f, FontStyle.Bold);
+            lblAppTitle.ForeColor = Color.FromArgb(248, 250, 252);
+            lblAppTitle.Location = new Point(74, 16);
             lblAppTitle.AutoSize = true;
 
+            lblVerPill = new Label();
+            lblVerPill.Text = APP_VERSION;
+            lblVerPill.Font = new Font("Microsoft YaHei UI", 8f, FontStyle.Bold);
+            lblVerPill.ForeColor = Color.FromArgb(147, 197, 253);
+            lblVerPill.Location = new Point(0, 0);
+            lblVerPill.Size = new Size(58, 22);
+            lblVerPill.TextAlign = ContentAlignment.MiddleCenter;
+
+            M3Card cardVerPill = new M3Card();
+            cardVerPill.Location = new Point(256, 17);
+            cardVerPill.Size = new Size(58, 22);
+            cardVerPill.CornerRadius = 6;
+            cardVerPill.CardBackColor = Color.FromArgb(30, 50, 92);
+            cardVerPill.CardBottomColor = Color.FromArgb(24, 40, 74);
+            cardVerPill.BorderColor = Color.FromArgb(59, 130, 246);
+            cardVerPill.TopHighlightColor = Color.Transparent;
+            cardVerPill.Controls.Add(lblVerPill);
+
             btnUpdateNotice = new M3Button();
-            btnUpdateNotice.Text = "发现新版本 (点击升级)";
-            btnUpdateNotice.Font = new Font("Microsoft YaHei UI", 8.5f, FontStyle.Bold);
-            btnUpdateNotice.Location = new Point(176, 13);
-            btnUpdateNotice.Size = new Size(160, 26);
+            btnUpdateNotice.Text = "发现新版";
+            btnUpdateNotice.Font = new Font("Microsoft YaHei UI", 8f, FontStyle.Bold);
+            btnUpdateNotice.Location = new Point(320, 16);
+            btnUpdateNotice.Size = new Size(88, 24);
+            btnUpdateNotice.CornerRadius = 6;
             btnUpdateNotice.IsPrimary = true;
             btnUpdateNotice.Visible = false;
             btnUpdateNotice.Click += (s, e) => PromptUpdateDialog();
@@ -1383,83 +1749,98 @@ try {
             lblSubTitle = new Label();
             lblSubTitle.Text = "正在侦测本地客户端与运行状态...";
             lblSubTitle.Font = new Font("Microsoft YaHei UI", 8.5f);
-            lblSubTitle.ForeColor = Color.FromArgb(156, 163, 175);
-            lblSubTitle.BackColor = Color.FromArgb(25, 26, 30);
-            lblSubTitle.Location = new Point(19, 44);
-            lblSubTitle.AutoSize = true;
+            lblSubTitle.ForeColor = Color.FromArgb(148, 163, 184);
+            lblSubTitle.Location = new Point(75, 48);
+            lblSubTitle.Size = new Size(335, 18);
 
             pillStatus = new M3PillBadge();
-            pillStatus.Location = new Point(400, 23);
-            pillStatus.Size = new Size(182, 30);
+            pillStatus.Location = new Point(414, 25);
+            pillStatus.Size = new Size(190, 32);
 
+            cardHeader.Controls.Add(logoBox);
             cardHeader.Controls.Add(lblAppTitle);
+            cardHeader.Controls.Add(cardVerPill);
             cardHeader.Controls.Add(btnUpdateNotice);
             cardHeader.Controls.Add(lblSubTitle);
             cardHeader.Controls.Add(pillStatus);
             Controls.Add(cardHeader);
 
             // ====================================================================
-            // 2. 现代 Tab 导航切换栏 (宽 600)
+            // 2. 一体化现代胶囊分段导航栏 (宽 620)
             // ====================================================================
+            cardNavBar = new M3Card();
+            cardNavBar.Location = new Point(20, 104);
+            cardNavBar.Size = new Size(620, 42);
+            cardNavBar.CornerRadius = 11;
+            cardNavBar.CardBackColor = Color.FromArgb(18, 21, 29);
+            cardNavBar.CardBottomColor = Color.FromArgb(16, 19, 26);
+            cardNavBar.TopHighlightColor = Color.Transparent;
+
             btnNavControl = new M3Button();
             btnNavControl.Text = "汉化控制中心";
-            btnNavControl.Location = new Point(20, 96);
-            btnNavControl.Size = new Size(193, 34);
+            btnNavControl.Location = new Point(5, 4);
+            btnNavControl.Size = new Size(200, 34);
+            btnNavControl.IsSegmentedTab = true;
             btnNavControl.IsSelected = true;
+            btnNavControl.CornerRadius = 8;
             btnNavControl.Click += (s, e) => SwitchTab(0);
 
             btnNavDict = new M3Button();
             btnNavDict.Text = "词条自定义中心";
-            btnNavDict.Location = new Point(223, 96);
-            btnNavDict.Size = new Size(193, 34);
+            btnNavDict.Location = new Point(210, 4);
+            btnNavDict.Size = new Size(200, 34);
+            btnNavDict.IsSegmentedTab = true;
             btnNavDict.IsSelected = false;
+            btnNavDict.CornerRadius = 8;
             btnNavDict.Click += (s, e) => SwitchTab(1);
 
             btnNavAbout = new M3Button();
             btnNavAbout.Text = "关于与致谢支持";
-            btnNavAbout.Location = new Point(426, 96);
-            btnNavAbout.Size = new Size(194, 34);
+            btnNavAbout.Location = new Point(415, 4);
+            btnNavAbout.Size = new Size(200, 34);
+            btnNavAbout.IsSegmentedTab = true;
             btnNavAbout.IsSelected = false;
+            btnNavAbout.CornerRadius = 8;
             btnNavAbout.Click += (s, e) => SwitchTab(2);
 
-            Controls.Add(btnNavControl);
-            Controls.Add(btnNavDict);
-            Controls.Add(btnNavAbout);
+            cardNavBar.Controls.Add(btnNavControl);
+            cardNavBar.Controls.Add(btnNavDict);
+            cardNavBar.Controls.Add(btnNavAbout);
+            Controls.Add(cardNavBar);
 
             // ====================================================================
             // 3. 面板一：汉化控制中心 (panelControl)
             // ====================================================================
             panelControl = new Panel();
-            panelControl.Location = new Point(20, 136);
-            panelControl.Size = new Size(600, 500);
-            panelControl.BackColor = Color.FromArgb(16, 17, 20);
+            panelControl.Location = new Point(20, 154);
+            panelControl.Size = new Size(620, 540);
+            panelControl.BackColor = Color.FromArgb(11, 13, 18);
 
-            // 模式一
+            // 模式一：纯内存极光卡片
             cardSafeMode = new M3Card();
             cardSafeMode.Location = new Point(0, 0);
-            cardSafeMode.Size = new Size(600, 102);
+            cardSafeMode.Size = new Size(620, 108);
+            cardSafeMode.AccentColor = Color.FromArgb(56, 189, 248);
 
             lblSafeModeHeader = new Label();
-            lblSafeModeHeader.Text = "模式一：安全纯内存静默模式 (零封号 · 官方推荐)";
+            lblSafeModeHeader.Text = "模式一 · 安全纯内存静默模式 (零封号 · 官方推荐)";
             lblSafeModeHeader.Font = new Font("Microsoft YaHei UI", 10f, FontStyle.Bold);
-            lblSafeModeHeader.ForeColor = Color.FromArgb(112, 181, 249);
-            lblSafeModeHeader.BackColor = Color.FromArgb(25, 26, 30);
-            lblSafeModeHeader.Location = new Point(18, 12);
+            lblSafeModeHeader.ForeColor = Color.FromArgb(125, 211, 252);
+            lblSafeModeHeader.Location = new Point(20, 13);
             lblSafeModeHeader.AutoSize = true;
 
             lblSafeModeDesc = new Label();
-            lblSafeModeDesc.Text = "官方 ASAR 保持 100% 原版签名；通过内存通道无痕注入，随用随开。";
+            lblSafeModeDesc.Text = "官方 ASAR 保持 100% 原版数字签名；通过内存通道无痕注入，随用随开、零风险。";
             lblSafeModeDesc.Font = new Font("Microsoft YaHei UI", 8.5f);
-            lblSafeModeDesc.ForeColor = Color.FromArgb(156, 163, 175);
-            lblSafeModeDesc.BackColor = Color.FromArgb(25, 26, 30);
-            lblSafeModeDesc.Location = new Point(18, 36);
-            lblSafeModeDesc.Size = new Size(560, 18);
+            lblSafeModeDesc.ForeColor = Color.FromArgb(148, 163, 184);
+            lblSafeModeDesc.Location = new Point(20, 36);
+            lblSafeModeDesc.Size = new Size(580, 18);
 
             btnSafeStart = new M3Button();
             btnSafeStart.Text = "安全启动官方原版 (纯内存中文)";
             btnSafeStart.IsPrimary = true;
-            btnSafeStart.Location = new Point(18, 58);
-            btnSafeStart.Size = new Size(564, 34);
+            btnSafeStart.Location = new Point(20, 60);
+            btnSafeStart.Size = new Size(582, 36);
             btnSafeStart.Click += BtnSafeStart_Click;
 
             cardSafeMode.Controls.Add(lblSafeModeHeader);
@@ -1467,39 +1848,38 @@ try {
             cardSafeMode.Controls.Add(btnSafeStart);
             panelControl.Controls.Add(cardSafeMode);
 
-            // 模式二
+            // 模式二：深度固化星辰紫卡片
             cardSolidMode = new M3Card();
-            cardSolidMode.Location = new Point(0, 110);
-            cardSolidMode.Size = new Size(600, 102);
+            cardSolidMode.Location = new Point(0, 116);
+            cardSolidMode.Size = new Size(620, 108);
+            cardSolidMode.AccentColor = Color.FromArgb(129, 140, 248);
 
             lblSolidModeHeader = new Label();
-            lblSolidModeHeader.Text = "模式二：深度固化模式 (打开即中文 · 零跳字)";
+            lblSolidModeHeader.Text = "模式二 · 深度固化模式 (打开即中文 · 原生右键全拦截)";
             lblSolidModeHeader.Font = new Font("Microsoft YaHei UI", 10f, FontStyle.Bold);
-            lblSolidModeHeader.ForeColor = Color.FromArgb(229, 231, 235);
-            lblSolidModeHeader.BackColor = Color.FromArgb(25, 26, 30);
-            lblSolidModeHeader.Location = new Point(18, 12);
+            lblSolidModeHeader.ForeColor = Color.FromArgb(224, 231, 255);
+            lblSolidModeHeader.Location = new Point(20, 13);
             lblSolidModeHeader.AutoSize = true;
 
             lblSolidModeDesc = new Label();
-            lblSolidModeDesc.Text = "将精准补丁写入客户端，直接双击官方图标启动；支持随时一键出厂还原。";
+            lblSolidModeDesc.Text = "0.05 秒微创补丁写入客户端，支持原生右键菜单汉化与直接双击启动；支持一键还原。";
             lblSolidModeDesc.Font = new Font("Microsoft YaHei UI", 8.5f);
-            lblSolidModeDesc.ForeColor = Color.FromArgb(156, 163, 175);
-            lblSolidModeDesc.BackColor = Color.FromArgb(25, 26, 30);
-            lblSolidModeDesc.Location = new Point(18, 36);
-            lblSolidModeDesc.Size = new Size(560, 18);
+            lblSolidModeDesc.ForeColor = Color.FromArgb(148, 163, 184);
+            lblSolidModeDesc.Location = new Point(20, 36);
+            lblSolidModeDesc.Size = new Size(580, 18);
 
             btnInstall = new M3Button();
             btnInstall.Text = "一键深度固化汉化";
             btnInstall.IsPrimary = false;
-            btnInstall.Location = new Point(18, 58);
-            btnInstall.Size = new Size(276, 34);
+            btnInstall.Location = new Point(20, 60);
+            btnInstall.Size = new Size(284, 36);
             btnInstall.Click += BtnInstall_Click;
 
             btnRestore = new M3Button();
             btnRestore.Text = "恢复官方出厂原版";
             btnRestore.IsDanger = true;
-            btnRestore.Location = new Point(306, 58);
-            btnRestore.Size = new Size(276, 34);
+            btnRestore.Location = new Point(318, 60);
+            btnRestore.Size = new Size(284, 36);
             btnRestore.Click += BtnRestore_Click;
 
             cardSolidMode.Controls.Add(lblSolidModeHeader);
@@ -1508,106 +1888,134 @@ try {
             cardSolidMode.Controls.Add(btnRestore);
             panelControl.Controls.Add(cardSolidMode);
 
-            // 系统偏好
+            // 系统偏好与守护：翡翠青现代 Switch 开关卡片
             cardSettings = new M3Card();
-            cardSettings.Location = new Point(0, 220);
-            cardSettings.Size = new Size(600, 165);
+            cardSettings.Location = new Point(0, 232);
+            cardSettings.Size = new Size(620, 212);
+            cardSettings.AccentColor = Color.FromArgb(52, 211, 153);
 
             lblSettingsHeader = new Label();
             lblSettingsHeader.Text = "功能偏好与系统守护";
             lblSettingsHeader.Font = new Font("Microsoft YaHei UI", 10f, FontStyle.Bold);
-            lblSettingsHeader.ForeColor = Color.FromArgb(229, 231, 235);
-            lblSettingsHeader.BackColor = Color.FromArgb(25, 26, 30);
-            lblSettingsHeader.Location = new Point(18, 10);
+            lblSettingsHeader.ForeColor = Color.FromArgb(226, 232, 240);
+            lblSettingsHeader.Location = new Point(20, 12);
             lblSettingsHeader.AutoSize = true;
 
-            chkAutoHeal = new CheckBox();
-            chkAutoHeal.Text = "开启版本更新自愈守护 (推荐常开 · 永久免维护)";
-            chkAutoHeal.ForeColor = Color.FromArgb(243, 244, 246);
-            chkAutoHeal.BackColor = Color.FromArgb(25, 26, 30);
-            chkAutoHeal.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
-            chkAutoHeal.Location = new Point(18, 34);
-            chkAutoHeal.AutoSize = true;
-            chkAutoHeal.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { SetAutoHealRegistry(chkAutoHeal.Checked); } catch {} };
+            // 第 1 行：版本更新自愈守护
+            lblAutoHealTitle = new Label();
+            lblAutoHealTitle.Text = "开启版本更新自愈守护 (推荐常开 · 永久免维护)";
+            lblAutoHealTitle.ForeColor = Color.FromArgb(241, 245, 249);
+            lblAutoHealTitle.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
+            lblAutoHealTitle.Location = new Point(20, 44);
+            lblAutoHealTitle.AutoSize = true;
+            lblAutoHealTitle.Cursor = Cursors.Hand;
 
             lblAutoHealDesc = new Label();
             lblAutoHealDesc.Text = "官方后台升级覆盖后，开机自动检测并静默恢复汉化，无需手动重刷";
             lblAutoHealDesc.Font = new Font("Microsoft YaHei UI", 8f);
-            lblAutoHealDesc.ForeColor = Color.FromArgb(156, 163, 175);
-            lblAutoHealDesc.BackColor = Color.FromArgb(25, 26, 30);
-            lblAutoHealDesc.Location = new Point(38, 54);
-            lblAutoHealDesc.Size = new Size(540, 16);
+            lblAutoHealDesc.ForeColor = Color.FromArgb(148, 163, 184);
+            lblAutoHealDesc.Location = new Point(20, 64);
+            lblAutoHealDesc.Size = new Size(510, 16);
 
-            chkLargeMemory = new CheckBox();
-            chkLargeMemory.Text = "开启 V8 8GB 大内存守护 (防长会话崩溃)";
-            chkLargeMemory.ForeColor = Color.FromArgb(243, 244, 246);
-            chkLargeMemory.BackColor = Color.FromArgb(25, 26, 30);
-            chkLargeMemory.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
-            chkLargeMemory.Location = new Point(18, 74);
-            chkLargeMemory.AutoSize = true;
-            chkLargeMemory.Checked = true;
-            chkLargeMemory.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { ApplyAllShortcutArgs(chkLargeMemory.Checked, chkHookShortcut != null && chkHookShortcut.Checked); } catch {} };
+            chkAutoHeal = new M3ToggleSwitch();
+            chkAutoHeal.Location = new Point(552, 48);
+            chkAutoHeal.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { SetAutoHealRegistry(chkAutoHeal.Checked); } catch {} };
+            lblAutoHealTitle.Click += (s, e) => { chkAutoHeal.Checked = !chkAutoHeal.Checked; };
+
+            // 分隔细线 1
+            Panel sep1 = new Panel();
+            sep1.Location = new Point(20, 88);
+            sep1.Size = new Size(580, 1);
+            sep1.BackColor = Color.FromArgb(36, 41, 54);
+
+            // 第 2 行：V8 大内存守护
+            lblLargeMemoryTitle = new Label();
+            lblLargeMemoryTitle.Text = "开启 V8 8GB 大内存守护 (防长会话黑屏崩溃)";
+            lblLargeMemoryTitle.ForeColor = Color.FromArgb(241, 245, 249);
+            lblLargeMemoryTitle.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
+            lblLargeMemoryTitle.Location = new Point(20, 98);
+            lblLargeMemoryTitle.AutoSize = true;
+            lblLargeMemoryTitle.Cursor = Cursors.Hand;
 
             lblLargeMemoryDesc = new Label();
-            lblLargeMemoryDesc.Text = "拉满 8GB 堆内存，彻底杜绝千步超大历史会话 ArrayBuffer 内存溢出黑屏";
+            lblLargeMemoryDesc.Text = "拉满 8GB 堆内存上限，彻底杜绝千步超大历史会话 ArrayBuffer 溢出";
             lblLargeMemoryDesc.Font = new Font("Microsoft YaHei UI", 8f);
-            lblLargeMemoryDesc.ForeColor = Color.FromArgb(156, 163, 175);
-            lblLargeMemoryDesc.BackColor = Color.FromArgb(25, 26, 30);
-            lblLargeMemoryDesc.Location = new Point(38, 94);
-            lblLargeMemoryDesc.Size = new Size(540, 16);
+            lblLargeMemoryDesc.ForeColor = Color.FromArgb(148, 163, 184);
+            lblLargeMemoryDesc.Location = new Point(20, 118);
+            lblLargeMemoryDesc.Size = new Size(510, 16);
 
-            chkHookShortcut = new CheckBox();
-            chkHookShortcut.Text = "接管桌面与开始菜单快捷方式 (点开官方图标即中文)";
-            chkHookShortcut.ForeColor = Color.FromArgb(243, 244, 246);
-            chkHookShortcut.BackColor = Color.FromArgb(25, 26, 30);
-            chkHookShortcut.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
-            chkHookShortcut.Location = new Point(18, 114);
-            chkHookShortcut.AutoSize = true;
-            chkHookShortcut.Checked = true;
-            chkHookShortcut.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { ApplyAllShortcutArgs(chkLargeMemory.Checked, chkHookShortcut.Checked); } catch {} };
+            chkLargeMemory = new M3ToggleSwitch();
+            chkLargeMemory.Location = new Point(552, 102);
+            chkLargeMemory.Checked = true;
+            chkLargeMemory.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { ApplyAllShortcutArgs(chkLargeMemory.Checked, chkHookShortcut != null && chkHookShortcut.Checked); } catch {} };
+            lblLargeMemoryTitle.Click += (s, e) => { chkLargeMemory.Checked = !chkLargeMemory.Checked; };
+
+            // 分隔细线 2
+            Panel sep2 = new Panel();
+            sep2.Location = new Point(20, 142);
+            sep2.Size = new Size(580, 1);
+            sep2.BackColor = Color.FromArgb(36, 41, 54);
+
+            // 第 3 行：接管快捷方式
+            lblHookShortcutTitle = new Label();
+            lblHookShortcutTitle.Text = "接管桌面与开始菜单快捷方式 (点官方图标即中文)";
+            lblHookShortcutTitle.ForeColor = Color.FromArgb(241, 245, 249);
+            lblHookShortcutTitle.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
+            lblHookShortcutTitle.Location = new Point(20, 152);
+            lblHookShortcutTitle.AutoSize = true;
+            lblHookShortcutTitle.Cursor = Cursors.Hand;
 
             lblHookShortcutDesc = new Label();
-            lblHookShortcutDesc.Text = "一键为快捷方式注入调试与内存参数，无需从小工具点击启动";
+            lblHookShortcutDesc.Text = "一键为快捷方式注入调试与内存参数，无需每次从小工具点击启动";
             lblHookShortcutDesc.Font = new Font("Microsoft YaHei UI", 8f);
-            lblHookShortcutDesc.ForeColor = Color.FromArgb(156, 163, 175);
-            lblHookShortcutDesc.BackColor = Color.FromArgb(25, 26, 30);
-            lblHookShortcutDesc.Location = new Point(38, 134);
-            lblHookShortcutDesc.Size = new Size(540, 16);
+            lblHookShortcutDesc.ForeColor = Color.FromArgb(148, 163, 184);
+            lblHookShortcutDesc.Location = new Point(20, 172);
+            lblHookShortcutDesc.Size = new Size(510, 16);
+
+            chkHookShortcut = new M3ToggleSwitch();
+            chkHookShortcut.Location = new Point(552, 156);
+            chkHookShortcut.Checked = true;
+            chkHookShortcut.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { ApplyAllShortcutArgs(chkLargeMemory.Checked, chkHookShortcut.Checked); } catch {} };
+            lblHookShortcutTitle.Click += (s, e) => { chkHookShortcut.Checked = !chkHookShortcut.Checked; };
 
             cardSettings.Controls.Add(lblSettingsHeader);
-            cardSettings.Controls.Add(chkAutoHeal);
+            cardSettings.Controls.Add(lblAutoHealTitle);
             cardSettings.Controls.Add(lblAutoHealDesc);
-            cardSettings.Controls.Add(chkLargeMemory);
+            cardSettings.Controls.Add(chkAutoHeal);
+            cardSettings.Controls.Add(sep1);
+            cardSettings.Controls.Add(lblLargeMemoryTitle);
             cardSettings.Controls.Add(lblLargeMemoryDesc);
-            cardSettings.Controls.Add(chkHookShortcut);
+            cardSettings.Controls.Add(chkLargeMemory);
+            cardSettings.Controls.Add(sep2);
+            cardSettings.Controls.Add(lblHookShortcutTitle);
             cardSettings.Controls.Add(lblHookShortcutDesc);
+            cardSettings.Controls.Add(chkHookShortcut);
             panelControl.Controls.Add(cardSettings);
 
-            // 维护与清理
+            // 维护与清理：琥珀金强调条卡片
             cardMaintenance = new M3Card();
-            cardMaintenance.Location = new Point(0, 393);
-            cardMaintenance.Size = new Size(600, 70);
+            cardMaintenance.Location = new Point(0, 452);
+            cardMaintenance.Size = new Size(620, 74);
+            cardMaintenance.AccentColor = Color.FromArgb(245, 158, 11);
 
             lblMaintHeader = new Label();
             lblMaintHeader.Text = "客户端瘦身与缓存清理";
             lblMaintHeader.Font = new Font("Microsoft YaHei UI", 10f, FontStyle.Bold);
-            lblMaintHeader.ForeColor = Color.FromArgb(229, 231, 235);
-            lblMaintHeader.BackColor = Color.FromArgb(25, 26, 30);
-            lblMaintHeader.Location = new Point(18, 12);
+            lblMaintHeader.ForeColor = Color.FromArgb(226, 232, 240);
+            lblMaintHeader.Location = new Point(20, 14);
             lblMaintHeader.AutoSize = true;
 
             lblCacheSize = new Label();
             lblCacheSize.Text = "正在计算冗余缓存体积...";
             lblCacheSize.Font = new Font("Microsoft YaHei UI", 8.5f);
-            lblCacheSize.ForeColor = Color.FromArgb(156, 163, 175);
-            lblCacheSize.BackColor = Color.FromArgb(25, 26, 30);
-            lblCacheSize.Location = new Point(18, 36);
+            lblCacheSize.ForeColor = Color.FromArgb(148, 163, 184);
+            lblCacheSize.Location = new Point(20, 39);
             lblCacheSize.AutoSize = true;
 
             btnCleanCache = new M3Button();
-            btnCleanCache.Text = "一键清理";
-            btnCleanCache.Location = new Point(478, 16);
-            btnCleanCache.Size = new Size(104, 36);
+            btnCleanCache.Text = "一键清理缓存";
+            btnCleanCache.Location = new Point(486, 18);
+            btnCleanCache.Size = new Size(116, 38);
             btnCleanCache.Click += BtnCleanCache_Click;
 
             cardMaintenance.Controls.Add(lblMaintHeader);
@@ -1621,66 +2029,84 @@ try {
             // 4. 面板二：词条自定义中心 (panelDict)
             // ====================================================================
             panelDict = new Panel();
-            panelDict.Location = new Point(20, 136);
-            panelDict.Size = new Size(600, 500);
-            panelDict.BackColor = Color.FromArgb(16, 17, 20);
+            panelDict.Location = new Point(20, 154);
+            panelDict.Size = new Size(620, 540);
+            panelDict.BackColor = Color.FromArgb(11, 13, 18);
             panelDict.Visible = false;
 
             // 搜索卡片
             cardDictSearch = new M3Card();
             cardDictSearch.Location = new Point(0, 0);
-            cardDictSearch.Size = new Size(600, 58);
+            cardDictSearch.Size = new Size(620, 60);
+
+            boxSearchInput = new M3Card();
+            boxSearchInput.Location = new Point(14, 13);
+            boxSearchInput.Size = new Size(274, 34);
+            boxSearchInput.CornerRadius = 8;
+            boxSearchInput.CardBackColor = Color.FromArgb(14, 17, 24);
+            boxSearchInput.CardBottomColor = Color.FromArgb(14, 17, 24);
+            boxSearchInput.BorderColor = Color.FromArgb(52, 60, 78);
+            boxSearchInput.TopHighlightColor = Color.Transparent;
 
             txtSearch = new TextBox();
-            txtSearch.Location = new Point(16, 16);
-            txtSearch.Size = new Size(290, 26);
-            txtSearch.BackColor = Color.FromArgb(35, 37, 42);
-            txtSearch.ForeColor = Color.FromArgb(243, 244, 246);
-            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.Location = new Point(10, 7);
+            txtSearch.Size = new Size(254, 22);
+            txtSearch.BackColor = Color.FromArgb(14, 17, 24);
+            txtSearch.ForeColor = Color.FromArgb(241, 245, 249);
+            txtSearch.BorderStyle = BorderStyle.None;
             txtSearch.Font = new Font("Microsoft YaHei UI", 9.5f);
             txtSearch.TextChanged += (s, e) => FilterDictionary();
+            txtSearch.HandleCreated += (s, e) => { try { SendMessage(txtSearch.Handle, EM_SETCUEBANNER, 0, "输入英文或中文关键词搜索词条..."); } catch {} };
+            boxSearchInput.Controls.Add(txtSearch);
 
             lblDictStats = new Label();
-            lblDictStats.Text = "共 2,313 条词条 (已自定义 0 项)";
-            lblDictStats.Location = new Point(316, 20);
+            lblDictStats.Text = "共 3,400+ 条词条 (已自定义 0 项)";
+            lblDictStats.Location = new Point(296, 21);
             lblDictStats.AutoSize = true;
-            lblDictStats.ForeColor = Color.FromArgb(168, 199, 250);
-            lblDictStats.BackColor = Color.FromArgb(25, 26, 30);
+            lblDictStats.ForeColor = Color.FromArgb(147, 197, 253);
             lblDictStats.Font = new Font("Microsoft YaHei UI", 8.5f, FontStyle.Bold);
 
-            chkOnlyCustom = new CheckBox();
-            chkOnlyCustom.Text = "仅看已自定义";
-            chkOnlyCustom.Location = new Point(494, 18);
-            chkOnlyCustom.AutoSize = true;
-            chkOnlyCustom.ForeColor = Color.FromArgb(209, 213, 219);
-            chkOnlyCustom.BackColor = Color.FromArgb(25, 26, 30);
-            chkOnlyCustom.Font = new Font("Microsoft YaHei UI", 8.5f);
-            chkOnlyCustom.CheckedChanged += (s, e) => FilterDictionary();
+            lblOnlyCustomText = new Label();
+            lblOnlyCustomText.Text = "仅自定义";
+            lblOnlyCustomText.Location = new Point(502, 21);
+            lblOnlyCustomText.AutoSize = true;
+            lblOnlyCustomText.ForeColor = Color.FromArgb(203, 213, 225);
+            lblOnlyCustomText.Font = new Font("Microsoft YaHei UI", 8.5f);
+            lblOnlyCustomText.Cursor = Cursors.Hand;
 
-            cardDictSearch.Controls.Add(txtSearch);
+            chkOnlyCustom = new M3ToggleSwitch();
+            chkOnlyCustom.Location = new Point(560, 18);
+            chkOnlyCustom.CheckedChanged += (s, e) => FilterDictionary();
+            lblOnlyCustomText.Click += (s, e) => { chkOnlyCustom.Checked = !chkOnlyCustom.Checked; };
+
+            cardDictSearch.Controls.Add(boxSearchInput);
             cardDictSearch.Controls.Add(lblDictStats);
+            cardDictSearch.Controls.Add(lblOnlyCustomText);
             cardDictSearch.Controls.Add(chkOnlyCustom);
             panelDict.Controls.Add(cardDictSearch);
 
             // 列表卡片
             cardDictList = new M3Card();
-            cardDictList.Location = new Point(0, 64);
-            cardDictList.Size = new Size(600, 266);
+            cardDictList.Location = new Point(0, 68);
+            cardDictList.Size = new Size(620, 294);
 
             listDict = new ListView();
             listDict.Location = new Point(10, 10);
-            listDict.Size = new Size(580, 246);
+            listDict.Size = new Size(600, 274);
             listDict.View = View.Details;
             listDict.FullRowSelect = true;
-            listDict.GridLines = true;
+            listDict.GridLines = false;
             listDict.HeaderStyle = ColumnHeaderStyle.Nonclickable;
-            listDict.BackColor = Color.FromArgb(20, 21, 24);
-            listDict.ForeColor = Color.FromArgb(227, 227, 227);
+            listDict.BackColor = Color.FromArgb(16, 19, 27);
+            listDict.ForeColor = Color.FromArgb(226, 232, 240);
             listDict.BorderStyle = BorderStyle.None;
             listDict.Font = new Font("Microsoft YaHei UI", 8.8f);
-            listDict.Columns.Add("英文原文 (原版)", 260);
-            listDict.Columns.Add("中文翻译 (生效中)", 220);
-            listDict.Columns.Add("状态", 80);
+            ImageList rowSpacer = new ImageList();
+            rowSpacer.ImageSize = new Size(1, 24);
+            listDict.SmallImageList = rowSpacer;
+            listDict.Columns.Add("英文原文 (原版)", 268);
+            listDict.Columns.Add("中文翻译 (生效中)", 230);
+            listDict.Columns.Add("状态", 78);
             listDict.SelectedIndexChanged += ListDict_SelectedIndexChanged;
 
             cardDictList.Controls.Add(listDict);
@@ -1688,56 +2114,76 @@ try {
 
             // 编辑卡片
             cardDictEdit = new M3Card();
-            cardDictEdit.Location = new Point(0, 336);
-            cardDictEdit.Size = new Size(600, 94);
+            cardDictEdit.Location = new Point(0, 370);
+            cardDictEdit.Size = new Size(620, 100);
 
             lblEditTitle = new Label();
-            lblEditTitle.Text = "选中上方词条修改自定义翻译 (或输入新英文新增)";
-            lblEditTitle.Location = new Point(14, 10);
+            lblEditTitle.Text = "选中上方词条修改自定义翻译 (或输入新英文添加个性化翻译)";
+            lblEditTitle.Location = new Point(16, 10);
             lblEditTitle.AutoSize = true;
-            lblEditTitle.ForeColor = Color.FromArgb(156, 163, 175);
-            lblEditTitle.BackColor = Color.FromArgb(25, 26, 30);
+            lblEditTitle.ForeColor = Color.FromArgb(148, 163, 184);
             lblEditTitle.Font = new Font("Microsoft YaHei UI", 8.5f);
 
+            boxEditEn = new M3Card();
+            boxEditEn.Location = new Point(16, 33);
+            boxEditEn.Size = new Size(224, 32);
+            boxEditEn.CornerRadius = 8;
+            boxEditEn.CardBackColor = Color.FromArgb(14, 17, 24);
+            boxEditEn.CardBottomColor = Color.FromArgb(14, 17, 24);
+            boxEditEn.BorderColor = Color.FromArgb(52, 60, 78);
+            boxEditEn.TopHighlightColor = Color.Transparent;
+
             txtEditEn = new TextBox();
-            txtEditEn.Location = new Point(14, 32);
-            txtEditEn.Size = new Size(220, 24);
-            txtEditEn.BackColor = Color.FromArgb(35, 37, 42);
-            txtEditEn.ForeColor = Color.FromArgb(243, 244, 246);
-            txtEditEn.BorderStyle = BorderStyle.FixedSingle;
+            txtEditEn.Location = new Point(10, 6);
+            txtEditEn.Size = new Size(204, 20);
+            txtEditEn.BackColor = Color.FromArgb(14, 17, 24);
+            txtEditEn.ForeColor = Color.FromArgb(241, 245, 249);
+            txtEditEn.BorderStyle = BorderStyle.None;
+            txtEditEn.HandleCreated += (s, e) => { try { SendMessage(txtEditEn.Handle, EM_SETCUEBANNER, 0, "英文原词 (例如: Connect)"); } catch {} };
+            boxEditEn.Controls.Add(txtEditEn);
+
+            boxEditZh = new M3Card();
+            boxEditZh.Location = new Point(248, 33);
+            boxEditZh.Size = new Size(224, 32);
+            boxEditZh.CornerRadius = 8;
+            boxEditZh.CardBackColor = Color.FromArgb(14, 17, 24);
+            boxEditZh.CardBottomColor = Color.FromArgb(14, 17, 24);
+            boxEditZh.BorderColor = Color.FromArgb(52, 60, 78);
+            boxEditZh.TopHighlightColor = Color.Transparent;
 
             txtEditZh = new TextBox();
-            txtEditZh.Location = new Point(244, 32);
-            txtEditZh.Size = new Size(220, 24);
-            txtEditZh.BackColor = Color.FromArgb(35, 37, 42);
-            txtEditZh.ForeColor = Color.FromArgb(243, 244, 246);
-            txtEditZh.BorderStyle = BorderStyle.FixedSingle;
+            txtEditZh.Location = new Point(10, 6);
+            txtEditZh.Size = new Size(204, 20);
+            txtEditZh.BackColor = Color.FromArgb(14, 17, 24);
+            txtEditZh.ForeColor = Color.FromArgb(241, 245, 249);
+            txtEditZh.BorderStyle = BorderStyle.None;
+            txtEditZh.HandleCreated += (s, e) => { try { SendMessage(txtEditZh.Handle, EM_SETCUEBANNER, 0, "自定义中文翻译..."); } catch {} };
+            boxEditZh.Controls.Add(txtEditZh);
 
             btnSaveWord = new M3Button();
             btnSaveWord.Text = "保存";
-            btnSaveWord.Location = new Point(474, 30);
-            btnSaveWord.Size = new Size(54, 28);
+            btnSaveWord.Location = new Point(482, 33);
+            btnSaveWord.Size = new Size(58, 32);
             btnSaveWord.IsPrimary = true;
             btnSaveWord.Click += BtnSaveWord_Click;
 
             btnResetWord = new M3Button();
             btnResetWord.Text = "还原";
-            btnResetWord.Location = new Point(534, 30);
-            btnResetWord.Size = new Size(54, 28);
+            btnResetWord.Location = new Point(546, 33);
+            btnResetWord.Size = new Size(58, 32);
             btnResetWord.IsDanger = true;
             btnResetWord.Click += BtnResetWord_Click;
 
             Label lblHintEdit = new Label();
-            lblHintEdit.Text = "提示：左侧为英文原词，右侧为您喜欢的中文；点击“保存”即可存入个性化词库。";
-            lblHintEdit.Location = new Point(14, 66);
+            lblHintEdit.Text = "提示：左侧为英文原词，右侧为您的自定义翻译；点击“保存”存入词库后点下方即可即时热生效。";
+            lblHintEdit.Location = new Point(16, 73);
             lblHintEdit.AutoSize = true;
-            lblHintEdit.ForeColor = Color.FromArgb(107, 114, 128);
-            lblHintEdit.BackColor = Color.FromArgb(25, 26, 30);
+            lblHintEdit.ForeColor = Color.FromArgb(100, 116, 139);
             lblHintEdit.Font = new Font("Microsoft YaHei UI", 8f);
 
             cardDictEdit.Controls.Add(lblEditTitle);
-            cardDictEdit.Controls.Add(txtEditEn);
-            cardDictEdit.Controls.Add(txtEditZh);
+            cardDictEdit.Controls.Add(boxEditEn);
+            cardDictEdit.Controls.Add(boxEditZh);
             cardDictEdit.Controls.Add(btnSaveWord);
             cardDictEdit.Controls.Add(btnResetWord);
             cardDictEdit.Controls.Add(lblHintEdit);
@@ -1747,27 +2193,27 @@ try {
             btnApplyHot = new M3Button();
             btnApplyHot.Text = "保存并热生效 (一键注入客户端)";
             btnApplyHot.IsPrimary = true;
-            btnApplyHot.Location = new Point(0, 438);
-            btnApplyHot.Size = new Size(230, 36);
+            btnApplyHot.Location = new Point(0, 480);
+            btnApplyHot.Size = new Size(242, 38);
             btnApplyHot.Click += BtnApplyHot_Click;
 
             btnExportDict = new M3Button();
-            btnExportDict.Text = "导出词库 (JSON)";
-            btnExportDict.Location = new Point(240, 438);
-            btnExportDict.Size = new Size(115, 36);
+            btnExportDict.Text = "导出词库";
+            btnExportDict.Location = new Point(252, 480);
+            btnExportDict.Size = new Size(116, 38);
             btnExportDict.Click += BtnExportDict_Click;
 
             btnImportDict = new M3Button();
-            btnImportDict.Text = "导入词库 (JSON)";
-            btnImportDict.Location = new Point(365, 438);
-            btnImportDict.Size = new Size(115, 36);
+            btnImportDict.Text = "导入词库";
+            btnImportDict.Location = new Point(378, 480);
+            btnImportDict.Size = new Size(116, 38);
             btnImportDict.Click += BtnImportDict_Click;
 
             btnClearAllCustom = new M3Button();
-            btnClearAllCustom.Text = "清空全部自定义";
+            btnClearAllCustom.Text = "清空自定义";
             btnClearAllCustom.IsDanger = true;
-            btnClearAllCustom.Location = new Point(490, 438);
-            btnClearAllCustom.Size = new Size(110, 36);
+            btnClearAllCustom.Location = new Point(504, 480);
+            btnClearAllCustom.Size = new Size(116, 38);
             btnClearAllCustom.Click += BtnClearAllCustom_Click;
 
             panelDict.Controls.Add(btnApplyHot);
@@ -1781,78 +2227,86 @@ try {
             // 面板三：关于与致谢支持 (panelAbout)
             // ====================================================================
             panelAbout = new Panel();
-            panelAbout.Location = new Point(20, 136);
-            panelAbout.Size = new Size(600, 500);
-            panelAbout.BackColor = Color.FromArgb(16, 17, 20);
+            panelAbout.Location = new Point(20, 154);
+            panelAbout.Size = new Size(620, 540);
+            panelAbout.BackColor = Color.FromArgb(11, 13, 18);
             panelAbout.Visible = false;
 
             cardSponsor = new M3Card();
             cardSponsor.Location = new Point(0, 0);
-            cardSponsor.Size = new Size(600, 275);
+            cardSponsor.Size = new Size(620, 286);
+            cardSponsor.AccentColor = Color.FromArgb(245, 158, 11);
+
+            cardQrFrame = new M3Card();
+            cardQrFrame.Location = new Point(220, 16);
+            cardQrFrame.Size = new Size(180, 180);
+            cardQrFrame.CornerRadius = 12;
+            cardQrFrame.CardBackColor = Color.White;
+            cardQrFrame.CardBottomColor = Color.White;
+            cardQrFrame.BorderColor = Color.FromArgb(226, 232, 240);
+            cardQrFrame.TopHighlightColor = Color.Transparent;
 
             picSponsor = new PictureBox();
-            picSponsor.Location = new Point(215, 12);
-            picSponsor.Size = new Size(170, 170);
+            picSponsor.Location = new Point(8, 8);
+            picSponsor.Size = new Size(164, 164);
             picSponsor.SizeMode = PictureBoxSizeMode.Zoom;
-            picSponsor.BackColor = Color.FromArgb(25, 26, 30);
+            picSponsor.BackColor = Color.White;
             picSponsor.Image = ExtractEmbeddedImage("sponsor_qr_png");
+            cardQrFrame.Controls.Add(picSponsor);
 
             lblSponsorQuote = new Label();
             lblSponsorQuote.Text = "“请作者喝瓶冰阔乐吧！”";
             lblSponsorQuote.Font = new Font("Microsoft YaHei UI", 12f, FontStyle.Bold);
-            lblSponsorQuote.ForeColor = Color.FromArgb(245, 158, 11);
-            lblSponsorQuote.BackColor = Color.FromArgb(25, 26, 30);
-            lblSponsorQuote.Location = new Point(0, 192);
-            lblSponsorQuote.Size = new Size(600, 26);
+            lblSponsorQuote.ForeColor = Color.FromArgb(251, 191, 36);
+            lblSponsorQuote.Location = new Point(0, 206);
+            lblSponsorQuote.Size = new Size(620, 26);
             lblSponsorQuote.TextAlign = ContentAlignment.MiddleCenter;
 
             lblSponsorDesc = new Label();
-            lblSponsorDesc.Text = "纯自愿赞赏 · 微信扫码即付 · 您的支持是持续维护与精细化本土翻译的最大动力";
+            lblSponsorDesc.Text = "纯自愿赞赏 · 微信扫码即付 · 您的支持是持续维护与快速适配新版本的最大动力";
             lblSponsorDesc.Font = new Font("Microsoft YaHei UI", 8.5f);
-            lblSponsorDesc.ForeColor = Color.FromArgb(156, 163, 175);
-            lblSponsorDesc.BackColor = Color.FromArgb(25, 26, 30);
-            lblSponsorDesc.Location = new Point(0, 222);
-            lblSponsorDesc.Size = new Size(600, 20);
+            lblSponsorDesc.ForeColor = Color.FromArgb(148, 163, 184);
+            lblSponsorDesc.Location = new Point(0, 236);
+            lblSponsorDesc.Size = new Size(620, 20);
             lblSponsorDesc.TextAlign = ContentAlignment.MiddleCenter;
 
-            cardSponsor.Controls.Add(picSponsor);
+            cardSponsor.Controls.Add(cardQrFrame);
             cardSponsor.Controls.Add(lblSponsorQuote);
             cardSponsor.Controls.Add(lblSponsorDesc);
             panelAbout.Controls.Add(cardSponsor);
 
             cardCopyright = new M3Card();
-            cardCopyright.Location = new Point(0, 285);
-            cardCopyright.Size = new Size(600, 215);
+            cardCopyright.Location = new Point(0, 296);
+            cardCopyright.Size = new Size(620, 230);
+            cardCopyright.AccentColor = Color.FromArgb(59, 130, 246);
 
             lblCopyrightHeader = new Label();
             lblCopyrightHeader.Text = "作者版权归属与项目官方主页";
-            lblCopyrightHeader.Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
-            lblCopyrightHeader.ForeColor = Color.FromArgb(243, 244, 246);
-            lblCopyrightHeader.BackColor = Color.FromArgb(25, 26, 30);
-            lblCopyrightHeader.Location = new Point(16, 12);
-            lblCopyrightHeader.Size = new Size(560, 20);
+            lblCopyrightHeader.Font = new Font("Microsoft YaHei UI", 10f, FontStyle.Bold);
+            lblCopyrightHeader.ForeColor = Color.FromArgb(241, 245, 249);
+            lblCopyrightHeader.Location = new Point(20, 14);
+            lblCopyrightHeader.Size = new Size(580, 22);
 
             lblCopyrightBody = new Label();
             lblCopyrightBody.Text = "开发者 / 维护者：YunLingHUI (GitHub: MoFenginto)\n1. 【完全免费】：本工具由 YunLingHUI 自主研发与维护，永久免费供个人开发者学习与日常效率提升使用。\n2. 【严禁倒卖】：严禁任何个人、商家或机构将本程序（或其任何衍生模块）倒卖、转售、打包捆绑或用于任何形式的商业收费牟利。\n3. 【严禁篡改】：未经作者授权，严禁擅自反编译、恶意修改逻辑、剥离作者信息与赞赏通道进行二次分发。\n4. 【免责声明】：本程序通过纯内存或微创方式提供辅助，不触碰官方云端协议，因个人环境异常造成的任何影响作者概不负责。";
             lblCopyrightBody.Font = new Font("Microsoft YaHei UI", 8.2f);
-            lblCopyrightBody.ForeColor = Color.FromArgb(156, 163, 175);
-            lblCopyrightBody.BackColor = Color.FromArgb(25, 26, 30);
-            lblCopyrightBody.Location = new Point(16, 34);
-            lblCopyrightBody.Size = new Size(568, 125);
+            lblCopyrightBody.ForeColor = Color.FromArgb(148, 163, 184);
+            lblCopyrightBody.Location = new Point(20, 40);
+            lblCopyrightBody.Size = new Size(580, 128);
 
             btnCheckUpdate = new M3Button();
             btnCheckUpdate.Text = "检查最新版本";
             btnCheckUpdate.Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
-            btnCheckUpdate.Location = new Point(30, 168);
-            btnCheckUpdate.Size = new Size(250, 36);
+            btnCheckUpdate.Location = new Point(30, 176);
+            btnCheckUpdate.Size = new Size(266, 38);
             btnCheckUpdate.Click += (s, e) => CheckUpdateAsync(false);
 
             btnOpenGitHub = new M3Button();
             btnOpenGitHub.Text = "访问 GitHub 官方主页 (Star 支持)";
             btnOpenGitHub.IsPrimary = true;
             btnOpenGitHub.Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
-            btnOpenGitHub.Location = new Point(310, 168);
-            btnOpenGitHub.Size = new Size(260, 36);
+            btnOpenGitHub.Location = new Point(324, 176);
+            btnOpenGitHub.Size = new Size(266, 38);
             btnOpenGitHub.Click += (s, e) => {
                 try {
                     Process.Start("https://github.com/MoFenginto/Antigravity-Hans");
@@ -1868,15 +2322,15 @@ try {
             Controls.Add(panelAbout);
 
             // ====================================================================
-            // 5. 底部固定状态提示栏 (上下层叠居中：上为请喝冰阔乐，下为版权声明)
+            // 5. 底部固定状态提示栏
             // ====================================================================
             btnSponsorFooter = new Label();
             btnSponsorFooter.Text = "[ 请作者喝瓶冰阔乐 ]";
             btnSponsorFooter.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
-            btnSponsorFooter.ForeColor = Color.FromArgb(245, 158, 11);
-            btnSponsorFooter.BackColor = Color.FromArgb(16, 17, 20);
-            btnSponsorFooter.Location = new Point(20, 650);
-            btnSponsorFooter.Size = new Size(600, 24);
+            btnSponsorFooter.ForeColor = Color.FromArgb(251, 191, 36);
+            btnSponsorFooter.BackColor = Color.FromArgb(11, 13, 18);
+            btnSponsorFooter.Location = new Point(20, 696);
+            btnSponsorFooter.Size = new Size(620, 24);
             btnSponsorFooter.TextAlign = ContentAlignment.MiddleCenter;
             btnSponsorFooter.Cursor = Cursors.Hand;
             btnSponsorFooter.Click += (s, e) => {
@@ -1894,10 +2348,10 @@ try {
             lblTip = new Label();
             lblTip.Text = "© 2026 YunLingHUI (MoFenginto) 版权所有 · 永久免费 · 严禁倒卖商用";
             lblTip.Font = new Font("Microsoft YaHei UI", 8.5f);
-            lblTip.ForeColor = Color.FromArgb(107, 114, 128);
-            lblTip.BackColor = Color.FromArgb(16, 17, 20);
-            lblTip.Location = new Point(20, 680);
-            lblTip.Size = new Size(600, 24);
+            lblTip.ForeColor = Color.FromArgb(100, 116, 139);
+            lblTip.BackColor = Color.FromArgb(11, 13, 18);
+            lblTip.Location = new Point(20, 724);
+            lblTip.Size = new Size(620, 24);
             lblTip.TextAlign = ContentAlignment.MiddleCenter;
             Controls.Add(lblTip);
         }
@@ -1912,9 +2366,11 @@ try {
             btnNavControl.IsSelected = (tabIndex == 0);
             btnNavDict.IsSelected = (tabIndex == 1);
             btnNavAbout.IsSelected = (tabIndex == 2);
-            btnNavControl.Invalidate();
-            btnNavDict.Invalidate();
-            btnNavAbout.Invalidate();
+            if (cardNavBar != null)
+            {
+                cardNavBar.Invalidate(true);
+                cardNavBar.Update();
+            }
 
             panelControl.Visible = (tabIndex == 0);
             panelDict.Visible = (tabIndex == 1);
@@ -1923,6 +2379,26 @@ try {
             if (tabIndex == 1)
             {
                 FilterDictionary();
+            }
+        }
+
+        private static void SetLabelSafely(Label lbl, string text, Color? color = null)
+        {
+            if (lbl == null) return;
+            bool changed = false;
+            if (lbl.Text != text)
+            {
+                lbl.Text = text;
+                changed = true;
+            }
+            if (color.HasValue && lbl.ForeColor != color.Value)
+            {
+                lbl.ForeColor = color.Value;
+                changed = true;
+            }
+            if (changed && lbl.Parent != null)
+            {
+                lbl.Parent.Invalidate(lbl.Bounds, false);
             }
         }
 
@@ -1998,6 +2474,7 @@ try {
                         ListViewItem lvi = new ListViewItem(item.English);
                         lvi.SubItems.Add(item.ActiveZh);
                         lvi.SubItems.Add(item.IsCustom ? "已自定义" : "默认");
+                        lvi.BackColor = (shown % 2 == 0) ? Color.FromArgb(16, 19, 27) : Color.FromArgb(21, 25, 35);
                         if (item.IsCustom)
                         {
                             lvi.ForeColor = Color.FromArgb(134, 239, 172);
@@ -2074,22 +2551,17 @@ try {
                 progressBar.Stop();
                 if (ok)
                 {
-                    lblTip.Text = "已成功热注入至客户端！界面词条已毫秒级更新生效";
-                    lblTip.ForeColor = Color.FromArgb(168, 218, 181);
-                    MessageBox.Show("自定义词库已即时热生效！\n\n您无需重启客户端，当前活动界面的词条已自动按您的个性化定义重绘。", "热生效成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    SetLabelSafely(lblTip, "已成功热注入至客户端！界面词条已毫秒级更新生效", Color.FromArgb(168, 218, 181));
                 }
                 else
                 {
-                    lblTip.Text = "词库已保存至磁盘；注入提示: " + err;
-                    lblTip.ForeColor = Color.FromArgb(245, 195, 110);
+                    SetLabelSafely(lblTip, "词库已保存至磁盘；注入提示: " + err, Color.FromArgb(245, 195, 110));
                 }
             }
             else
             {
                 progressBar.Stop();
-                lblTip.Text = "自定义词库已保存！下次启动 Antigravity 时将自动以最高优先级生效";
-                lblTip.ForeColor = Color.FromArgb(168, 218, 181);
-                MessageBox.Show("自定义词库已成功保存！\n\n当前 Antigravity 客户端未运行，下次启动时将自动加载生效。", "保存成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                SetLabelSafely(lblTip, "自定义词库已保存！下次启动 Antigravity 时将自动以最高优先级生效", Color.FromArgb(168, 218, 181));
             }
         }
 
@@ -2539,8 +3011,7 @@ try {
 
                 if (isPatched)
                 {
-                    lblSubTitle.Text = "宿主版本: (" + verStr + ") | 深度固化汉化就绪";
-                    lblSubTitle.ForeColor = Color.FromArgb(168, 218, 181);
+                    SetLabelSafely(lblSubTitle, "宿主版本: (" + verStr + ") | 深度固化汉化就绪", Color.FromArgb(168, 218, 181));
                     pillStatus.IsSuccess = true;
                     pillStatus.IsWarning = false;
                     pillStatus.IsSafeMode = false;
@@ -2551,15 +3022,14 @@ try {
                     btnSafeStart.IsDanger = false;
                     btnSafeStart.Enabled = false;
                     btnSafeStart.Invalidate();
-                    lblSafeModeDesc.Text = "如需切换为纯内存零改动模式，请先点击下方“恢复官方出厂原版”。";
+                    SetLabelSafely(lblSafeModeDesc, "如需切换为纯内存零改动模式，请先点击下方“恢复官方出厂原版”。");
                 }
                 else if (isRunning && cdpPort > 0)
                 {
                     btnSafeStart.Enabled = true;
                     if (memoryZhEnabled)
                     {
-                        lblSubTitle.Text = "宿主版本: (" + verStr + ") | 安全纯内存中文运行中 (Port:" + cdpPort + ")";
-                        lblSubTitle.ForeColor = Color.FromArgb(145, 215, 250);
+                        SetLabelSafely(lblSubTitle, "宿主版本: (" + verStr + ") | 安全纯内存中文运行中 (Port:" + cdpPort + ")", Color.FromArgb(145, 215, 250));
                         pillStatus.IsSuccess = false;
                         pillStatus.IsWarning = false;
                         pillStatus.IsSafeMode = true;
@@ -2569,12 +3039,11 @@ try {
                         btnSafeStart.IsPrimary = false;
                         btnSafeStart.IsDanger = true;
                         btnSafeStart.Invalidate();
-                        lblSafeModeDesc.Text = "当前纯内存中文生效中。点击按钮一秒无损切回官方纯英文。";
+                        SetLabelSafely(lblSafeModeDesc, "当前纯内存中文生效中。点击按钮一秒无损切回官方纯英文。");
                     }
                     else
                     {
-                        lblSubTitle.Text = "宿主版本: (" + verStr + ") | 官方纯英文环境 (调试管道已就绪)";
-                        lblSubTitle.ForeColor = Color.FromArgb(185, 190, 198);
+                        SetLabelSafely(lblSubTitle, "宿主版本: (" + verStr + ") | 官方纯英文环境 (调试管道已就绪)", Color.FromArgb(185, 190, 198));
                         pillStatus.IsSuccess = false;
                         pillStatus.IsWarning = false;
                         pillStatus.IsSafeMode = false;
@@ -2584,14 +3053,13 @@ try {
                         btnSafeStart.IsPrimary = true;
                         btnSafeStart.IsDanger = false;
                         btnSafeStart.Invalidate();
-                        lblSafeModeDesc.Text = "官方 ASAR 保持 100% 原版签名；点击一键在运行中开启纯内存中文。";
+                        SetLabelSafely(lblSafeModeDesc, "官方 ASAR 保持 100% 原版签名；点击一键在运行中开启纯内存中文。");
                     }
                 }
                 else
                 {
                     btnSafeStart.Enabled = true;
-                    lblSubTitle.Text = "宿主版本: (" + verStr + ") | 官方纯净英文原版";
-                    lblSubTitle.ForeColor = Color.FromArgb(185, 190, 198);
+                    SetLabelSafely(lblSubTitle, "宿主版本: (" + verStr + ") | 官方纯净英文原版", Color.FromArgb(185, 190, 198));
                     pillStatus.IsSuccess = false;
                     pillStatus.IsWarning = false;
                     pillStatus.IsSafeMode = false;
@@ -2601,7 +3069,7 @@ try {
                     btnSafeStart.IsPrimary = true;
                     btnSafeStart.IsDanger = false;
                     btnSafeStart.Invalidate();
-                    lblSafeModeDesc.Text = "官方 ASAR 保持 100% 原版签名；通过内存通道无痕注入，随用随开。";
+                    SetLabelSafely(lblSafeModeDesc, "官方 ASAR 保持 100% 原版签名；通过内存通道无痕注入，随用随开。");
                 }
                 pillStatus.Invalidate();
 
@@ -2619,8 +3087,7 @@ try {
                                 {
                                     if (!IsDisposed)
                                     {
-                                        lblCacheSize.Text = "可释放临时缓存体积: " + szStr;
-                                        lblCacheSize.ForeColor = Color.FromArgb(185, 190, 198);
+                                        SetLabelSafely(lblCacheSize, "可释放临时缓存体积: " + szStr, Color.FromArgb(148, 163, 184));
                                     }
                                 }
                                 catch {}
@@ -2631,6 +3098,32 @@ try {
                 });
             }
             catch {}
+        }
+
+        private static bool KillAntigravityProcesses()
+        {
+            try
+            {
+                Process[] procs = Process.GetProcessesByName("Antigravity");
+                foreach (Process p in procs)
+                {
+                    try
+                    {
+                        if (!p.HasExited)
+                        {
+                            p.Kill();
+                            p.WaitForExit(3000);
+                        }
+                    }
+                    catch {}
+                }
+                Thread.Sleep(600);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private bool EnsureProcessClosed()
@@ -2647,26 +3140,13 @@ try {
 
             if (res != DialogResult.Yes) return false;
 
-            try
+            if (KillAntigravityProcesses())
             {
-                foreach (Process p in procs)
-                {
-                    try
-                    {
-                        if (!p.HasExited)
-                        {
-                            p.Kill();
-                            p.WaitForExit(3000);
-                        }
-                    }
-                    catch {}
-                }
-                Thread.Sleep(500);
                 return true;
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show("安全退出进程失败: " + ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("安全退出进程失败，请手动退出 Antigravity 客户端后重试。", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -2797,6 +3277,27 @@ try {
                 return;
             }
 
+            if (isAlreadyRunning && detected == 0)
+            {
+                DialogResult dr = MessageBox.Show(
+                    "检测到 Antigravity 客户端正在运行，但当前未开放纯内存调试通道（无法直接挂载内存补丁）。\n\n是否需要为您安全重启客户端以立即开启纯内存中文？\n\n(点击【是】自动退出并重新启动；点击【否】返回)",
+                    "提示",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+                if (dr == DialogResult.Yes)
+                {
+                    KillAntigravityProcesses();
+                    isAlreadyRunning = false;
+                }
+                else
+                {
+                    lblTip.Text = "提示: 请先退出客户端再点击启动，或点击下方的【一键深度固化汉化】";
+                    lblTip.ForeColor = Color.FromArgb(245, 195, 110);
+                    return;
+                }
+            }
+
             memoryZhEnabled = true;
             SaveConfig();
 
@@ -2878,19 +3379,11 @@ try {
 
                         if (injectedSuccess)
                         {
-                            lblTip.Text = "纯内存静默汉化成功！官方 asar 零改动，零封号风险";
-                            lblTip.ForeColor = Color.FromArgb(168, 218, 181);
-                            MessageBox.Show(
-                                "安全纯内存中文模式已就绪！\n\n- 本地磁盘 asar 100% 保持官方原版 4.48MB；\n- 官方数字签名完好，零封号风险；\n- 您可以随时点击此按钮一键切回英文。",
-                                "纯内存中文已就绪",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information
-                            );
+                            SetLabelSafely(lblTip, "纯内存静默汉化成功！官方 asar 零改动，零封号风险", Color.FromArgb(168, 218, 181));
                         }
                         else
                         {
-                            lblTip.Text = "注入提示: " + (!string.IsNullOrEmpty(lastError) ? lastError : "等待页面就绪超时");
-                            lblTip.ForeColor = Color.FromArgb(245, 195, 110);
+                            SetLabelSafely(lblTip, "注入提示: " + (!string.IsNullOrEmpty(lastError) ? lastError : "等待页面就绪超时"), Color.FromArgb(245, 195, 110));
                         }
                     }));
                 }
@@ -2959,32 +3452,11 @@ try {
                 progressBar.Stop();
                 RefreshState();
 
-                lblTip.Text = string.Format("固化汉化成功！耗时 {0:F2} 秒", sw.Elapsed.TotalSeconds);
-                lblTip.ForeColor = Color.FromArgb(168, 218, 181);
-
-                DialogResult res = MessageBox.Show(
-                    "深度固化汉化成功！已完成全词全句精准匹配与整树剪枝。\n\n是否立即启动 Antigravity？",
-                    "完成",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Information
+                SetLabelSafely(
+                    lblTip,
+                    string.Format("深度固化汉化成功！耗时 {0:F2} 秒（直接双击官方图标即可启动）", sw.Elapsed.TotalSeconds),
+                    Color.FromArgb(168, 218, 181)
                 );
-
-                if (res == DialogResult.Yes)
-                {
-                    string exe = Path.Combine(appPath, "Antigravity.exe");
-                    if (File.Exists(exe))
-                    {
-                        ProcessStartInfo psi = new ProcessStartInfo();
-                        psi.FileName = exe;
-                        psi.WorkingDirectory = appPath;
-                        psi.UseShellExecute = true;
-                        if (chkLargeMemory.Checked)
-                        {
-                            psi.Arguments = "--js-flags=\"--max-old-space-size=8192\"";
-                        }
-                        Process.Start(psi);
-                    }
-                }
             }
             catch (Exception ex)
             {
@@ -3245,11 +3717,7 @@ try {
 
                             if (btnUpdateNotice != null)
                             {
-                                lblAppTitle.Text = "Antigravity 汉化工具";
-                                int titleRight = lblAppTitle.Right > 0 ? lblAppTitle.Right : 166;
-                                btnUpdateNotice.Text = "新版 " + newVer + " (点此升级)";
-                                btnUpdateNotice.Location = new Point(titleRight + 10, 13);
-                                btnUpdateNotice.Size = new Size(160, 26);
+                                btnUpdateNotice.Text = "升级 " + newVer;
                                 btnUpdateNotice.Visible = true;
                             }
 
@@ -3412,6 +3880,12 @@ try {
 
     public class UpdateDownloadForm : Form
     {
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, string lParam);
+        private const int EM_SETCUEBANNER = 0x1501;
+
         private Label lblTitle;
         private Label lblStatus;
         private ProgressBar progressBar;
@@ -3420,6 +3894,20 @@ try {
         private string downloadUrl;
         private string targetExePath;
         private string tempNewExe;
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            try
+            {
+                int darkMode = 1;
+                if (DwmSetWindowAttribute(Handle, 20, ref darkMode, sizeof(int)) != 0)
+                {
+                    DwmSetWindowAttribute(Handle, 19, ref darkMode, sizeof(int));
+                }
+            }
+            catch {}
+        }
 
         public UpdateDownloadForm(string url, string targetPath, string versionTag)
         {
@@ -3433,8 +3921,8 @@ try {
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
-            BackColor = Color.FromArgb(20, 21, 24);
-            ForeColor = Color.FromArgb(227, 227, 227);
+            BackColor = Color.FromArgb(14, 17, 24);
+            ForeColor = Color.FromArgb(241, 245, 249);
             Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Regular);
 
             lblTitle = new Label();

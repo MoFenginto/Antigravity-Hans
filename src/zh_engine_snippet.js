@@ -21,6 +21,459 @@ try {
           electron.ipcRenderer.__zh_hooked = true;
           const rawInvoke = electron.ipcRenderer.invoke;
           var zhNativeMap = window.__agZhNativeMap = {
+            "New": "最新",
+            "Leaving Soon": "即将下线",
+            "Paid Pro": "Pro 会员专享",
+            "Paid Ultra": "Ultra 会员专享",
+            "Extra High": "极高",
+            "Minimal": "极简",
+            "Runs on this machine": "在当前电脑上本地运行",
+            "Runs in a cloud environment": "在云端环境中运行",
+            "Cloning locally…": "正在克隆到本地...",
+            "Cloning locally...": "正在克隆到本地...",
+            "Search Hosts…": "搜索主机...",
+            "Search Hosts...": "搜索主机...",
+            "No hosts in ~/.ssh/config yet": "在 ~/.ssh/config 中暂无主机记录",
+            "No matching hosts": "无匹配的主机",
+            "Create a project on a machine you reach over SSH. It opens in that host's own window.": "在可通过 SSH 访问的远程机器上创建项目。它将在该主机独立的窗口中打开。",
+            "Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.": "配置浏览器子智能体允许与禁止访问的网址规则。它在内置浏览器中运行，无需单独安装浏览器。",
+            "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires": "配置浏览器子智能体（通过 /browser 调用）允许与禁止访问的网址规则。需要",
+            "Return to Inbox": "放回收件箱",
+            "Resolve": "标记为已解决",
+            "Replace the default browser right-click menu with quick actions.": "使用快捷操作菜单替代浏览器默认的右键菜单。",
+            "Search settings": "搜索设置项",
+            "Reply in thread": "在子线程中回复",
+            "Open conversation": "打开对话",
+            "Sent as a quiet FYI (delivered on next turn without waking agent)": "作为静默提示发送（将在下一轮对话送达，不会立即唤醒智能体）",
+            "Previous (older) match (Shift+Enter)": "上一个匹配项 (Shift+Enter)",
+            "Next (newer) match (Enter)": "下一个匹配项 (Enter)",
+            "Close search (Esc)": "关闭搜索 (Esc)",
+            "Organization prepaid wallet is empty": "组织预付费余额已用尽",
+            "Environment paused": "运行环境已暂停",
+            "Resume it to see its git changes.": "恢复环境后可查看其 Git 变更。",
+            "Creates a git worktree of this repository, with a working copy of its own.": "为当前仓库创建一个拥有独立工作副本的 Git 工作树。",
+            "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "选择任务编排器使用的模型组合。用更强大聪明的编排模型搭配更快速省钱的执行模型，以更少 Token 换取高质量结果。",
+            "Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.": "“默认”使用服务端智能路由与编排配额；“自定义”可为编排和执行分别固定指定模型。",
+            "Enter value (hidden after saving; multiline supported)": "输入值（保存后将隐藏显示；支持多行文本）",
+            "Saved securely. Secret values are hidden after saving.": "已安全保存。机密内容在保存后将隐藏显示。",
+            "Render display math in leqno style (left-justified tags).": "使用 leqno 样式渲染块级数学公式（编号标签左对齐）。",
+            "Turn on strict / LaTeX faithfulness mode, which throws an error if the input uses features that are not supported by LaTeX.": "开启严格 LaTeX 保真模式（若输入包含 LaTeX 不支持的特性将报错）。",
+            "Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).": "通过初始提示词创建新 Cog 工作区时使用的 Git-on-Borg 仓库（例如 chromium/chromium/src）。",
+            "Fill": "填充",
+            "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).": "使用 Chrome DevTools MCP 进行网页调试、性能分析、网络请求排查与浏览器自动化交互（不适用于 --slim 精简模式）。",
+            "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.": "通过 HTTP+JSON 接口以编程方式管理本地 Antigravity 对话：创建、列表、重命名、归档、置顶、星标、分组、读取运行状态与删除。",
+            "Build, package, and debug MCP Apps for Antigravity: MCP server tools whose results render as interactive UI in the conversation, in the side pane, or full-page from the sidebar. Use when adding a UI to an MCP tool, building or theming the app itself, packaging it as a plugin, or debugging an app that doesn't render or behave as expected.": "为 Antigravity 构建、打包和调试 MCP 交互式界面应用，使其工具结果可在对话、侧边栏或全页中以交互 UI 渲染。",
+            "Migrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill).": "将其他 AI 编程工具（Claude Code、Codex、Cursor、Gemini CLI）的 MCP 服务器、技能、斜杠命令、子智能体和规则迁移打包为一个全新的 Antigravity 插件。",
+            "(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.": "（预览版 · 消耗较高配额）启动蜂群协作：多个智能体在各自独立对话中并行处理同一任务的不同拆分子项，并通过共享消息板协同汇报与交叉审核。",
+            "ONLY for the native-swarm worker whose brief says it is the monitor. On a timer, it checks whether the whole swarm has stalled and calls on the one member who can unstick it. Coordinators and other workers: do not load this.": "仅限原生蜂群协作中指定为“监控员”的成员使用：定时检查整个蜂群是否停滞并唤醒对应成员（协调者与其他成员请勿加载）。",
+            "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.": "仅限活动 /swarm 会话中的协调者使用：用于编写蜂群目标、工作分组与截图时间线概览，请在分配首批工作成员前加载。",
+            "Open SSH Host": "打开 SSH 远程主机",
+            "Connect to SSH Host": "连接到 SSH 远程主机",
+            "Enter [user@]host[:port], or pick a host from your SSH config.": "输入 [用户名@]主机[:端口]，或从您的 SSH 配置文件中选择主机。",
+            "Then create the project in its window.": "然后在打开的窗口中创建项目。",
+            "Enter [user@]host[:port], or pick a host from your SSH config. Then create the project in its window.": "输入 [用户名@]主机[:端口]，或从您的 SSH 配置文件中选择主机。然后在打开的窗口中创建项目。",
+            "Connect": "连接",
+            "Choose File…": "选择文件...",
+            "Choose File...": "选择文件...",
+            "~/.ssh/config (default)": "~/.ssh/config (默认)",
+            "(default)": "(默认)",
+            "No hosts in ": "在 ",
+            " yet. Type one above.": " 中暂无主机记录，请在上方输入。",
+            "No hosts in ~/.ssh/config yet. Type one above.": "在 ~/.ssh/config 中暂无主机记录，请在上方输入。",
+            "Hide from this list": "从此列表中隐藏",
+            "Show in the list again": "重新在列表中显示",
+            "Hidden hosts": "已隐藏的主机",
+            "1 hidden host": "1 个已隐藏的主机",
+            "Remove from Recent": "从最近使用中移除",
+            "A host can't contain spaces.": "主机地址不能包含空格。",
+            "The Hub sent an unexpected response.": "服务中枢返回了意外的响应。",
+            "connect() resolved to an unexpected value": "connect() 返回了意外的值",
+            "SSH host": "SSH 主机",
+            "SSH Host": "SSH 主机",
+            "SSH Config": "SSH 配置文件",
+            "Show Details": "显示详情",
+            "Recent": "最近使用",
+            "use default": "使用默认配置",
+            "Use default": "使用默认配置",
+            "Hey there, what should we build today?": "你好，今天想构建什么？",
+            "Welcome back. Where should we pick up?": "欢迎回来。我们从哪里继续？",
+            "Good to see you. What's next?": "很高兴见到你。接下来做什么？",
+            "Copy": "复制",
+            "Table options": "表格操作选项",
+            "Breadcrumb": "面包屑导航",
+            "Open in Side Panel": "在侧边栏中打开",
+            "Open with": "打开方式",
+            "Open in tab": "在新标签页中打开",
+            "Copy link": "复制链接",
+            "Copy command": "复制命令",
+            "Copy code": "复制代码",
+            "Copy version details": "复制版本详情",
+            "Copied version details": "已复制版本详情",
+            "Copy transcript": "复制对话记录",
+            "Copied transcript": "已复制对话记录",
+            "Copy error messages": "复制错误信息",
+            "Copy gh auth login command": "复制 gh 身份登录命令",
+            "Hide Error": "隐藏错误",
+            "Show Error": "显示错误",
+            "Hide advanced": "隐藏高级选项",
+            "Cmd+click to open": "按住 Cmd 并点击打开",
+            "Ctrl+click to open": "按住 Ctrl 并点击打开",
+            "Inspect element to comment": "审查元素并添加批注",
+            "Exit inspect element mode (Esc)": "退出元素审查模式 (Esc)",
+            "View or edit comment": "查看或编辑批注",
+            "Add Comment": "添加批注",
+            "Save Comment": "保存批注",
+            "Edit Comment": "编辑批注",
+            "Remove from history": "从历史记录中移除",
+            "Dismiss notification": "忽略通知",
+            "Dismiss error": "关闭错误提示",
+            "Dismiss Tip": "关闭提示",
+            "Dismiss suggestion": "忽略建议",
+            "Dismiss microphone warning": "关闭麦克风警告",
+            "Dismiss artifact update notice": "关闭产物更新通知",
+            "Dismiss text selection notice": "关闭文本选中提示",
+            "Previous card": "上一张卡片",
+            "Next card": "下一张卡片",
+            "Click to disable tool": "点击禁用工具",
+            "Click to enable tool": "点击启用工具",
+            "Review permissions": "审查权限",
+            "Open in File Manager": "在文件资源管理器中打开",
+            "Open in File Explorer": "在文件资源管理器中打开",
+            "Reveal in File Explorer": "在文件资源管理器中显示",
+            "Reveal in Finder": "在访达中显示",
+            "Open search in external browser": "在外部浏览器中打开搜索",
+            "Knowledge Work": "知识工作模式",
+            "Simplified interface for research, writing, and everyday tasks.": "面向调研、写作与日常任务的精简界面。",
+            "Software Engineering": "软件工程模式",
+            "Full interface for coding, developer tools, and managing agents.": "面向编程开发、开发者工具与智能体管理的完整界面。",
+            "Enable telemetry": "启用遥测数据收集",
+            "Marketing emails": "接收推广邮件",
+            "Tool permissions": "工具调用权限",
+            "Network access rules": "网络访问规则",
+            "File access rules": "文件访问规则",
+            "Plugin permissions": "插件权限",
+            "Changes plugins can make without asking.": "插件无需询问即可执行的操作变更。",
+            "Modify permissions for file and terminal tools.": "修改文件与终端工具的操作权限。",
+            "Cloud Permissions": "云端权限",
+            "Enable sandbox mode": "启用沙箱模式",
+            "Security preset": "安全预设",
+            "Permission preset": "权限预设",
+            "Input Box": "对话输入框",
+            "Queued messages": "排队中的消息",
+            "Choose which key sends a message in the chat composer.": "选择在对话输入栏中发送消息的按键。",
+            "Press Enter to send, Shift+Enter for a new line.": "按 Enter 发送，按 Shift+Enter 换行。",
+            "Press Ctrl+Enter to send, Enter for a new line.": "按 Ctrl+Enter 发送，按 Enter 换行。",
+            "Press Cmd+Enter to send, Enter for a new line.": "按 Cmd+Enter 发送，按 Enter 换行。",
+            "Enter to send": "按 Enter 发送",
+            "Send message": "发送消息",
+            "Font size": "字体大小",
+            "Code Preview": "代码预览",
+            "Custom context menus": "自定义右键菜单",
+            "Screen reader mode": "屏幕阅读器模式",
+            "Conversation steps": "对话步骤展示粒度",
+            "Conversation width": "对话区宽度",
+            "Terminal placement": "终端停靠位置",
+            "Markdown artifact width": "Markdown 产物宽度",
+            "Context and quota indicator": "上下文与配额指示器",
+            "Markdown view mode": "Markdown 视图模式",
+            "Enable notifications for agent": "启用智能体系统通知",
+            "Enable sounds for agent": "启用智能体提示音",
+            "Browser actuation rules": "浏览器自动化操作规则",
+            "Browser JavaScript execution policy": "浏览器 JavaScript 执行策略",
+            "Enable browser agent": "启用浏览器智能体",
+            "Open links in": "链接打开方式",
+            "Download location": "下载保存位置",
+            "Prevent sleep": "阻止系统休眠",
+            "Keep in menu bar": "保留在菜单栏中",
+            "Device name": "设备名称",
+            "Enter device name...": "输入设备名称...",
+            "Remote Control link": "远程控制链接",
+            "Your plan:": "您的套餐：",
+            "Enable AI credit overages": "允许超额使用 AI 点数",
+            "Developer-only tools. These settings do not affect other users.": "仅供开发者使用的工具。这些设置仅保存在本地，不会影响其他用户。",
+            "Background color picker": "背景色选择器",
+            "Foreground color picker": "前景色选择器",
+            "Accent color picker": "强调色选择器",
+            "Background": "背景色",
+            "Foreground": "前景色",
+            "Accent": "强调色",
+            "Contrast": "对比度",
+            "Comment on Selection": "对选中内容发表批注",
+            "Side Question Selection": "针对选中内容发起旁路提问",
+            "Terminal: Select All": "终端：全选",
+            "New Window": "新建窗口",
+            "Application Menu": "应用程序菜单",
+            "Orchestrator Settings": "编排器设置",
+            "Orchestrator model selection": "编排器模型选择",
+            "Orchestrator Model": "编排器模型",
+            "Executor Model": "执行器模型",
+            "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.": "负责执行计划：搜索、编辑、构建与测试，建议选择响应更快、成本更低的模型。",
+            "Orchestrator": "任务编排器",
+            "Manage your keybinding scheme and customize shortcuts in VS Code.": "管理您的快捷键方案并在 VS Code 中自定义键位绑定。",
+            "Keybinding Scheme": "快捷键方案",
+            "Choose between non-colliding VS Code defaults or standalone Antigravity chords.": "选择无冲突的 VS Code 默认快捷键，或使用独立的 Antigravity 组合键。",
+            "Customize Shortcuts": "自定义快捷键",
+            "All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.": "所有已激活的 Antigravity 快捷键和用户自定义覆盖项均直接由 VS Code 管理。",
+            "VS Code Default": "VS Code 默认方案",
+            "Antigravity (AGY) Style": "Antigravity (AGY) 风格",
+            "VS Code keyboard shortcuts": "VS Code 键盘快捷键",
+            "Customize Sidebar": "自定义侧边栏",
+            "Show Automations": "显示自动化任务",
+            "Show Plugins": "显示插件入口",
+            "Subtitle": "副标题显示",
+            "Decorations": "状态角标与装饰",
+            "Manual Order": "手动排序",
+            "Working Section": "工作进行中分组",
+            "Auto-Resolve": "自动归类已解决",
+            "Last Activity": "最近活动时间",
+            "Inbox Mode": "收件箱模式",
+            "Needs Input": "等待输入",
+            "Unread": "未读消息",
+            "Inbox": "收件箱",
+            "Resolved": "已解决",
+            "Clear Browsing Data?": "清除浏览数据？",
+            "Choose what to clear from the built-in browser. It can't be undone.": "选择要从内置浏览器中清除的数据，此操作无法撤销。",
+            "Cookies by Site": "按站点查看 Cookie",
+            "Sites with cookies": "包含 Cookie 的站点",
+            "Search sites...": "搜索站点域名...",
+            "No sites have cookies in the built-in browser.": "内置浏览器中暂无任何站点存储 Cookie。",
+            "Cleared built-in browser data": "已清除内置浏览器数据",
+            "Cleared built-in browser history": "已清除内置浏览器历史记录",
+            "Cookies the built-in browser stores for each site.": "内置浏览器为各个站点保存的 Cookie 数据。",
+            "Couldn't clear browsing data. Try again.": "无法清除浏览数据，请重试。",
+            "Browsing data": "浏览数据",
+            "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "清除内置浏览器的历史记录、Cookie 与站点数据，或按站点单独管理。",
+            "Address bar": "地址栏",
+            "Address bar suggestions": "地址栏建议",
+            "Close downloads": "关闭下载列表",
+            "Close references": "关闭引用列表",
+            "References": "参考引用",
+            "File path breadcrumbs": "文件路径面包屑",
+            "What counts as a document": "哪些文件会被统计为文档",
+            "Documents": "文档资料",
+            "Browser steps": "浏览器操作步骤",
+            "Browser Use": "浏览器使用控制",
+            "Resize side question panel": "调整旁路提问面板大小",
+            "Previous side question": "上一个旁路提问",
+            "Next side question": "下一个旁路提问",
+            "Delete side question": "删除旁路提问",
+            "Minimize side question": "最小化旁路提问",
+            "Stop side question": "停止旁路提问",
+            "Continue as a new conversation": "作为新对话继续",
+            "This side question isn't available in this conversation.": "当前对话中不可用此旁路提问。",
+            "The main conversation's input isn't available right now.": "主对话的输入框当前暂不可用。",
+            "Insert into main conversation": "插入到主对话中",
+            "Send a message in the main conversation first to start a side question": "请先在主对话中发送一条消息以开启旁路提问",
+            "Personal agent running as you": "以您本人身份运行的个人智能体",
+            "Shared agent for your team": "团队共享智能体",
+            "New agent": "新建智能体",
+            "No agents": "暂无智能体",
+            "Delete agent": "删除智能体",
+            "Filter agents": "筛选智能体",
+            "Coordinators Options": "协调器选项",
+            "Plugins Options": "插件选项",
+            "Show or Hide Plugins": "显示或隐藏插件",
+            "Coordinator name": "协调器名称",
+            "Choose icon and color": "选择图标与颜色",
+            "Filter plugins": "筛选插件",
+            "Review bundle before adding": "添加前审查扩展包",
+            "No longer available": "已下架或不再可用",
+            "Installed separately": "已单独安装",
+            "Disabling or removing this bundle doesn't affect it.": "禁用或移除此集合包不会影响已单独安装的项。",
+            "Clone from Remote": "从远程克隆",
+            "Clone from This Computer": "从当前电脑克隆",
+            "Toggle Virtual Machine": "切换虚拟机",
+            "Back to home": "返回首页",
+            "Reload app": "重新加载应用",
+            "Stop Task": "停止任务",
+            "Interrupt Agent": "中断智能体",
+            "Media actions": "媒体操作",
+            "Recent files": "最近文件",
+            "Capture Screenshot": "捕获屏幕截图",
+            "Capture Console Logs": "捕获控制台日志",
+            "Good Response": "回复不错",
+            "Bad Response": "回复欠佳",
+            "Cancel questionnaire": "取消问卷询问",
+            "Type your own answer": "输入您自己的回答",
+            "Remove audio": "移除音频",
+            "Confirm Selection": "确认选择",
+            "Zoom out (-)": "缩小界面 (-)",
+            "Zoom in (+)": "放大界面 (+)",
+            "Filter rows": "筛选行",
+            "Clear row filter": "清除行筛选",
+            "Filter files": "筛选文件",
+            "Clear file filter": "清除文件筛选",
+            "Clear filter": "清除筛选",
+            "Clear Search": "清除搜索",
+            "Switch To": "切换到",
+            "Manage hooks": "管理钩子 (Hooks)",
+            "New automation": "新建自动化任务",
+            "Start Automation": "启动自动化任务",
+            "Remove trigger": "移除触发器",
+            "Close Logs Modal": "关闭日志弹窗",
+            "Context usage": "上下文使用率",
+            "Conversation Telemetry": "对话遥测信息",
+            "Telemetry": "遥测统计",
+            "Unsent draft": "未发送草稿",
+            "Stalled": "已停滞",
+            "Provisioning": "正在准备环境中",
+            "Active": "运行中",
+            "Updating": "正在更新",
+            "Ready": "已就绪",
+            "Pending": "等待中",
+            "Disconnected": "已断开连接",
+            "Couldn't connect": "无法连接",
+            "Permission denied": "权限被拒绝",
+            "Already exists": "已存在",
+            "Not found": "未找到",
+            "Not Found": "未找到",
+            "Unknown error": "未知错误",
+            "Try again": "重试",
+            "Select": "选择",
+            "Select an option": "选择一个选项",
+            "Select...": "请选择...",
+            "Saved": "已保存",
+            "Replace with": "替换为",
+            "Replace with New": "替换为新建",
+            "UI plugins": "界面插件",
+            "Build With Google plugins": "Build With Google 扩展插件",
+            "Include Jetski default customizations": "包含默认内置自定义配置",
+            "Allow microphone access to start Voice": "请允许访问麦克风以开启语音模式",
+            "No microphone found. Connect one.": "未检测到麦克风设备，请先连接。",
+            "Microphone is in use or unavailable.": "麦克风正被其他程序占用或不可用。",
+            "Microphone didn't respond.": "麦克风未响应。",
+            "Microphone blocked": "麦克风权限被阻止",
+            "Voice dictation unavailable": "语音听写暂不可用",
+            "Stop transcription": "停止语音转写",
+            "Previous voice": "上一个音色",
+            "Next voice": "下一个音色",
+            "Listening. Ask anything.": "正在聆听，请随时提问。",
+            "Upload to Agent": "上传给智能体",
+            "Save Video": "保存视频",
+            "Download video": "下载视频",
+            "Download image": "下载图片",
+            "Connecting to language server...": "正在连接到语言服务...",
+            "Action requires your attention": "有操作需要您的关注确认",
+            "Requesting your permission to open URL:": "请求您的授权以打开链接：",
+            "Requesting your permission:": "正在请求您的授权：",
+            "Sign out of this server?": "确定退出此服务器吗？",
+            "Remote instance is unreachable": "远程实例当前不可达",
+            "The remote workspace is not running": "远程工作区当前未运行",
+            "Available CEL field tokens and helpers": "可用的 CEL 字段与辅助函数",
+            "Indexed CEL helper functions": "索引化的 CEL 辅助函数",
+            "Available CEL helper functions": "可用的 CEL 辅助函数",
+            "Self-watch target presets": "自监视目标预设",
+            "When it runs": "触发时机",
+            "Where": "执行位置",
+            "When": "触发条件",
+            "Name": "名称",
+            "Task": "任务",
+            "Prompt": "提示词",
+            "Reads": "读取权限",
+            "File reads": "文件读取",
+            "File writes": "文件写入",
+            "Terminal commands": "终端命令",
+            "Commands outside sandbox": "沙箱外命令",
+            "Browser actions": "浏览器操作",
+            "Read files": "读取文件",
+            "Write files": "写入文件",
+            "Permission": "权限",
+            "Get Started": "立即开始",
+            "Get started": "立即开始",
+            "Pull Requests": "拉取请求 (PR)",
+            "Refresh all credentials": "刷新全部凭据",
+            "Reset to preset": "重置为预设值",
+            "Reset overrides": "重置覆盖设置",
+            "Manage License": "管理许可证",
+            "Billing model": "计费模式",
+            "Pay As You Go": "按量付费",
+            "Available licenses": "可用许可证",
+            "Not signed in": "未登录",
+            "System default app": "系统默认应用",
+            "Customizations views": "自定义面板视图",
+            "Cloud conversation": "云端对话",
+            "Conversation name": "对话名称",
+            "New conversation button": "新建对话按钮",
+            "Workspace mismatch actions": "工作区不匹配操作",
+            "Failed to send": "发送失败",
+            "Failed to attach file": "附加文件失败",
+            "Failed to process image": "处理图片失败",
+            "Failed to capture screenshot": "截取屏幕失败",
+            "Failed to load media": "加载媒体文件失败",
+            "Failed to read file": "读取文件失败",
+            "Downloading Update": "正在下载更新",
+            "Install Update": "安装更新",
+            "Installing Update": "正在安装更新",
+            "Checking for updates...": "正在检查更新...",
+            "Update Available": "发现新版本可用",
+            "The agent has questions for you:": "智能体有几个问题需要向您请教：",
+            "The agent has a question for you:": "智能体有一个问题需要向您请教：",
+            "Requesting your permission in Terminal:": "正在内置终端中请求您的授权：",
+            "GitHub API rate limit exceeded. Try again shortly.": "已超过 GitHub API 访问速率限制。请稍后重试。",
+            "Show in File Manager": "在文件资源管理器中显示",
+            "Code block": "代码块",
+            "Code snippet": "代码片段",
+            "This file type is not currently supported in remote mode": "远程模式下当前暂不支持此文件类型",
+            "Your sign-in needs an update. Sign in again to use Voice.": "您的登录状态需要更新。请重新登录以使用语音模式。",
+            "Your sign-in needs an update.": "您的登录状态需要更新。",
+            "Sign in again": "重新登录",
+            "Privacy Settings": "隐私设置",
+            "System Settings": "系统设置",
+            "Microphone blocked in browser site settings.": "麦克风在浏览器站点设置中已被禁止访问。",
+            "Microphone blocked in system settings.": "麦克风在操作系统设置中已被禁止访问。",
+            "Atom One Light": "Atom One 浅色主题",
+            "Atom One Dark": "Atom One 深色主题",
+            "Response actions": "操作选项",
+            "Agent said": "智能体说",
+            "You said": "你说",
+            "Agent working": "智能体正在执行",
+            "Pin conversation": "置顶对话",
+            "Unpin conversation": "取消置顶对话",
+            "Archive conversation": "归档对话",
+            "Unarchive conversation": "取消归档对话",
+            "Copy Conversation Markdown": "复制对话 Markdown 内容",
+            "Swarm": "蜂群协作",
+            "Agent Edits": "智能体编辑变更",
+            "Accept Step": "接受此步骤",
+            "Reject Step": "拒绝此步骤",
+            "Search Conversations": "搜索全部对话",
+            "Stop Voice Recording": "停止语音录音",
+            "Toggle Word Wrap": "切换自动换行",
+            "Toggle Project Selector": "切换项目选择器",
+            "Toggle Environment Selector": "切换运行环境选择器",
+            "Split Terminal": "拆分终端视图",
+            "Split Conversation Vertically": "垂直拆分对话视图",
+            "Split Conversation Horizontally": "水平拆分对话视图",
+            "New Terminal Tab": "新建终端标签页",
+            "Add to Chat": "添加到对话",
+            "Terminal: Add to Chat": "终端：添加到对话",
+            "Open in Code Search": "在代码搜索中打开",
+            "Reset Zoom": "重置界面缩放",
+            "Code Search": "代码全文检索",
+            "Refresh gcert Credentials": "刷新 Google 身份凭据 (gcert)",
+            "Daily limit": "每日配额上限",
+            "Daily Limit": "每日配额上限",
+            "Weekly limit": "每周配额上限",
+            "Opens external link": "打开外部链接",
+            "Open external link": "打开外部链接",
+            "External Link": "外部链接",
+            "External link": "外部链接",
+            "Background Task": "后台任务",
+            "Background Tasks": "后台任务列表",
+            "No update service found": "未检测到可用的更新服务",
+            "Unavailable": "暂不可用",
+            "Type validation failed": "类型校验失败",
+            "Connect to SSH Host…": "连接到 SSH 远程主机...",
+            "Stop SSH Server…": "停止 SSH 服务...",
+            "Connect to SSH Host...": "连接到 SSH 远程主机...",
+            "Stop SSH Server...": "停止 SSH 服务...",
+            "No coordinators": "暂无多智能体协调器",
+            "Side Questions": "旁路提问",
+            "Side Question": "旁路提问",
+            "CEL Expression Reference": "CEL 条件表达式参考文档",
+            "Browser downloads": "内置浏览器下载管理",
+            "Toggle Line Wrap": "切换自动换行",
+            "Go to Prompt": "跳转到对应提示词",
             "Download Location": "下载保存路径",
             "Folder where files downloaded in the built-in browser are saved.": "内置浏览器下载文件的默认保存文件夹。",
             "Change...": "更改...",
@@ -212,8 +665,52 @@ try {
           };
         }
       }
-    } catch (e) {}
+        } catch (e) {}
 
+    // 2.35.2+ 上下文隔离环境：直接拦截 window.electronNative.showContextMenu（以及延迟兜底挂载）
+    function __agTranslateNativeMenuStr(str) {
+      if (!str || typeof str !== 'string') return str;
+      if (typeof window !== 'undefined' && typeof window.__antigravityTranslateText === 'function') {
+        const res = window.__antigravityTranslateText(str);
+        if (res !== str) return res;
+      }
+      const nm = window.__agZhNativeMap;
+      const t = str.trim();
+      if (nm && nm[t]) return str.replace(t, nm[t]);
+      return str;
+    }
+    function __agTranslateNativeMenuList(items) {
+      if (!Array.isArray(items)) return items;
+      return items.map((item) => {
+        if (!item || typeof item !== 'object') return item;
+        const cloned = Object.assign({}, item);
+        if (typeof cloned.label === 'string') cloned.label = __agTranslateNativeMenuStr(cloned.label);
+        if (typeof cloned.sublabel === 'string') cloned.sublabel = __agTranslateNativeMenuStr(cloned.sublabel);
+        if (typeof cloned.toolTip === 'string') cloned.toolTip = __agTranslateNativeMenuStr(cloned.toolTip);
+        if (Array.isArray(cloned.submenu)) cloned.submenu = __agTranslateNativeMenuList(cloned.submenu);
+        return cloned;
+      });
+    }
+    function installElectronNativeMenuHook() {
+      try {
+        if (typeof window !== 'undefined' && window.electronNative && typeof window.electronNative.showContextMenu === 'function' && !window.electronNative.__zh_menu_hooked) {
+          window.electronNative.__zh_menu_hooked = true;
+          const origShow = window.electronNative.showContextMenu.bind(window.electronNative);
+          window.electronNative.showContextMenu = function(items, ...rest) {
+            try {
+              items = __agTranslateNativeMenuList(items);
+            } catch (e) {}
+            return origShow(items, ...rest);
+          };
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    if (!installElectronNativeMenuHook()) {
+      setTimeout(installElectronNativeMenuHook, 200);
+      setTimeout(installElectronNativeMenuHook, 1200);
+    }
 
     // 1. 严格按字符长度降序排序的词典数据占位符
     const rawPhrases = [
@@ -12951,6 +13448,2142 @@ try {
     "finished",
     "已完成"
   ],
+  [
+    "Connect to SSH Host…",
+    "连接到 SSH 主机..."
+  ],
+  [
+    "Connect to SSH Host...",
+    "连接到 SSH 主机..."
+  ],
+  [
+    "Stop SSH Server…",
+    "停止 SSH 服务..."
+  ],
+  [
+    "Stop SSH Server...",
+    "停止 SSH 服务..."
+  ],
+  [
+    "Switch to This Computer",
+    "切换到当前电脑 (本地)"
+  ],
+  [
+    "SSH Host…",
+    "SSH 主机..."
+  ],
+  [
+    "SSH Host...",
+    "SSH 主机..."
+  ],
+  [
+    "SSH Config",
+    "SSH 配置"
+  ],
+  [
+    "SSH Host",
+    "SSH 主机"
+  ],
+  [
+    "Loading Hosts…",
+    "正在加载主机列表..."
+  ],
+  [
+    "Loading Hosts...",
+    "正在加载主机列表..."
+  ],
+  [
+    "Couldn't load your SSH hosts. You can still type one.",
+    "无法加载您的 SSH 主机列表，您仍可手动输入主机地址。"
+  ],
+  [
+    "SSH config: ",
+    "SSH 配置文件："
+  ],
+  [
+    "user@host:port",
+    "user@host:port"
+  ],
+  [
+    "Remove from Recent",
+    "从最近列表中移除"
+  ],
+  [
+    "No coordinators",
+    "暂无协调器"
+  ],
+  [
+    "Coordinators",
+    "协调器"
+  ],
+  [
+    "New Coordinator",
+    "新建协调器"
+  ],
+  [
+    "e.g. Release helper",
+    "例如：发布助手"
+  ],
+  [
+    "What should this coordinator accomplish?",
+    "此协调器应完成什么目标？"
+  ],
+  [
+    "Coordinator settings",
+    "协调器设置"
+  ],
+  [
+    "No agent is working right now.",
+    "当前没有正在工作的智能体。"
+  ],
+  [
+    "Waiting for the agents’ windows…",
+    "正在等待智能体窗口..."
+  ],
+  [
+    "Waiting for the agents' windows...",
+    "正在等待智能体窗口..."
+  ],
+  [
+    "Pause this agent; it keeps its place and streams. Resume to continue.",
+    "暂停此智能体；它将保持当前进度与流式输出。恢复后可继续执行。"
+  ],
+  [
+    "Resume this agent where it paused",
+    "从此智能体暂停处继续执行"
+  ],
+  [
+    "Stop this agent",
+    "停止此智能体"
+  ],
+  [
+    "Side Questions",
+    "旁路提问"
+  ],
+  [
+    "Delete Side Question",
+    "删除旁路提问"
+  ],
+  [
+    "Failed to delete side question",
+    "删除旁路提问失败"
+  ],
+  [
+    "New Side Question",
+    "新建旁路提问"
+  ],
+  [
+    "Are you sure you want to delete this side question? This action cannot be undone.",
+    "您确定要删除此旁路提问吗？此操作无法撤销。"
+  ],
+  [
+    "Ask /btw",
+    "输入 /btw 提问"
+  ],
+  [
+    "Resume comment draft",
+    "恢复评论草稿"
+  ],
+  [
+    "Discard comment draft",
+    "放弃评论草稿"
+  ],
+  [
+    "1 Draft",
+    "1 个草稿"
+  ],
+  [
+    "Toggle Word Wrap",
+    "切换自动换行"
+  ],
+  [
+    "Jump to Previous Prompt",
+    "跳转到上一条提示词"
+  ],
+  [
+    "Jump to Next Prompt",
+    "跳转到下一条提示词"
+  ],
+  [
+    "Submit Prompt (Alternate to Enter)",
+    "提交提示词 (Enter 备用快捷键)"
+  ],
+  [
+    "Enter always submits. This adds a second shortcut.",
+    "Enter 键默认提交，此处可添加第二组快捷键。"
+  ],
+  [
+    "Pin / Unpin Conversation",
+    "置顶 / 取消置顶对话"
+  ],
+  [
+    "Chat Layout",
+    "对话布局"
+  ],
+  [
+    "Interface Layout",
+    "界面布局"
+  ],
+  [
+    "Code Preview",
+    "代码预览"
+  ],
+  [
+    "Link Settings",
+    "链接打开设置"
+  ],
+  [
+    "Cookies and site data",
+    "Cookie 与网站数据"
+  ],
+  [
+    "Clear cookies and site data",
+    "清除 Cookie 与网站数据"
+  ],
+  [
+    "Download files",
+    "下载文件"
+  ],
+  [
+    "Allow/deny agent browser file downloads from specific sites.",
+    "允许或禁止智能体浏览器从特定网站下载文件。"
+  ],
+  [
+    "Configure built-in browser, link opening, and browser subagent preferences.",
+    "配置内置浏览器、链接打开方式及浏览器子智能体偏好。"
+  ],
+  [
+    "Browser downloads",
+    "浏览器下载"
+  ],
+  [
+    "Your connection is not private",
+    "您的连接不是私密连接"
+  ],
+  [
+    "Back to safety",
+    "返回安全页面"
+  ],
+  [
+    "Certificate details",
+    "证书详情"
+  ],
+  [
+    "Open on phone",
+    "在手机上打开"
+  ],
+  [
+    "Open on another device",
+    "在其他设备上打开"
+  ],
+  [
+    "Pick up this remote conversation on your phone or in any browser. Scan the QR code or open the link below.",
+    "在手机或任何浏览器中继续此远程对话。扫描二维码或打开下方链接即可。"
+  ],
+  [
+    "Gemini Flash Next",
+    "Gemini Flash Next (预览版)"
+  ],
+  [
+    "Plan upgrade required",
+    "需要升级套餐"
+  ],
+  [
+    "Google One Referral",
+    "Google One 推荐引荐"
+  ],
+  [
+    "Share your referral link with friends",
+    "与好友分享您的推荐链接"
+  ],
+  [
+    "CEL Expression Reference",
+    "CEL 表达式参考"
+  ],
+  [
+    "CEL Reference",
+    "CEL 参考手册"
+  ],
+  [
+    "Set at least one scope filter",
+    "请至少设置一个范围筛选器"
+  ],
+  [
+    "Valid CEL",
+    "有效的 CEL 表达式"
+  ],
+  [
+    "Optional boolean filter",
+    "可选的布尔筛选器"
+  ],
+  [
+    "Boolean AND, OR, and negation",
+    "布尔与 (AND)、或 (OR) 及非 (否定)"
+  ],
+  [
+    "Helpers",
+    "辅助函数"
+  ],
+  [
+    "Conditions",
+    "触发条件"
+  ],
+  [
+    "— narrow matched events by status, priority, or event details",
+    "— 按状态、优先级或事件详情缩小匹配事件范围"
+  ],
+  [
+    "— narrow matched events by status, priority, or event details",
+    "— 按状态、优先级或事件详情缩小匹配事件范围"
+  ],
+  [
+    "Match when the principal belongs to the specified MDB group.",
+    "当当事人属于指定的 MDB 组时匹配。"
+  ],
+  [
+    "Match when the principal equals any listed username or belongs to any listed mdb/ group.",
+    "当当事人等于所列用户名或属于所列 mdb/ 组时匹配。"
+  ],
+  [
+    "Ignore events triggered by the automation owner to avoid self-trigger loops.",
+    "忽略自动化所有者触发的事件以避免自触发循环。"
+  ],
+  [
+    "Ignore events emitted by automated review or robot accounts (groupagent-*).",
+    "忽略自动化审查或机器人账号 (groupagent-*) 发出的事件。"
+  ],
+  [
+    "Match when any modified file path starts with the given depot prefix.",
+    "当任何修改的文件路径以指定的仓库前缀开头时匹配。"
+  ],
+  [
+    "Match when push_def equals or is a child of the given PushDef prefix.",
+    "当 push_def 等于或属于指定 PushDef 前缀的子项时匹配。"
+  ],
+  [
+    "Match when the issue component equals or is under the given Buganizer component ID.",
+    "当议题组件等于或属于指定 Buganizer 组件 ID 时匹配。"
+  ],
+  [
+    "View MCP servers",
+    "查看 MCP 服务器"
+  ],
+  [
+    "MCP server error",
+    "MCP 服务器错误"
+  ],
+  [
+    "Filter rows...",
+    "筛选数据行..."
+  ],
+  [
+    "Find References",
+    "查找引用"
+  ],
+  [
+    "Filter files...",
+    "筛选文件..."
+  ],
+  [
+    "Open Blame in Code Search",
+    "在代码搜索中打开 Git Blame"
+  ],
+  [
+    "Failed to unarchive local project",
+    "解档本地项目失败"
+  ],
+  [
+    "Failed to clone project locally",
+    "在本地克隆项目失败"
+  ],
+  [
+    "Open in full conversation",
+    "在完整对话中打开"
+  ],
+  [
+    "Send reply",
+    "发送回复"
+  ],
+  [
+    "Paste authorization code",
+    "粘贴授权码"
+  ],
+  [
+    "Starting the conversation…",
+    "正在启动对话..."
+  ],
+  [
+    "Starting the conversation...",
+    "正在启动对话..."
+  ],
+  [
+    "Resolving link…",
+    "正在解析链接..."
+  ],
+  [
+    "Resolving link...",
+    "正在解析链接..."
+  ],
+  [
+    "Keep Open",
+    "保持开启"
+  ],
+  [
+    "Failed to export artifact",
+    "导出产物失败"
+  ],
+  [
+    "Saving…",
+    "正在保存..."
+  ],
+  [
+    "Saving...",
+    "正在保存..."
+  ],
+  [
+    "Finish signing in in your browser.",
+    "请在浏览器中完成登录。"
+  ],
+  [
+    "Get API key",
+    "获取 API 密钥"
+  ],
+  [
+    "Commented on: ",
+    "评论于："
+  ],
+  [
+    "One last thing before getting started…",
+    "在开始之前还有最后一件事..."
+  ],
+  [
+    "One last thing before getting started...",
+    "在开始之前还有最后一件事..."
+  ],
+  [
+    "A few things to know, and a couple settings to review.",
+    "一些重要须知与待确认的设置项。"
+  ],
+  [
+    "Pick one of these themes under Preset in Settings > Appearance.",
+    "可在“设置 > 外观”中的“预设”下选择这些主题之一。"
+  ],
+  [
+    "Empty table",
+    "暂无表格数据"
+  ],
+  [
+    "Couldn't search files",
+    "无法搜索文件"
+  ],
+  [
+    "No matching files",
+    "无匹配文件"
+  ],
+  [
+    "Missing a repository? Configure on GitHub",
+    "找不到代码仓库？在 GitHub 上配置"
+  ],
+  [
+    "Waiting for tool permission approval — click Open in full conversation (↗) to approve",
+    "等待工具权限批准 — 点击“在完整对话中打开 (↗)”以批准"
+  ],
+  [
+    "Waiting for tool permission approval — click Open in full conversation (↗) to approve",
+    "等待工具权限批准 — 点击“在完整对话中打开 (↗)”以批准"
+  ],
+  [
+    "Sign in in your browser, then paste the authorization code shown on the callback page.",
+    "请在浏览器中完成登录，然后粘贴回调页面显示的授权码。"
+  ],
+  [
+    "Let's tailor the experience for you. What best describes your work?",
+    "让我们为您量身定制使用体验。以下哪项最符合您的工作？"
+  ],
+  [
+    "Optimized for you",
+    "为您量身优化"
+  ],
+  [
+    "Built to help, not hurt",
+    "安全可靠，为您护航"
+  ],
+  [
+    "You are in control",
+    "一切尽在您的掌控之中"
+  ],
+  [
+    "Stay up to date.",
+    "保持最新状态。"
+  ],
+  [
+    "Response actions",
+    "操作选项"
+  ],
+  [
+    "Agent said",
+    "智能体说"
+  ],
+  [
+    "You said",
+    "你说"
+  ],
+  [
+    "Agent working",
+    "智能体正在执行"
+  ],
+  [
+    "Swarm",
+    "蜂群协作"
+  ],
+  [
+    "Search Conversations",
+    "搜索全部对话"
+  ],
+  [
+    "Refresh gcert Credentials",
+    "刷新 Google 身份凭据 (gcert)"
+  ],
+  [
+    "Daily limit",
+    "每日配额上限"
+  ],
+  [
+    "Daily Limit",
+    "每日配额上限"
+  ],
+  [
+    "Opens external link",
+    "打开外部链接"
+  ],
+  [
+    "Open external link",
+    "打开外部链接"
+  ],
+  [
+    "External Link",
+    "外部链接"
+  ],
+  [
+    "External link",
+    "外部链接"
+  ],
+  [
+    "No update service found",
+    "未检测到可用的更新服务"
+  ],
+  [
+    "Unavailable",
+    "暂不可用"
+  ],
+  [
+    "Type validation failed",
+    "类型校验失败"
+  ],
+  [
+    "Side Question",
+    "旁路提问"
+  ],
+  [
+    "Toggle Line Wrap",
+    "切换自动换行"
+  ],
+  [
+    "Go to Prompt",
+    "跳转到对应提示词"
+  ],
+  [
+    "Downloading Update",
+    "正在下载更新"
+  ],
+  [
+    "Install Update",
+    "安装更新"
+  ],
+  [
+    "Installing Update",
+    "正在安装更新"
+  ],
+  [
+    "Checking for updates...",
+    "正在检查更新..."
+  ],
+  [
+    "The agent has questions for you:",
+    "智能体有几个问题需要向您请教："
+  ],
+  [
+    "The agent has a question for you:",
+    "智能体有一个问题需要向您请教："
+  ],
+  [
+    "Requesting your permission in Terminal:",
+    "正在内置终端中请求您的授权："
+  ],
+  [
+    "GitHub API rate limit exceeded. Try again shortly.",
+    "已超过 GitHub API 访问速率限制。请稍后重试。"
+  ],
+  [
+    "Show in File Manager",
+    "在文件资源管理器中显示"
+  ],
+  [
+    "Code block",
+    "代码块"
+  ],
+  [
+    "Code snippet",
+    "代码片段"
+  ],
+  [
+    "This file type is not currently supported in remote mode",
+    "远程模式下当前暂不支持此文件类型"
+  ],
+  [
+    "Your sign-in needs an update. Sign in again to use Voice.",
+    "您的登录状态需要更新。请重新登录以使用语音模式。"
+  ],
+  [
+    "Your sign-in needs an update.",
+    "您的登录状态需要更新。"
+  ],
+  [
+    "Sign in again",
+    "重新登录"
+  ],
+  [
+    "Privacy Settings",
+    "隐私设置"
+  ],
+  [
+    "System Settings",
+    "系统设置"
+  ],
+  [
+    "Microphone blocked in browser site settings.",
+    "麦克风在浏览器站点设置中已被禁止访问。"
+  ],
+  [
+    "Microphone blocked in system settings.",
+    "麦克风在操作系统设置中已被禁止访问。"
+  ],
+  [
+    "Atom One Light",
+    "Atom One 浅色主题"
+  ],
+  [
+    "Atom One Dark",
+    "Atom One 深色主题"
+  ],
+  [
+    "Open SSH Host",
+    "打开 SSH 远程主机"
+  ],
+  [
+    "Connect to SSH Host",
+    "连接到 SSH 远程主机"
+  ],
+  [
+    "Enter [user@]host[:port], or pick a host from your SSH config.",
+    "输入 [用户名@]主机[:端口]，或从您的 SSH 配置文件中选择主机。"
+  ],
+  [
+    "Then create the project in its window.",
+    "然后在打开的窗口中创建项目。"
+  ],
+  [
+    "Enter [user@]host[:port], or pick a host from your SSH config. Then create the project in its window.",
+    "输入 [用户名@]主机[:端口]，或从您的 SSH 配置文件中选择主机。然后在打开的窗口中创建项目。"
+  ],
+  [
+    "Connect",
+    "连接"
+  ],
+  [
+    "Choose File…",
+    "选择文件..."
+  ],
+  [
+    "Choose File...",
+    "选择文件..."
+  ],
+  [
+    "~/.ssh/config (default)",
+    "~/.ssh/config (默认)"
+  ],
+  [
+    "(default)",
+    "(默认)"
+  ],
+  [
+    "No hosts in ",
+    "在 "
+  ],
+  [
+    " yet. Type one above.",
+    " 中暂无主机记录，请在上方输入。"
+  ],
+  [
+    "No hosts in ~/.ssh/config yet. Type one above.",
+    "在 ~/.ssh/config 中暂无主机记录，请在上方输入。"
+  ],
+  [
+    "Hide from this list",
+    "从此列表中隐藏"
+  ],
+  [
+    "Show in the list again",
+    "重新在列表中显示"
+  ],
+  [
+    "Hidden hosts",
+    "已隐藏的主机"
+  ],
+  [
+    "1 hidden host",
+    "1 个已隐藏的主机"
+  ],
+  [
+    "A host can't contain spaces.",
+    "主机地址不能包含空格。"
+  ],
+  [
+    "The Hub sent an unexpected response.",
+    "服务中枢返回了意外的响应。"
+  ],
+  [
+    "connect() resolved to an unexpected value",
+    "connect() 返回了意外的值"
+  ],
+  [
+    "SSH host",
+    "SSH 主机"
+  ],
+  [
+    "Show Details",
+    "显示详情"
+  ],
+  [
+    "Recent",
+    "最近使用"
+  ],
+  [
+    "use default",
+    "使用默认配置"
+  ],
+  [
+    "Use default",
+    "使用默认配置"
+  ],
+  [
+    "Hey there, what should we build today?",
+    "你好，今天想构建什么？"
+  ],
+  [
+    "Welcome back. Where should we pick up?",
+    "欢迎回来。我们从哪里继续？"
+  ],
+  [
+    "Good to see you. What's next?",
+    "很高兴见到你。接下来做什么？"
+  ],
+  [
+    "Archive conversation",
+    "归档对话"
+  ],
+  [
+    "Pin conversation",
+    "置顶对话"
+  ],
+  [
+    "Unarchive conversation",
+    "取消归档对话"
+  ],
+  [
+    "Copy",
+    "复制"
+  ],
+  [
+    "Table options",
+    "表格操作选项"
+  ],
+  [
+    "Breadcrumb",
+    "面包屑导航"
+  ],
+  [
+    "Open with",
+    "打开方式"
+  ],
+  [
+    "Open in tab",
+    "在新标签页中打开"
+  ],
+  [
+    "Copy link",
+    "复制链接"
+  ],
+  [
+    "Copy command",
+    "复制命令"
+  ],
+  [
+    "Copy code",
+    "复制代码"
+  ],
+  [
+    "Copy version details",
+    "复制版本详情"
+  ],
+  [
+    "Copied version details",
+    "已复制版本详情"
+  ],
+  [
+    "Copy transcript",
+    "复制对话记录"
+  ],
+  [
+    "Copied transcript",
+    "已复制对话记录"
+  ],
+  [
+    "Copy error messages",
+    "复制错误信息"
+  ],
+  [
+    "Copy gh auth login command",
+    "复制 gh 身份登录命令"
+  ],
+  [
+    "Hide Error",
+    "隐藏错误"
+  ],
+  [
+    "Show Error",
+    "显示错误"
+  ],
+  [
+    "Hide advanced",
+    "隐藏高级选项"
+  ],
+  [
+    "Cmd+click to open",
+    "按住 Cmd 并点击打开"
+  ],
+  [
+    "Ctrl+click to open",
+    "按住 Ctrl 并点击打开"
+  ],
+  [
+    "Inspect element to comment",
+    "审查元素并添加批注"
+  ],
+  [
+    "Exit inspect element mode (Esc)",
+    "退出元素审查模式 (Esc)"
+  ],
+  [
+    "View or edit comment",
+    "查看或编辑批注"
+  ],
+  [
+    "Add Comment",
+    "添加批注"
+  ],
+  [
+    "Save Comment",
+    "保存批注"
+  ],
+  [
+    "Edit Comment",
+    "编辑批注"
+  ],
+  [
+    "Remove from history",
+    "从历史记录中移除"
+  ],
+  [
+    "Dismiss notification",
+    "忽略通知"
+  ],
+  [
+    "Dismiss error",
+    "关闭错误提示"
+  ],
+  [
+    "Dismiss Tip",
+    "关闭提示"
+  ],
+  [
+    "Dismiss suggestion",
+    "忽略建议"
+  ],
+  [
+    "Dismiss microphone warning",
+    "关闭麦克风警告"
+  ],
+  [
+    "Dismiss artifact update notice",
+    "关闭产物更新通知"
+  ],
+  [
+    "Dismiss text selection notice",
+    "关闭文本选中提示"
+  ],
+  [
+    "Previous card",
+    "上一张卡片"
+  ],
+  [
+    "Next card",
+    "下一张卡片"
+  ],
+  [
+    "Click to disable tool",
+    "点击禁用工具"
+  ],
+  [
+    "Click to enable tool",
+    "点击启用工具"
+  ],
+  [
+    "Review permissions",
+    "审查权限"
+  ],
+  [
+    "Open in File Manager",
+    "在文件资源管理器中打开"
+  ],
+  [
+    "Open in File Explorer",
+    "在文件资源管理器中打开"
+  ],
+  [
+    "Reveal in File Explorer",
+    "在文件资源管理器中显示"
+  ],
+  [
+    "Reveal in Finder",
+    "在访达中显示"
+  ],
+  [
+    "Open search in external browser",
+    "在外部浏览器中打开搜索"
+  ],
+  [
+    "Knowledge Work",
+    "知识工作模式"
+  ],
+  [
+    "Simplified interface for research, writing, and everyday tasks.",
+    "面向调研、写作与日常任务的精简界面。"
+  ],
+  [
+    "Software Engineering",
+    "软件工程模式"
+  ],
+  [
+    "Full interface for coding, developer tools, and managing agents.",
+    "面向编程开发、开发者工具与智能体管理的完整界面。"
+  ],
+  [
+    "Enable telemetry",
+    "启用遥测数据收集"
+  ],
+  [
+    "Marketing emails",
+    "接收推广邮件"
+  ],
+  [
+    "Tool permissions",
+    "工具调用权限"
+  ],
+  [
+    "Network access rules",
+    "网络访问规则"
+  ],
+  [
+    "File access rules",
+    "文件访问规则"
+  ],
+  [
+    "Plugin permissions",
+    "插件权限"
+  ],
+  [
+    "Changes plugins can make without asking.",
+    "插件无需询问即可执行的操作变更。"
+  ],
+  [
+    "Modify permissions for file and terminal tools.",
+    "修改文件与终端工具的操作权限。"
+  ],
+  [
+    "Cloud Permissions",
+    "云端权限"
+  ],
+  [
+    "Enable sandbox mode",
+    "启用沙箱模式"
+  ],
+  [
+    "Security preset",
+    "安全预设"
+  ],
+  [
+    "Permission preset",
+    "权限预设"
+  ],
+  [
+    "Input Box",
+    "对话输入框"
+  ],
+  [
+    "Queued messages",
+    "排队中的消息"
+  ],
+  [
+    "Choose which key sends a message in the chat composer.",
+    "选择在对话输入栏中发送消息的按键。"
+  ],
+  [
+    "Press Enter to send, Shift+Enter for a new line.",
+    "按 Enter 发送，按 Shift+Enter 换行。"
+  ],
+  [
+    "Press Ctrl+Enter to send, Enter for a new line.",
+    "按 Ctrl+Enter 发送，按 Enter 换行。"
+  ],
+  [
+    "Press Cmd+Enter to send, Enter for a new line.",
+    "按 Cmd+Enter 发送，按 Enter 换行。"
+  ],
+  [
+    "Enter to send",
+    "按 Enter 发送"
+  ],
+  [
+    "Send message",
+    "发送消息"
+  ],
+  [
+    "Font size",
+    "字体大小"
+  ],
+  [
+    "Custom context menus",
+    "自定义右键菜单"
+  ],
+  [
+    "Screen reader mode",
+    "屏幕阅读器模式"
+  ],
+  [
+    "Conversation steps",
+    "对话步骤展示粒度"
+  ],
+  [
+    "Conversation width",
+    "对话区宽度"
+  ],
+  [
+    "Terminal placement",
+    "终端停靠位置"
+  ],
+  [
+    "Markdown artifact width",
+    "Markdown 产物宽度"
+  ],
+  [
+    "Context and quota indicator",
+    "上下文与配额指示器"
+  ],
+  [
+    "Markdown view mode",
+    "Markdown 视图模式"
+  ],
+  [
+    "Enable notifications for agent",
+    "启用智能体系统通知"
+  ],
+  [
+    "Enable sounds for agent",
+    "启用智能体提示音"
+  ],
+  [
+    "Browser actuation rules",
+    "浏览器自动化操作规则"
+  ],
+  [
+    "Browser JavaScript execution policy",
+    "浏览器 JavaScript 执行策略"
+  ],
+  [
+    "Enable browser agent",
+    "启用浏览器智能体"
+  ],
+  [
+    "Open links in",
+    "链接打开方式"
+  ],
+  [
+    "Download location",
+    "下载保存位置"
+  ],
+  [
+    "Prevent sleep",
+    "阻止系统休眠"
+  ],
+  [
+    "Keep in menu bar",
+    "保留在菜单栏中"
+  ],
+  [
+    "Device name",
+    "设备名称"
+  ],
+  [
+    "Enter device name...",
+    "输入设备名称..."
+  ],
+  [
+    "Remote Control link",
+    "远程控制链接"
+  ],
+  [
+    "Your plan:",
+    "您的套餐："
+  ],
+  [
+    "Enable AI credit overages",
+    "允许超额使用 AI 点数"
+  ],
+  [
+    "Developer-only tools. These settings do not affect other users.",
+    "仅供开发者使用的工具。这些设置仅保存在本地，不会影响其他用户。"
+  ],
+  [
+    "Background color picker",
+    "背景色选择器"
+  ],
+  [
+    "Foreground color picker",
+    "前景色选择器"
+  ],
+  [
+    "Accent color picker",
+    "强调色选择器"
+  ],
+  [
+    "Background",
+    "背景色"
+  ],
+  [
+    "Foreground",
+    "前景色"
+  ],
+  [
+    "Accent",
+    "强调色"
+  ],
+  [
+    "Contrast",
+    "对比度"
+  ],
+  [
+    "Side Question Selection",
+    "针对选中内容发起旁路提问"
+  ],
+  [
+    "Terminal: Select All",
+    "终端：全选"
+  ],
+  [
+    "New Window",
+    "新建窗口"
+  ],
+  [
+    "Application Menu",
+    "应用程序菜单"
+  ],
+  [
+    "Orchestrator Settings",
+    "编排器设置"
+  ],
+  [
+    "Orchestrator model selection",
+    "编排器模型选择"
+  ],
+  [
+    "Orchestrator Model",
+    "编排器模型"
+  ],
+  [
+    "Executor Model",
+    "执行器模型"
+  ],
+  [
+    "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.",
+    "负责执行计划：搜索、编辑、构建与测试，建议选择响应更快、成本更低的模型。"
+  ],
+  [
+    "Orchestrator",
+    "任务编排器"
+  ],
+  [
+    "Manage your keybinding scheme and customize shortcuts in VS Code.",
+    "管理您的快捷键方案并在 VS Code 中自定义键位绑定。"
+  ],
+  [
+    "Keybinding Scheme",
+    "快捷键方案"
+  ],
+  [
+    "Choose between non-colliding VS Code defaults or standalone Antigravity chords.",
+    "选择无冲突的 VS Code 默认快捷键，或使用独立的 Antigravity 组合键。"
+  ],
+  [
+    "Customize Shortcuts",
+    "自定义快捷键"
+  ],
+  [
+    "All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.",
+    "所有已激活的 Antigravity 快捷键和用户自定义覆盖项均直接由 VS Code 管理。"
+  ],
+  [
+    "VS Code Default",
+    "VS Code 默认方案"
+  ],
+  [
+    "Antigravity (AGY) Style",
+    "Antigravity (AGY) 风格"
+  ],
+  [
+    "VS Code keyboard shortcuts",
+    "VS Code 键盘快捷键"
+  ],
+  [
+    "Customize Sidebar",
+    "自定义侧边栏"
+  ],
+  [
+    "Show Automations",
+    "显示自动化任务"
+  ],
+  [
+    "Show Plugins",
+    "显示插件入口"
+  ],
+  [
+    "Subtitle",
+    "副标题显示"
+  ],
+  [
+    "Decorations",
+    "状态角标与装饰"
+  ],
+  [
+    "Manual Order",
+    "手动排序"
+  ],
+  [
+    "Working Section",
+    "工作进行中分组"
+  ],
+  [
+    "Auto-Resolve",
+    "自动归类已解决"
+  ],
+  [
+    "Last Activity",
+    "最近活动时间"
+  ],
+  [
+    "Inbox Mode",
+    "收件箱模式"
+  ],
+  [
+    "Needs Input",
+    "等待输入"
+  ],
+  [
+    "Unread",
+    "未读消息"
+  ],
+  [
+    "Inbox",
+    "收件箱"
+  ],
+  [
+    "Resolved",
+    "已解决"
+  ],
+  [
+    "Clear Browsing Data?",
+    "清除浏览数据？"
+  ],
+  [
+    "Choose what to clear from the built-in browser. It can't be undone.",
+    "选择要从内置浏览器中清除的数据，此操作无法撤销。"
+  ],
+  [
+    "Cookies by Site",
+    "按站点查看 Cookie"
+  ],
+  [
+    "Sites with cookies",
+    "包含 Cookie 的站点"
+  ],
+  [
+    "Search sites...",
+    "搜索站点域名..."
+  ],
+  [
+    "No sites have cookies in the built-in browser.",
+    "内置浏览器中暂无任何站点存储 Cookie。"
+  ],
+  [
+    "Cleared built-in browser data",
+    "已清除内置浏览器数据"
+  ],
+  [
+    "Cleared built-in browser history",
+    "已清除内置浏览器历史记录"
+  ],
+  [
+    "Cookies the built-in browser stores for each site.",
+    "内置浏览器为各个站点保存的 Cookie 数据。"
+  ],
+  [
+    "Couldn't clear browsing data. Try again.",
+    "无法清除浏览数据，请重试。"
+  ],
+  [
+    "Browsing data",
+    "浏览数据"
+  ],
+  [
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.",
+    "清除内置浏览器的历史记录、Cookie 与站点数据，或按站点单独管理。"
+  ],
+  [
+    "Address bar",
+    "地址栏"
+  ],
+  [
+    "Address bar suggestions",
+    "地址栏建议"
+  ],
+  [
+    "Close downloads",
+    "关闭下载列表"
+  ],
+  [
+    "Close references",
+    "关闭引用列表"
+  ],
+  [
+    "References",
+    "参考引用"
+  ],
+  [
+    "File path breadcrumbs",
+    "文件路径面包屑"
+  ],
+  [
+    "What counts as a document",
+    "哪些文件会被统计为文档"
+  ],
+  [
+    "Documents",
+    "文档资料"
+  ],
+  [
+    "Browser steps",
+    "浏览器操作步骤"
+  ],
+  [
+    "Browser Use",
+    "浏览器使用控制"
+  ],
+  [
+    "Resize side question panel",
+    "调整旁路提问面板大小"
+  ],
+  [
+    "Previous side question",
+    "上一个旁路提问"
+  ],
+  [
+    "Next side question",
+    "下一个旁路提问"
+  ],
+  [
+    "Delete side question",
+    "删除旁路提问"
+  ],
+  [
+    "Minimize side question",
+    "最小化旁路提问"
+  ],
+  [
+    "Stop side question",
+    "停止旁路提问"
+  ],
+  [
+    "Continue as a new conversation",
+    "作为新对话继续"
+  ],
+  [
+    "This side question isn't available in this conversation.",
+    "当前对话中不可用此旁路提问。"
+  ],
+  [
+    "The main conversation's input isn't available right now.",
+    "主对话的输入框当前暂不可用。"
+  ],
+  [
+    "Insert into main conversation",
+    "插入到主对话中"
+  ],
+  [
+    "Send a message in the main conversation first to start a side question",
+    "请先在主对话中发送一条消息以开启旁路提问"
+  ],
+  [
+    "Personal agent running as you",
+    "以您本人身份运行的个人智能体"
+  ],
+  [
+    "Shared agent for your team",
+    "团队共享智能体"
+  ],
+  [
+    "New agent",
+    "新建智能体"
+  ],
+  [
+    "No agents",
+    "暂无智能体"
+  ],
+  [
+    "Delete agent",
+    "删除智能体"
+  ],
+  [
+    "Filter agents",
+    "筛选智能体"
+  ],
+  [
+    "Coordinators Options",
+    "协调器选项"
+  ],
+  [
+    "Plugins Options",
+    "插件选项"
+  ],
+  [
+    "Show or Hide Plugins",
+    "显示或隐藏插件"
+  ],
+  [
+    "Coordinator name",
+    "协调器名称"
+  ],
+  [
+    "Choose icon and color",
+    "选择图标与颜色"
+  ],
+  [
+    "Filter plugins",
+    "筛选插件"
+  ],
+  [
+    "Review bundle before adding",
+    "添加前审查扩展包"
+  ],
+  [
+    "No longer available",
+    "已下架或不再可用"
+  ],
+  [
+    "Installed separately",
+    "已单独安装"
+  ],
+  [
+    "Disabling or removing this bundle doesn't affect it.",
+    "禁用或移除此集合包不会影响已单独安装的项。"
+  ],
+  [
+    "Clone from Remote",
+    "从远程克隆"
+  ],
+  [
+    "Clone from This Computer",
+    "从当前电脑克隆"
+  ],
+  [
+    "Toggle Virtual Machine",
+    "切换虚拟机"
+  ],
+  [
+    "Back to home",
+    "返回首页"
+  ],
+  [
+    "Reload app",
+    "重新加载应用"
+  ],
+  [
+    "Stop Task",
+    "停止任务"
+  ],
+  [
+    "Interrupt Agent",
+    "中断智能体"
+  ],
+  [
+    "Media actions",
+    "媒体操作"
+  ],
+  [
+    "Recent files",
+    "最近文件"
+  ],
+  [
+    "Capture Screenshot",
+    "捕获屏幕截图"
+  ],
+  [
+    "Capture Console Logs",
+    "捕获控制台日志"
+  ],
+  [
+    "Good Response",
+    "回复不错"
+  ],
+  [
+    "Bad Response",
+    "回复欠佳"
+  ],
+  [
+    "Cancel questionnaire",
+    "取消问卷询问"
+  ],
+  [
+    "Type your own answer",
+    "输入您自己的回答"
+  ],
+  [
+    "Remove audio",
+    "移除音频"
+  ],
+  [
+    "Confirm Selection",
+    "确认选择"
+  ],
+  [
+    "Zoom out (-)",
+    "缩小界面 (-)"
+  ],
+  [
+    "Zoom in (+)",
+    "放大界面 (+)"
+  ],
+  [
+    "Filter rows",
+    "筛选行"
+  ],
+  [
+    "Clear row filter",
+    "清除行筛选"
+  ],
+  [
+    "Filter files",
+    "筛选文件"
+  ],
+  [
+    "Clear file filter",
+    "清除文件筛选"
+  ],
+  [
+    "Clear filter",
+    "清除筛选"
+  ],
+  [
+    "Clear Search",
+    "清除搜索"
+  ],
+  [
+    "Switch To",
+    "切换到"
+  ],
+  [
+    "Manage hooks",
+    "管理钩子 (Hooks)"
+  ],
+  [
+    "New automation",
+    "新建自动化任务"
+  ],
+  [
+    "Start Automation",
+    "启动自动化任务"
+  ],
+  [
+    "Remove trigger",
+    "移除触发器"
+  ],
+  [
+    "Close Logs Modal",
+    "关闭日志弹窗"
+  ],
+  [
+    "Context usage",
+    "上下文使用率"
+  ],
+  [
+    "Conversation Telemetry",
+    "对话遥测信息"
+  ],
+  [
+    "Telemetry",
+    "遥测统计"
+  ],
+  [
+    "Unsent draft",
+    "未发送草稿"
+  ],
+  [
+    "Stalled",
+    "已停滞"
+  ],
+  [
+    "Provisioning",
+    "正在准备环境中"
+  ],
+  [
+    "Active",
+    "运行中"
+  ],
+  [
+    "Updating",
+    "正在更新"
+  ],
+  [
+    "Ready",
+    "已就绪"
+  ],
+  [
+    "Pending",
+    "等待中"
+  ],
+  [
+    "Disconnected",
+    "已断开连接"
+  ],
+  [
+    "Couldn't connect",
+    "无法连接"
+  ],
+  [
+    "Permission denied",
+    "权限被拒绝"
+  ],
+  [
+    "Already exists",
+    "已存在"
+  ],
+  [
+    "Not found",
+    "未找到"
+  ],
+  [
+    "Not Found",
+    "未找到"
+  ],
+  [
+    "Unknown error",
+    "未知错误"
+  ],
+  [
+    "Try again",
+    "重试"
+  ],
+  [
+    "Select",
+    "选择"
+  ],
+  [
+    "Select an option",
+    "选择一个选项"
+  ],
+  [
+    "Select...",
+    "请选择..."
+  ],
+  [
+    "Saved",
+    "已保存"
+  ],
+  [
+    "Replace with",
+    "替换为"
+  ],
+  [
+    "Replace with New",
+    "替换为新建"
+  ],
+  [
+    "UI plugins",
+    "界面插件"
+  ],
+  [
+    "Build With Google plugins",
+    "Build With Google 扩展插件"
+  ],
+  [
+    "Include Jetski default customizations",
+    "包含默认内置自定义配置"
+  ],
+  [
+    "Allow microphone access to start Voice",
+    "请允许访问麦克风以开启语音模式"
+  ],
+  [
+    "No microphone found. Connect one.",
+    "未检测到麦克风设备，请先连接。"
+  ],
+  [
+    "Microphone is in use or unavailable.",
+    "麦克风正被其他程序占用或不可用。"
+  ],
+  [
+    "Microphone didn't respond.",
+    "麦克风未响应。"
+  ],
+  [
+    "Microphone blocked",
+    "麦克风权限被阻止"
+  ],
+  [
+    "Voice dictation unavailable",
+    "语音听写暂不可用"
+  ],
+  [
+    "Stop transcription",
+    "停止语音转写"
+  ],
+  [
+    "Previous voice",
+    "上一个音色"
+  ],
+  [
+    "Next voice",
+    "下一个音色"
+  ],
+  [
+    "Listening. Ask anything.",
+    "正在聆听，请随时提问。"
+  ],
+  [
+    "Upload to Agent",
+    "上传给智能体"
+  ],
+  [
+    "Save Video",
+    "保存视频"
+  ],
+  [
+    "Download video",
+    "下载视频"
+  ],
+  [
+    "Download image",
+    "下载图片"
+  ],
+  [
+    "Connecting to language server...",
+    "正在连接到语言服务..."
+  ],
+  [
+    "Action requires your attention",
+    "有操作需要您的关注确认"
+  ],
+  [
+    "Requesting your permission to open URL:",
+    "请求您的授权以打开链接："
+  ],
+  [
+    "Requesting your permission:",
+    "正在请求您的授权："
+  ],
+  [
+    "Sign out of this server?",
+    "确定退出此服务器吗？"
+  ],
+  [
+    "Remote instance is unreachable",
+    "远程实例当前不可达"
+  ],
+  [
+    "The remote workspace is not running",
+    "远程工作区当前未运行"
+  ],
+  [
+    "Available CEL field tokens and helpers",
+    "可用的 CEL 字段与辅助函数"
+  ],
+  [
+    "Indexed CEL helper functions",
+    "索引化的 CEL 辅助函数"
+  ],
+  [
+    "Available CEL helper functions",
+    "可用的 CEL 辅助函数"
+  ],
+  [
+    "Self-watch target presets",
+    "自监视目标预设"
+  ],
+  [
+    "When it runs",
+    "触发时机"
+  ],
+  [
+    "Where",
+    "执行位置"
+  ],
+  [
+    "When",
+    "触发条件"
+  ],
+  [
+    "Name",
+    "名称"
+  ],
+  [
+    "Task",
+    "任务"
+  ],
+  [
+    "Prompt",
+    "提示词"
+  ],
+  [
+    "Reads",
+    "读取权限"
+  ],
+  [
+    "File reads",
+    "文件读取"
+  ],
+  [
+    "File writes",
+    "文件写入"
+  ],
+  [
+    "Terminal commands",
+    "终端命令"
+  ],
+  [
+    "Commands outside sandbox",
+    "沙箱外命令"
+  ],
+  [
+    "Browser actions",
+    "浏览器操作"
+  ],
+  [
+    "Read files",
+    "读取文件"
+  ],
+  [
+    "Write files",
+    "写入文件"
+  ],
+  [
+    "Permission",
+    "权限"
+  ],
+  [
+    "Get Started",
+    "立即开始"
+  ],
+  [
+    "Get started",
+    "立即开始"
+  ],
+  [
+    "Pull Requests",
+    "拉取请求 (PR)"
+  ],
+  [
+    "Refresh all credentials",
+    "刷新全部凭据"
+  ],
+  [
+    "Reset to preset",
+    "重置为预设值"
+  ],
+  [
+    "Reset overrides",
+    "重置覆盖设置"
+  ],
+  [
+    "Manage License",
+    "管理许可证"
+  ],
+  [
+    "Billing model",
+    "计费模式"
+  ],
+  [
+    "Pay As You Go",
+    "按量付费"
+  ],
+  [
+    "Available licenses",
+    "可用许可证"
+  ],
+  [
+    "Not signed in",
+    "未登录"
+  ],
+  [
+    "System default app",
+    "系统默认应用"
+  ],
+  [
+    "Customizations views",
+    "自定义面板视图"
+  ],
+  [
+    "Cloud conversation",
+    "云端对话"
+  ],
+  [
+    "Conversation name",
+    "对话名称"
+  ],
+  [
+    "New conversation button",
+    "新建对话按钮"
+  ],
+  [
+    "Workspace mismatch actions",
+    "工作区不匹配操作"
+  ],
+  [
+    "Failed to send",
+    "发送失败"
+  ],
+  [
+    "Failed to attach file",
+    "附加文件失败"
+  ],
+  [
+    "Failed to process image",
+    "处理图片失败"
+  ],
+  [
+    "Failed to capture screenshot",
+    "截取屏幕失败"
+  ],
+  [
+    "Failed to load media",
+    "加载媒体文件失败"
+  ],
+  [
+    "Failed to read file",
+    "读取文件失败"
+  ],
+  [
+    "New",
+    "最新"
+  ],
+  [
+    "Leaving Soon",
+    "即将下线"
+  ],
+  [
+    "Paid Pro",
+    "Pro 会员专享"
+  ],
+  [
+    "Paid Ultra",
+    "Ultra 会员专享"
+  ],
+  [
+    "Extra High",
+    "极高"
+  ],
+  [
+    "Minimal",
+    "极简"
+  ],
+  [
+    "Runs on this machine",
+    "在当前电脑上本地运行"
+  ],
+  [
+    "Runs in a cloud environment",
+    "在云端环境中运行"
+  ],
+  [
+    "Cloning locally…",
+    "正在克隆到本地..."
+  ],
+  [
+    "Cloning locally...",
+    "正在克隆到本地..."
+  ],
+  [
+    "Search Hosts…",
+    "搜索主机..."
+  ],
+  [
+    "Search Hosts...",
+    "搜索主机..."
+  ],
+  [
+    "No hosts in ~/.ssh/config yet",
+    "在 ~/.ssh/config 中暂无主机记录"
+  ],
+  [
+    "No matching hosts",
+    "无匹配的主机"
+  ],
+  [
+    "Create a project on a machine you reach over SSH. It opens in that host's own window.",
+    "在可通过 SSH 访问的远程机器上创建项目。它将在该主机独立的窗口中打开。"
+  ],
+  [
+    "Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.",
+    "配置浏览器子智能体允许与禁止访问的网址规则。它在内置浏览器中运行，无需单独安装浏览器。"
+  ],
+  [
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires",
+    "配置浏览器子智能体（通过 /browser 调用）允许与禁止访问的网址规则。需要"
+  ],
+  [
+    "Return to Inbox",
+    "放回收件箱"
+  ],
+  [
+    "Resolve",
+    "标记为已解决"
+  ],
+  [
+    "Replace the default browser right-click menu with quick actions.",
+    "使用快捷操作菜单替代浏览器默认的右键菜单。"
+  ],
+  [
+    "Search settings",
+    "搜索设置项"
+  ],
+  [
+    "Reply in thread",
+    "在子线程中回复"
+  ],
+  [
+    "Open conversation",
+    "打开对话"
+  ],
+  [
+    "Sent as a quiet FYI (delivered on next turn without waking agent)",
+    "作为静默提示发送（将在下一轮对话送达，不会立即唤醒智能体）"
+  ],
+  [
+    "Previous (older) match (Shift+Enter)",
+    "上一个匹配项 (Shift+Enter)"
+  ],
+  [
+    "Next (newer) match (Enter)",
+    "下一个匹配项 (Enter)"
+  ],
+  [
+    "Close search (Esc)",
+    "关闭搜索 (Esc)"
+  ],
+  [
+    "Organization prepaid wallet is empty",
+    "组织预付费余额已用尽"
+  ],
+  [
+    "Environment paused",
+    "运行环境已暂停"
+  ],
+  [
+    "Resume it to see its git changes.",
+    "恢复环境后可查看其 Git 变更。"
+  ],
+  [
+    "Creates a git worktree of this repository, with a working copy of its own.",
+    "为当前仓库创建一个拥有独立工作副本的 Git 工作树。"
+  ],
+  [
+    "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.",
+    "选择任务编排器使用的模型组合。用更强大聪明的编排模型搭配更快速省钱的执行模型，以更少 Token 换取高质量结果。"
+  ],
+  [
+    "Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.",
+    "“默认”使用服务端智能路由与编排配额；“自定义”可为编排和执行分别固定指定模型。"
+  ],
+  [
+    "Enter value (hidden after saving; multiline supported)",
+    "输入值（保存后将隐藏显示；支持多行文本）"
+  ],
+  [
+    "Saved securely. Secret values are hidden after saving.",
+    "已安全保存。机密内容在保存后将隐藏显示。"
+  ],
+  [
+    "Render display math in leqno style (left-justified tags).",
+    "使用 leqno 样式渲染块级数学公式（编号标签左对齐）。"
+  ],
+  [
+    "Turn on strict / LaTeX faithfulness mode, which throws an error if the input uses features that are not supported by LaTeX.",
+    "开启严格 LaTeX 保真模式（若输入包含 LaTeX 不支持的特性将报错）。"
+  ],
+  [
+    "Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).",
+    "通过初始提示词创建新 Cog 工作区时使用的 Git-on-Borg 仓库（例如 chromium/chromium/src）。"
+  ],
+  [
+    "Fill",
+    "填充"
+  ],
+  [
+    "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).",
+    "使用 Chrome DevTools MCP 进行网页调试、性能分析、网络请求排查与浏览器自动化交互（不适用于 --slim 精简模式）。"
+  ],
+  [
+    "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.",
+    "通过 HTTP+JSON 接口以编程方式管理本地 Antigravity 对话：创建、列表、重命名、归档、置顶、星标、分组、读取运行状态与删除。"
+  ],
+  [
+    "Build, package, and debug MCP Apps for Antigravity: MCP server tools whose results render as interactive UI in the conversation, in the side pane, or full-page from the sidebar. Use when adding a UI to an MCP tool, building or theming the app itself, packaging it as a plugin, or debugging an app that doesn't render or behave as expected.",
+    "为 Antigravity 构建、打包和调试 MCP 交互式界面应用，使其工具结果可在对话、侧边栏或全页中以交互 UI 渲染。"
+  ],
+  [
+    "Migrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill).",
+    "将其他 AI 编程工具（Claude Code、Codex、Cursor、Gemini CLI）的 MCP 服务器、技能、斜杠命令、子智能体和规则迁移打包为一个全新的 Antigravity 插件。"
+  ],
+  [
+    "(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.",
+    "（预览版 · 消耗较高配额）启动蜂群协作：多个智能体在各自独立对话中并行处理同一任务的不同拆分子项，并通过共享消息板协同汇报与交叉审核。"
+  ],
+  [
+    "ONLY for the native-swarm worker whose brief says it is the monitor. On a timer, it checks whether the whole swarm has stalled and calls on the one member who can unstick it. Coordinators and other workers: do not load this.",
+    "仅限原生蜂群协作中指定为“监控员”的成员使用：定时检查整个蜂群是否停滞并唤醒对应成员（协调者与其他成员请勿加载）。"
+  ],
+  [
+    "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.",
+    "仅限活动 /swarm 会话中的协调者使用：用于编写蜂群目标、工作分组与截图时间线概览，请在分配首批工作成员前加载。"
+  ],
 ];
     const phrases = Array.isArray(rawPhrases) ? rawPhrases : Object.values(rawPhrases);
     const EXACT_MAP = new Map();
@@ -13011,6 +15644,44 @@ try {
 
     // 2. 正则模式匹配库（针对动态数字、状态卡片、复合时间、拆分节点、单位）
     const patterns = [
+      // 2.35.2 第二轮精准补全动态模式：模型思考强度 Extra High / SSH 空提示
+      [/^\s*No\s+hosts\s+in\s+(.+?)\s+yet\s*$/gi, '在 $1 中暂无主机记录'],
+      [/^选择模型，当前：(.+?)\s+Extra\s+High$/i, '选择模型，当前：$1 (极高)'],
+      [/^选择模型，当前：(.+?)\s+Minimal$/i, '选择模型，当前：$1 (极简)'],
+      [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Extra\s+High$/i, '$1 极高'],
+      [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Minimal$/i, '$1 极简'],
+      [/^\s*Remote\s+Control\s+link\s*$/gi, '远程控制链接'],
+      // 2.35.2 全新动态模式：新欢迎语、SSH 拼接与提示、面包屑与快捷键
+      [/^\s*Hey\s+(.+?),\s*what\s+should\s+we\s+build\s+today\??\s*$/gi, '你好 $1，今天想构建什么？'],
+      [/^\s*Hey\s+there,\s*what\s+should\s+we\s+build\s+today\??\s*$/gi, '你好，今天想构建什么？'],
+      [/^\s*Welcome\s+back,\s*(.+?)\.\s*Where\s+should\s+we\s+pick\s+up\??\s*$/gi, '欢迎回来，$1。我们从哪里继续？'],
+      [/^\s*Welcome\s+back\.\s*Where\s+should\s+we\s+pick\s+up\??\s*$/gi, '欢迎回来。我们从哪里继续？'],
+      [/^\s*Good\s+to\s+see\s+you,\s*(.+?)\.\s*What's\s+next\??\s*$/gi, '很高兴见到你，$1。接下来做什么？'],
+      [/^\s*Good\s+to\s+see\s+you\.\s*What's\s+next\??\s*$/gi, '很高兴见到你。接下来做什么？'],
+      [/^\s*No\s+hosts\s+in\s+(.+?)\s+yet\.\s*Type\s+one\s+above\.?\s*$/gi, '在 $1 中暂无主机记录，请在上方直接输入。'],
+      [/^\s*SSH\s+config:\s*(.+?)\s*$/gi, (m, p) => 'SSH 配置文件：' + p.replace(/\(default\)/gi, '(默认)')],
+      [/^\s*(\d+)\s+hidden\s+hosts?\s*$/gi, '$1 个已隐藏的主机'],
+      [/^\s*Project:\s*(.+)$/gi, '项目：$1'],
+      [/^\s*Select\s+Sidebar\s+Item\s+(\d+)\s*$/gi, '选择侧边栏第 $1 项'],
+      [/^\s*Side\s+question\s*\(conversation\s*(.+?)\)\s*$/gi, '旁路提问 (对话 $1)'],
+      [/^\s*Downloading\s+update\s*(\d+%?)\s*$/gi, '正在下载更新 $1'],
+      [/^\s*Failed\s+to\s+toggle\s+plugin:\s*(.*)$/gi, '切换插件状态失败：$1'],
+      [/^\s*Failed\s+to\s+toggle\s+agent:\s*(.*)$/gi, '切换智能体状态失败：$1'],
+      [/^\s*Failed\s+to\s+remove\s+agent:\s*(.*)$/gi, '移除智能体失败：$1'],
+      [/^\s*Failed\s+to\s+remove\s+plugin:\s*(.*)$/gi, '移除插件失败：$1'],
+      [/^\s*Failed\s+to\s+delete\s+agent:\s*(.*)$/gi, '删除智能体失败：$1'],
+      [/^\s*Failed\s+to\s+update\s+agent:\s*(.*)$/gi, '更新智能体失败：$1'],
+      [/^\s*Opens?\s+external\s+link:\s*(.+)$/gi, '打开外部链接：$1'],
+      [/^\s*View\s+archived\s+in\s+the\s+sidebar\s*\((.+?)\)\.?\s*$/gi, (m, inner) => '可在侧边栏中查看已归档项目（' + (inner === 'Customize Sidebar' ? '自定义侧边栏' : inner === 'Display options menu' ? '显示选项菜单' : inner) + '）。'],
+
+      // 2.32.2 动态模式正则
+      [/^\s*Remove\s+(.+?)\s+from\s+Recent\s*$/gi, '从最近列表中移除 $1'],
+      [/^\s*Couldn't\s+connect\s+to\s+(.+)$/gi, '无法连接到 $1'],
+      [/^\s*Help\s+us\s+improve\s+(.+?)\.?\s*$/gi, '帮助我们改进 $1。'],
+      [/^\s*SSH:\s*(.+)$/gi, 'SSH：$1'],
+      [/^\s*Message\s+from\s+(.+)$/gi, '来自 $1 的消息'],
+      [/^\s*(\d+)\s+Drafts?\s*$/gi, '$1 个草稿'],
+
       [/^\s*(\S.*?)\s+finished\s*$/gi, '$1 已完成'],
       [/^\s*·\s*Exited\s+with\s+code\s+(-?\d+)\s*$/gi, '· 退出代码：$1'],
       [/^\s*Exited\s+with\s+code\s+(-?\d+)\s*$/gi, '退出代码：$1'],
@@ -14112,7 +16783,7 @@ try {
       // 【核心系统元数据/状态时间标签放行白名单】
       if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
         const nv = node.nodeValue.trim();
-        if (/^(\d+\s*[smhdw]|1mo|\d+mo|\d+y|just now)\s+ago$/i.test(nv) || /^Worked for\s+\d+/i.test(nv) || nv === 'Prompt Draft' || nv === 'Running' || nv === 'Copy' || nv === 'Rename' || nv === 'Delete') {
+        if (/^(\d+\s*[smhdw]|1mo|\d+mo|\d+y|just now)\s+ago$/i.test(nv) || /^Worked for\s+\d+/i.test(nv) || nv === 'Prompt Draft' || nv === 'Running' || nv === 'Copy' || nv === 'Rename' || nv === 'Delete' || nv === 'Connect') {
           return false;
         }
       }
@@ -14120,84 +16791,63 @@ try {
       const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
       if (!element) return false;
 
-      // 1. 0 毫秒极速标签跳过 (无需任何复杂选择器查询)
+      // 1. 0 毫秒极速标签跳过 (svg/script/style 等非文本容器)
       const tagName = element.tagName ? element.tagName.toLowerCase() : '';
-      if (tagName === 'svg' || tagName === 'path' || tagName === 'code' || tagName === 'pre' || tagName === 'script' || tagName === 'style' || tagName === 'canvas') {
+      if (tagName === 'svg' || tagName === 'path' || tagName === 'script' || tagName === 'style' || tagName === 'canvas') {
         return true;
       }
 
-      // 2. 染色标记极速跳过 (已跳过的容器全局 O(1) 瞬时拦截)
-      if (element.__zh_skip === true) return true;
+      // 2. 纯代码块或真实终端流内部跳过文本子节点，但保留其直系交互按钮 (如 Copy / Run 按钮与 Tooltip)
+      const isInteractiveBtnOrFloat = !!(element.closest && element.closest('button, [role="button"], [role="tooltip"], [role="menu"], [role="menuitem"], [role="dialog"], [data-radix-popper-content-wrapper], [data-radix-menu-content], .files-changed-header, .review-button'));
 
-      // 3. 核心代码块、终端、正文容器（单点快速匹配，直接整树剪枝）
-      // 3. 核心代码块、终端、用户正文容器、右侧文档预览分栏（在最顶层单点快速匹配，直接整树硬剪枝，杜绝数万节点爬行）
-      if (element.matches && element.matches('.monaco-editor, .terminal, .xterm, .markdown-body, [data-testid="user-input-step"], [contenteditable="true"], [data-testid*="preview"], [data-testid*="markdown"], [data-testid*="file-viewer"], .editor-container, .preview-container, .markdown-preview, .artifact-viewer, .artifact-view, .artifact-drawer, .prose, article')) {
-        element.__zh_skip = true;
-        return true;
+      if (tagName === 'code' || tagName === 'pre') {
+        if (!isInteractiveBtnOrFloat) return true;
       }
-      if (element.closest('.monaco-editor, .monaco-mouse-cursor-text, .cursor-edit, .terminal, .xterm, pre, code, [data-testid*="preview"], [data-testid*="markdown"], [data-testid*="file-viewer"], .editor-container, .preview-container, .markdown-preview, .artifact-viewer, .artifact-view, .artifact-drawer, .prose, article')) {
-        if (!element.closest('button, [role="button"], .review-button')) {
-          element.__zh_skip = true;
+
+      if (element.matches && element.matches('.monaco-editor, .terminal, .xterm, [data-lexical-editor]')) {
+        // 如果包含浮动菜单/按钮则允许内部按钮遍历，不盲目整棵剪枝
+        return false;
+      }
+
+      if (element.closest && element.closest('.monaco-editor, .terminal, .xterm, [data-lexical-editor]')) {
+        if (!isInteractiveBtnOrFloat && node.nodeType === Node.TEXT_NODE) {
           return true;
         }
       }
 
-      // 4. 【核心用户数据免触区】左侧会话历史列表条目、历史记录弹窗条目、用户会话标题 100% 绝对跳过！
-      if (element.closest('[data-testid*="conversation-row"], [data-testid*="history-item"], [data-testid*="session-item"]')) {
-        if (!element.closest('button, [role="button"], [role="menu"], [role="menuitem"], [role="dialog"]')) {
-          return true;
+      // 3. 保护输入框可编辑文本内容，但**绝对允许对 <input> / <textarea> 元素本身翻译 placeholder / aria-label / title**
+      if (tagName === 'input' || tagName === 'textarea') {
+        return node.nodeType === Node.TEXT_NODE;
+      }
+      if (element.closest && element.closest('[contenteditable="true"], [contenteditable=""]')) {
+        if (node.nodeType === Node.TEXT_NODE) return true;
+        if (!element.hasAttribute('placeholder') && !element.hasAttribute('aria-label') && !element.hasAttribute('data-placeholder')) {
+          return false; // 放行容器查找里面的占位符 p[data-placeholder]
         }
       }
 
-      // 5. 保护用户技术文档、产物抽屉与大型 Markdown 正文 (父级直接拦截)
-      if (element.closest('.markdown-body, .markdown-content, [data-testid*="markdown"], [data-testid*="artifact"], .artifact-viewer, .artifact-view, .artifact-drawer, .prose, article')) {
-        if (!element.closest('.artifact-card, button, [role="button"], .review-button')) {
-          element.__zh_skip = true;
-          return true;
-        }
-      }
-
-      // 6. 保护正在输入的文本域与编辑框
-      if (element.closest('[contenteditable="true"], [contenteditable=""], input, textarea')) {
-        return true;
-      }
-
-      // 7. 保护登录认证与向导区域
-      if (element.closest('[data-testid="login-container"], [data-testid="welcome-screen"], .login-screen, [data-testid="ide-install-wizard"]')) {
-        return true;
-      }
-
-      // 8. 保护用户提问气泡与超长消息流正文 (关键：父级 FILTER_REJECT 硬剪枝)
-      if (element.closest('[data-testid="user-input-step"], [aria-label="User message"], [aria-label="用户消息"]')) {
-        element.__zh_skip = true;
-        return true;
-      }
-      if (element.closest('[data-testid*="chat-message"], [data-testid*="turn"], [data-testid*="step"], [role="log"]')) {
-        if (node.nodeType === Node.ELEMENT_NODE) {
-          if (element.matches && element.matches('.markdown-body, pre, code, .terminal, .monaco-editor, [data-testid="user-input-step"]')) {
-            element.__zh_skip = true;
-            return true;
-          }
-          // 如果当前元素已经处于只读正文容器内部，直接阻断
-          if (element.parentElement && element.parentElement.__zh_skip === true) {
-            element.__zh_skip = true;
-            return true;
-          }
+      // 4. 【核心用户数据保护】：保护对话行、用户消息正文、Markdown 正文与文档预览内的“纯文本内容”不被误译，
+      //    但**必须放行它们内部的按钮、角标、状态栏、表格工具栏与 Tooltip（否则 Copy/Archive/Pin/Undo/Table options 全漏翻！）**
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (isInteractiveBtnOrFloat) {
+          // 只要在按钮/弹窗/菜单内部，先排除里面可能嵌套的多行代码块，其余全放行！
+          if (element.closest && element.closest('pre, code')) return true;
           return false;
         }
-
-        // 文本节点：仅放行步骤条折叠头、审查栏与控制按钮
-        if (element.closest('button, [role="button"], .files-changed-header, .review-button, [class*="min-h-8"], [class*="select-none"], [data-testid*="collapsible"], [data-testid*="compact"], [data-testid*="step"] > div:first-child')) {
-          if (!element.closest('.monaco-editor, .terminal, .xterm, pre, code')) {
+        if (element.closest && element.closest('[data-testid*="conversation-row"], [data-testid*="history-item"], [data-testid*="session-item"], [data-testid="user-input-step"], [aria-label="User message"], [aria-label="用户消息"], .markdown-body, .markdown-content, .prose, article, [data-testid*="preview"], [data-testid*="file-viewer"], .artifact-viewer, .artifact-view, .artifact-drawer')) {
+          return true;
+        }
+        if (element.closest && element.closest('[data-testid*="chat-message"], [data-testid*="turn"], [data-testid*="step"], [role="log"]')) {
+          if (element.closest('[class*="min-h-8"], [class*="select-none"], [data-testid*="collapsible"], [data-testid*="compact"], [data-testid*="step"] > div:first-child')) {
             return false;
           }
+          return true;
         }
-        return true;
       }
 
-      // 9. 【核心交互组件白名单放行】
-      if (element.closest('[data-mention-menu], [role="listbox"], [role="menu"], [role="dialog"], [role="tooltip"], [role="combobox"], [role="option"], .files-changed-header, .review-button, p.pointer-events-none, [data-placeholder], button, [role="button"], [data-testid*="collapsible"], [data-testid*="compact"], [data-radix-popper-content-wrapper], [data-radix-menu-content], [role="menuitem"], [class*="context-menu"]')) {
-        return false;
+      // 5. 保护登录认证容器避免影响认证流程，但放行其中按钮提示
+      if (element.closest && element.closest('[data-testid="login-container"], .login-screen')) {
+        if (node.nodeType === Node.TEXT_NODE && !isInteractiveBtnOrFloat) return true;
       }
 
       return false;
@@ -14206,7 +16856,7 @@ try {
     function translateElement(element) {
       try {
         if (!element || !element.hasAttributes || !element.hasAttributes()) return;
-        const attrs = ['aria-label', 'title', 'placeholder', 'alt'];
+        const attrs = ['aria-label', 'title', 'placeholder', 'alt', 'data-tooltip', 'data-placeholder'];
         for (let i = 0; i < attrs.length; i++) {
           const attr = attrs[i];
           if (!element.hasAttribute(attr)) continue;
@@ -14225,13 +16875,40 @@ try {
 
     function checkCompositeElement(el) {
       try {
-        if (!el || el.children.length > 0) return;
-        const tc = el.textContent;
-        if (tc && tc.indexOf('file change') !== -1) {
-          const fixed = tc.replace(/(?:Commit|提交)\s+(\d+)\s+file\s+changes?\s+to/i, '提交 $1 项文件更改至');
-          if (el.textContent !== fixed) {
-            el.textContent = fixed;
-            el.__zh_patched = true;
+        if (!el) return;
+        // 1. 单纯只有 1 个或没有子元素的叶子文本节点合并修正
+        if (el.children.length === 0) {
+          const tc = el.textContent;
+          if (tc && tc.indexOf('file change') !== -1) {
+            const fixed = tc.replace(/(?:Commit|提交)\s+(\d+)\s+file\s+changes?\s+to/i, '提交 $1 项文件更改至');
+            if (el.textContent !== fixed) {
+              el.textContent = fixed;
+              el.__zh_patched = true;
+            }
+          }
+          return;
+        }
+
+        // 2. 处理 <p> / <span> 等轻量级内联文本拼接容器（例如 React 把 "No hosts in ", "~/.ssh/config", " yet. Type one above." 拆成多个 TextNode）
+        if ((el.tagName === 'P' || el.tagName === 'SPAN' || el.tagName === 'DIV') && el.children.length <= 4 && el.childNodes.length <= 6) {
+          const full = (el.textContent || '').trim();
+          if (full && full.length < 180 && /[A-Za-z]/.test(full)) {
+            if (/^No\s+hosts\s+in\s+.+?\s+yet\.\s*Type\s+one\s+above\.?$/i.test(full)) {
+              for (let i = 0; i < el.childNodes.length; i++) {
+                const cn = el.childNodes[i];
+                if (cn.nodeType === Node.TEXT_NODE) {
+                  if (/^No\s+hosts\s+in\s*$/i.test(cn.nodeValue)) cn.nodeValue = '在 ';
+                  else if (/^\s*yet\.\s*Type\s+one\s+above\.?$/i.test(cn.nodeValue)) cn.nodeValue = ' 中暂无主机记录，请在上方直接输入。';
+                }
+              }
+            } else if (/^Enter\s+\[user@\]host\[:port\],\s*or\s+pick\s+a\s+host\s+from\s+your\s+SSH\s+config\.\s*Then\s+create\s+the\s+project\s+in\s+its\s+window\.?$/i.test(full)) {
+              for (let i = 0; i < el.childNodes.length; i++) {
+                const cn = el.childNodes[i];
+                if (cn.nodeType === Node.TEXT_NODE) {
+                  cn.nodeValue = translate(cn.nodeValue);
+                }
+              }
+            }
           }
         }
       } catch (e) {}
@@ -14500,7 +17177,19 @@ try {
                     if (tag === 'svg' || tag === 'path' || tag === 'code' || tag === 'pre' || tag === 'script' || tag === 'style') {
                       continue;
                     }
-                    if (node.matches && node.matches('.markdown-body, .monaco-editor, .terminal, .xterm, pre, code, [data-testid="user-input-step"]')) {
+                    if (node.matches && node.matches('[role="tooltip"], [role="menu"], [role="dialog"], [data-radix-popper-content-wrapper], [data-radix-menu-content], [data-radix-dialog-content]')) {
+                      // 悬浮窗口 / 右键浮层 / 弹窗：同步立即重扫，绝不等待下一帧，彻底消除英文闪烁或漏翻
+                      try {
+                        delete node.__zh_scanned_v4;
+                        const subEls = node.querySelectorAll ? node.querySelectorAll('*') : [];
+                        for (let k = 0; k < subEls.length; k++) {
+                          delete subEls[k].__zh_scanned_v4;
+                        }
+                        translateNode(node);
+                      } catch (err) {}
+                      continue;
+                    }
+                    if (node.matches && node.matches('.monaco-editor, .terminal, .xterm, pre, code')) {
                       node.__zh_skip = true;
                       continue;
                     }
@@ -14548,8 +17237,38 @@ try {
           subtree: true,
           characterData: true,
           attributes: true,
-          attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'],
+          attributeFilter: ['aria-label', 'title', 'placeholder', 'alt', 'data-tooltip', 'data-placeholder'],
         });
+        if (typeof window !== 'undefined' && !window.__antigravityHoverHooked) {
+          window.__antigravityHoverHooked = true;
+          const scanPopups = () => {
+            try {
+              const popups = document.querySelectorAll('[role="tooltip"], [role="menu"], [role="dialog"], [data-radix-popper-content-wrapper], [data-radix-menu-content], [data-radix-dialog-content]');
+              for (let i = 0; i < popups.length; i++) {
+                const p = popups[i];
+                delete p.__zh_scanned_v4;
+                const children = p.querySelectorAll('*');
+                for (let j = 0; j < children.length; j++) {
+                  delete children[j].__zh_scanned_v4;
+                }
+                translateNode(p);
+              }
+            } catch (e) {}
+          };
+          document.addEventListener('pointerover', (ev) => {
+            const tgt = ev && ev.target;
+            if (tgt && tgt.nodeType === 1) {
+              const btn = tgt.closest ? tgt.closest('button, [role="button"], a, [title], [aria-label], [data-tooltip]') : tgt;
+              if (btn) translateElement(btn);
+            }
+            setTimeout(scanPopups, 50);
+            setTimeout(scanPopups, 250);
+          }, true);
+          document.addEventListener('contextmenu', () => {
+            setTimeout(scanPopups, 20);
+            setTimeout(scanPopups, 120);
+          }, true);
+        }
       } catch (e) {}
     }
 
