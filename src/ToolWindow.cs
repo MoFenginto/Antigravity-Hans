@@ -1417,7 +1417,27 @@ const __zh_native_menu_dict = {
   'Pin This Conversation': '置顶此对话',
   'Unpin This Conversation': '取消置顶此对话',
   'Archive This Conversation': '归档此对话',
-  'Delete This Conversation': '删除此对话'
+  'Delete This Conversation': '删除此对话',
+  'Connect to WSL': '连接到 WSL',
+  'Reopen Locally': '在本地重新打开',
+  'New Window': '新建窗口',
+  'Review in Hub': '在主界面中审核',
+  'Stop all agents': '停止全部智能体',
+  'No agents running': '暂无运行中的智能体',
+  'Quit': '退出',
+  'Actual Size': '实际大小',
+  'Toggle Developer Tools': '切换开发者工具',
+  'Zoom In': '放大',
+  'Zoom Out': '缩小',
+  'Check for Updates': '检查更新',
+  'Docs': '文档',
+  'Open in Code Search': '在代码搜索中打开',
+  'Hide from Sidebar': '从侧边栏隐藏',
+  'Fork in Current Folder': '在当前文件夹中分叉',
+  'Fork in New Git Worktree': '在新的 Git 工作树中分叉',
+  'Reply in Thread': '在子线程中回复',
+  'Needs confirmation': '需要确认',
+  'Needs permission': '需要权限'
 };
 
 function __zh_translateMenuLabel(str) {
@@ -1629,7 +1649,7 @@ try {
         private System.Windows.Forms.Timer pollTimer;
         private bool memoryZhEnabled = true;
 
-        public const string APP_VERSION = "v2.35.2";
+        public const string APP_VERSION = "v2.38.0";
         private string latestVersion = "";
         private string latestDownloadUrl = "";
         private string latestReleaseNotes = "";
@@ -2952,28 +2972,56 @@ try {
                     if (fs.Length < 32) return false;
 
                     byte[] headerBuf = new byte[16];
-                    fs.Read(headerBuf, 0, 16);
+                    if (fs.Read(headerBuf, 0, 16) != 16) return false;
+                    uint u4 = BitConverter.ToUInt32(headerBuf, 4);
                     uint u12 = BitConverter.ToUInt32(headerBuf, 12);
                     int headerLen = (int)u12;
-                    if (headerLen <= 0 || 16 + headerLen > fs.Length) return false;
+                    long dataBaseOffset = 8L + (long)u4;
+                    if (headerLen <= 0 || 16L + headerLen > fs.Length || dataBaseOffset <= 16L || dataBaseOffset >= fs.Length) return false;
 
                     byte[] jsonBuf = new byte[headerLen];
-                    fs.Read(jsonBuf, 0, headerLen);
+                    if (fs.Read(jsonBuf, 0, headerLen) != headerLen) return false;
                     string headerJson = Encoding.UTF8.GetString(jsonBuf);
 
-                    MatchCollection matches = Regex.Matches(headerJson, @"""preload\.js""\s*:\s*\{[\s\S]*?""size""\s*:\s*(\d+)");
-                    if (matches.Count > 0)
+                    // 精准定位真正的 dist/preload.js（与 MiniAsarPatcher 一致，排除 node_modules 下的极小占位文件）
+                    MatchCollection matches = Regex.Matches(headerJson, @"""preload\.js""\s*:\s*\{[\s\S]*?""offset""\s*:\s*""\d+""[\s\S]*?\}\}");
+                    Match targetPreload = null;
+                    for (int i = matches.Count - 1; i >= 0; i--)
                     {
-                        // 核心修复：精准校验末尾项 (真正的 dist/preload.js)
-                        Match targetPreload = matches[matches.Count - 1];
-                        int pSize = int.Parse(targetPreload.Groups[1].Value);
-                        if (pSize > 50000)
+                        Match mSz = Regex.Match(matches[i].Value, @"""size""\s*:\s*(\d+)");
+                        if (mSz.Success && int.Parse(mSz.Groups[1].Value) > 1000)
                         {
-                            return true;
+                            targetPreload = matches[i];
+                            break;
                         }
                     }
+                    if (targetPreload == null && matches.Count > 0) targetPreload = matches[matches.Count - 1];
+                    if (targetPreload == null) return false;
+
+                    Match mSize = Regex.Match(targetPreload.Value, @"""size""\s*:\s*(\d+)");
+                    Match mOffset = Regex.Match(targetPreload.Value, @"""offset""\s*:\s*""(\d+)""");
+                    if (!mSize.Success || !mOffset.Success) return false;
+
+                    int pSize = int.Parse(mSize.Groups[1].Value);
+                    long pOffset = long.Parse(mOffset.Groups[1].Value);
+                    long absStart = dataBaseOffset + pOffset;
+                    if (pSize <= 0 || absStart < dataBaseOffset || absStart + pSize > fs.Length) return false;
+
+                    byte[] preloadBuf = new byte[pSize];
+                    fs.Seek(absStart, SeekOrigin.Begin);
+                    int totalRead = 0;
+                    while (totalRead < pSize)
+                    {
+                        int n = fs.Read(preloadBuf, totalRead, pSize - totalRead);
+                        if (n <= 0) break;
+                        totalRead += n;
+                    }
+                    if (totalRead <= 0) return false;
+
+                    string preloadText = Encoding.UTF8.GetString(preloadBuf, 0, totalRead);
+                    return preloadText.IndexOf("__ANTIGRAVITY_ZH_ENGINE_V2__", StringComparison.Ordinal) >= 0
+                        || preloadText.IndexOf("__zh_native_menu_dict", StringComparison.Ordinal) >= 0;
                 }
-                return false;
             }
             catch
             {

@@ -15584,6 +15584,726 @@ try {
     "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.",
     "仅限活动 /swarm 会话中的协调者使用：用于编写蜂群目标、工作分组与截图时间线概览，请在分配首批工作成员前加载。"
   ],
+  [
+    "Banked Resets",
+    "可用配额重置次数"
+  ],
+  [
+    "Use 1 banked reset?",
+    "使用 1 次重置额度？"
+  ],
+  [
+    "Refill your Gemini limits to 100%. The soonest-expiring reset is used first.",
+    "将您的 Gemini 配额恢复至 100%。系统将优先消耗最先到期的重置次数。"
+  ],
+  [
+    "Gemini quota restored to 100%!",
+    "Gemini 配额已恢复至 100%！"
+  ],
+  [
+    "Gemini quota reset",
+    "Gemini 配额重置"
+  ],
+  [
+    "Reset Gemini usage",
+    "重置 Gemini 用量"
+  ],
+  [
+    "Resetting...",
+    "正在重置..."
+  ],
+  [
+    "Use reset",
+    "使用重置"
+  ],
+  [
+    "Your Gemini usage does not need a reset right now (all covered limits are already at 100%).",
+    "您当前的 Gemini 用量无需重置（所有涵盖的限额均已处于 100%）。"
+  ],
+  [
+    "Only your Google One family plan manager can redeem banked resets.",
+    "只有您的 Google One 家庭方案管理员才能兑换可用重置次数。"
+  ],
+  [
+    "Banked resets cannot be used right now.",
+    "当前暂无法使用配额重置次数。"
+  ],
+  [
+    "Computer use: app permissions",
+    "电脑操作：应用权限"
+  ],
+  [
+    "Computer app access",
+    "电脑应用访问权限"
+  ],
+  [
+    "Apps set to Always can be used in the background without asking; the agent still asks before deleting or sending. Terminals, code editors, password managers and system settings are always blocked.",
+    "设为“始终允许”的应用可在后台直接操作而无需询问；但在执行删除或发送等敏感操作前智能体仍会向您确认。终端、代码编辑器、密码管理器及系统设置始终保持拦截。"
+  ],
+  [
+    "Revoke all Always",
+    "撤销全部“始终允许”"
+  ],
+  [
+    "App permissions were reset: every app asks again.",
+    "应用权限已重置：所有应用将重新询问授权。"
+  ],
+  [
+    "App permissions are unavailable right now.",
+    "当前暂无法读取应用权限。"
+  ],
+  [
+    "Administrator access (UAC)",
+    "管理员权限 (UAC)"
+  ],
+  [
+    "Grant one-time administrator access",
+    "授予单次管理员权限"
+  ],
+  [
+    "Grant permission",
+    "授予权限"
+  ],
+  [
+    "Sensitive action confirmation",
+    "敏感操作确认"
+  ],
+  [
+    "Waiting for your input",
+    "等待您的输入"
+  ],
+  [
+    "Open to review and confirm",
+    "打开以审核并确认"
+  ],
+  [
+    "Requesting your permission to open site:",
+    "请求您的许可以打开网站："
+  ],
+  [
+    "Requesting your permission to download from:",
+    "请求您的许可，允许从以下来源下载："
+  ],
+  [
+    "Review in Hub",
+    "在主界面中审核"
+  ],
+  [
+    "Stop all agents",
+    "停止全部智能体"
+  ],
+  [
+    "Needs confirmation",
+    "需要确认"
+  ],
+  [
+    "Needs permission",
+    "需要权限"
+  ],
+  [
+    "You're in control",
+    "当前由您接管控制"
+  ],
+  [
+    "Deny & Stop",
+    "拒绝并停止"
+  ],
+  [
+    "Deny && Stop",
+    "拒绝并停止"
+  ],
+  [
+    "Site Access",
+    "站点访问权限"
+  ],
+  [
+    "Approved Sites",
+    "已授权站点"
+  ],
+  [
+    "Browser File Downloads",
+    "浏览器文件下载"
+  ],
+  [
+    "Configure the websites the agent can visit or read.",
+    "配置允许智能体访问或读取的网站列表。"
+  ],
+  [
+    "One list for all websites the agent can visit or read. Accessible from both General → Permissions and Browser.",
+    "统一管理智能体可访问或读取的所有网站列表，可在“常规 → 权限”与“内置浏览器”两处入口共同设置。"
+  ],
+  [
+    "Websites allowed, asked, or blocked for the agent. Clicking \"Always allow\" on a prompt adds the site here.",
+    "设置允许、询问或禁止智能体访问的网站；在确认弹窗中点击“始终允许”会自动将站点添加到此处。"
+  ],
+  [
+    "Allow or block sites from saving files to your computer through the built-in browser.",
+    "允许或禁止网页通过内置浏览器将文件保存到您的电脑。"
+  ],
+  [
+    "Add site",
+    "添加站点"
+  ],
+  [
+    "Live browser",
+    "实时内置浏览器"
+  ],
+  [
+    "Opened from",
+    "打开来源"
+  ],
+  [
+    "Let the agent open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.",
+    "允许智能体打开网址、读取网页并与页面内容交互。这能让智能体获取重要参考资料及测试验证能力，但接入浏览器环境也会相应增加外部恶意网页带来的安全风险。"
+  ],
+  [
+    "Select Chrome profile",
+    "选择 Chrome 配置文件"
+  ],
+  [
+    "e.g., example.com",
+    "例如：example.com"
+  ],
+  [
+    "e.g., https://example.com",
+    "例如：https://example.com"
+  ],
+  [
+    "e.g., /path/to/file",
+    "例如：/path/to/file"
+  ],
+  [
+    "e.g. work",
+    "例如：工作"
+  ],
+  [
+    "API Keys",
+    "API 密钥"
+  ],
+  [
+    "Gemini API Key",
+    "Gemini API 密钥"
+  ],
+  [
+    "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.",
+    "添加您的 Google AI Studio 密钥，即可在此电脑上按 API 计费标准调用 Gemini 模型进行对话。"
+  ],
+  [
+    "Gemini API key status is unavailable.",
+    "当前无法获取 Gemini API 密钥状态。"
+  ],
+  [
+    "Arize API Key",
+    "Arize API 密钥"
+  ],
+  [
+    "API key for Arize AX",
+    "用于 Arize AX 的 API 密钥"
+  ],
+  [
+    "Meshy API Key",
+    "Meshy API 密钥"
+  ],
+  [
+    "API key for Meshy 3D generation",
+    "用于 Meshy 3D 生成的 API 密钥"
+  ],
+  [
+    "Dynatrace API token",
+    "Dynatrace API 令牌"
+  ],
+  [
+    "Your Dynatrace environment URL",
+    "您的 Dynatrace 环境网址"
+  ],
+  [
+    "Environment URL",
+    "环境网址"
+  ],
+  [
+    "Falcon MCP server URL",
+    "Falcon MCP 服务器地址"
+  ],
+  [
+    "Your CrowdStrike Falcon MCP server URL",
+    "您的 CrowdStrike Falcon MCP 服务器地址"
+  ],
+  [
+    "Platform Token",
+    "平台令牌"
+  ],
+  [
+    "Delete key",
+    "删除密钥"
+  ],
+  [
+    "Hide name and email",
+    "隐藏姓名与邮箱"
+  ],
+  [
+    "Hide your name, email, and profile photo from the greeting, settings, and feedback screens.",
+    "在欢迎界面、设置及意见反馈页面中隐藏您的姓名、电子邮箱与头像。"
+  ],
+  [
+    "Seasonal touches",
+    "节日氛围细节"
+  ],
+  [
+    "Hide Seasonal Touches",
+    "隐藏节日氛围细节"
+  ],
+  [
+    "Small holiday details through Jan 1",
+    "在元旦前展示微妙的节日界面细节"
+  ],
+  [
+    "Team Agents",
+    "团队智能体"
+  ],
+  [
+    "Personal Agents",
+    "个人智能体"
+  ],
+  [
+    "Needs you",
+    "等待您操作"
+  ],
+  [
+    "Unread message",
+    "未读消息"
+  ],
+  [
+    "Org required",
+    "需要组织授权"
+  ],
+  [
+    "Org recommended",
+    "推荐组织授权"
+  ],
+  [
+    "Update required",
+    "需要更新"
+  ],
+  [
+    "Queued for delivery to the agent",
+    "已排队等待发送给智能体"
+  ],
+  [
+    "Delivered to agent",
+    "已送达智能体"
+  ],
+  [
+    "Message delivery failed",
+    "消息发送失败"
+  ],
+  [
+    "Queued",
+    "排队中"
+  ],
+  [
+    "It was already sent or couldn't be removed from the queue.",
+    "该消息已发送或无法从队列中移除。"
+  ],
+  [
+    "Instead of queueing, try asking the agent to do something after the current task.",
+    "与其排队发送，不妨等当前任务结束后再向智能体下达新指令。"
+  ],
+  [
+    "Fork in Current Folder",
+    "在当前文件夹中分叉继续"
+  ],
+  [
+    "Rewinds the conversation only. Files in this folder stay as they are now.",
+    "仅回溯对话上下文，当前文件夹内的文件保持现状不变。"
+  ],
+  [
+    "Fork in New Git Worktree",
+    "在新的 Git 工作树中分叉"
+  ],
+  [
+    "Creating git worktree for the forked conversation...",
+    "正在为分叉对话创建 Git 工作树..."
+  ],
+  [
+    "New conversation each run",
+    "每次运行新建对话"
+  ],
+  [
+    "Same conversation each run",
+    "每次运行复用同一对话"
+  ],
+  [
+    "Hide from Sidebar",
+    "从侧边栏隐藏"
+  ],
+  [
+    "Change conversation",
+    "切换对话"
+  ],
+  [
+    "Reply in Thread",
+    "在子线程中回复"
+  ],
+  [
+    "Add Skill",
+    "添加技能"
+  ],
+  [
+    "Replace Skill",
+    "替换技能"
+  ],
+  [
+    "Edit in chat",
+    "在对话中编辑"
+  ],
+  [
+    "Browse the Marketplace",
+    "浏览插件市场"
+  ],
+  [
+    "Removed from the marketplace. Stays installed until you uninstall it.",
+    "已从插件市场下架；您可继续保留，直至手动卸载。"
+  ],
+  [
+    "Matches this automation's active identity.",
+    "匹配此自动化任务当前的活动身份。"
+  ],
+  [
+    "Failed to create automation.",
+    "创建自动化任务失败。"
+  ],
+  [
+    "Failed to send queued message",
+    "发送排队消息失败"
+  ],
+  [
+    "Terminal command auto execution",
+    "终端命令自动执行策略"
+  ],
+  [
+    "Enable terminal sandbox",
+    "启用终端沙盒隔离"
+  ],
+  [
+    "Command setup script",
+    "命令初始化脚本"
+  ],
+  [
+    "Model selection",
+    "模型选择"
+  ],
+  [
+    "Host environment",
+    "宿主运行环境"
+  ],
+  [
+    "Operating system",
+    "操作系统"
+  ],
+  [
+    "Terminal window",
+    "终端窗口"
+  ],
+  [
+    "Command prompt",
+    "命令提示符"
+  ],
+  [
+    "Text Selection",
+    "文本选中区"
+  ],
+  [
+    "MCP tools",
+    "MCP 工具"
+  ],
+  [
+    "Actual Size",
+    "实际大小"
+  ],
+  [
+    "Are you sure you want to quit?",
+    "确定要退出吗？"
+  ],
+  [
+    "There may be agents or background tasks running.",
+    "当前可能仍有智能体或后台任务正在运行。"
+  ],
+  [
+    "WSL distro not found",
+    "未找到 WSL 发行版"
+  ],
+  [
+    "Antigravity opened on Windows instead.",
+    "已在 Windows 本地启动 Antigravity。"
+  ],
+  [
+    "Select Download Folder",
+    "选择下载文件夹"
+  ],
+  [
+    "Your organization has run out of Antigravity funds. Prompt generation is paused until your administrator adds funds.",
+    "您的组织账户 Antigravity 额度资金已耗尽，提示词生成已暂停，请联系管理员充值后继续。"
+  ],
+  [
+    "Your AI credits balance is too low to continue.",
+    "您的 AI 点数余额过低，暂无法继续。"
+  ],
+  [
+    "Your session has expired. Please log back in to continue.",
+    "您的登录会话已过期，请重新登录以继续。"
+  ],
+  [
+    "Sign in required.",
+    "请先登录。"
+  ],
+  [
+    "To use the agent, please login",
+    "请先登录后再使用智能体"
+  ],
+  [
+    "Log in to use the agent",
+    "登录以使用智能体"
+  ],
+  [
+    "Sign-in is currently unavailable.",
+    "当前暂无法进行登录操作。"
+  ],
+  [
+    "Account connected.",
+    "账号已连接。"
+  ],
+  [
+    "Account connection was not completed.",
+    "未能完成账号连接。"
+  ],
+  [
+    "Authenticated via Enterprise Gateway",
+    "已通过企业网关身份认证"
+  ],
+  [
+    "Signing Out...",
+    "正在退出登录..."
+  ],
+  [
+    "Project required",
+    "需要指定项目"
+  ],
+  [
+    "License required",
+    "需要有效许可证"
+  ],
+  [
+    "A Google Cloud project is required to use Antigravity.",
+    "需要绑定一个 Google Cloud 项目才能使用 Antigravity。"
+  ],
+  [
+    "A license or project selection is required to use Antigravity.",
+    "需要选择许可证或项目才能使用 Antigravity。"
+  ],
+  [
+    "Google One referral",
+    "Google One 好友推荐"
+  ],
+  [
+    "Invite a Friend",
+    "邀请好友"
+  ],
+  [
+    "Voice Mode",
+    "语音模式"
+  ],
+  [
+    "Voice engine address",
+    "语音引擎地址"
+  ],
+  [
+    "Voice dictation error",
+    "语音听写出错"
+  ],
+  [
+    "Speech recognition service is failing, and the current model doesn't support direct audio file input.",
+    "语音识别服务当前异常，且所选模型不支持直接音频文件输入。"
+  ],
+  [
+    "Microphone silent",
+    "麦克风无声音输入"
+  ],
+  [
+    "Microphone problem",
+    "麦克风设备异常"
+  ],
+  [
+    "Check that the microphone is unmuted and the right input device is selected.",
+    "请检查麦克风是否未静音，并确认已选择正确的音频输入设备。"
+  ],
+  [
+    "Voice recording is unavailable while the Chief of Staff mic is on",
+    "开启主控麦克风期间暂无法使用语音录制"
+  ],
+  [
+    "Too slow",
+    "响应太慢"
+  ],
+  [
+    "Too wordy",
+    "回复太啰嗦"
+  ],
+  [
+    "Accurate",
+    "理解准确"
+  ],
+  [
+    "Cut me off",
+    "中途打断我"
+  ],
+  [
+    "Misheard me",
+    "语音识别有误"
+  ],
+  [
+    "Got it done",
+    "顺利完成任务"
+  ],
+  [
+    "Didn't do it",
+    "未能完成任务"
+  ],
+  [
+    "Call dropped",
+    "语音通话断开"
+  ],
+  [
+    "Fast replies",
+    "响应迅速"
+  ],
+  [
+    "Clear answers",
+    "回答清晰明了"
+  ],
+  [
+    "Understood me",
+    "准确理解意图"
+  ],
+  [
+    "Natural voice",
+    "语音自然流畅"
+  ],
+  [
+    "Made things up",
+    "存在虚构编造内容"
+  ],
+  [
+    "Not responding",
+    "无响应"
+  ],
+  [
+    "Connecting…",
+    "正在连接..."
+  ],
+  [
+    "Flash Lite",
+    "Flash Lite 轻量版"
+  ],
+  [
+    "Render failed",
+    "渲染失败"
+  ],
+  [
+    "Preview is not available for this file type.",
+    "暂不支持预览此文件类型。"
+  ],
+  [
+    "Inline PDF preview is not available in this environment.",
+    "当前运行环境暂不支持内联预览 PDF 文件。"
+  ],
+  [
+    "Binary file not shown",
+    "不显示二进制文件内容"
+  ],
+  [
+    "Failed to render math",
+    "数学公式渲染失败"
+  ],
+  [
+    "Failed to render diagram",
+    "图表渲染失败"
+  ],
+  [
+    "Moved to Resolved.",
+    "已移至“已解决”。"
+  ],
+  [
+    "Link copied to clipboard.",
+    "链接已复制到剪贴板。"
+  ],
+  [
+    "Your changes were not saved. Please try again.",
+    "您的更改未能保存，请重试。"
+  ],
+  [
+    "An error occurred while submitting your feedback. Please try again.",
+    "提交反馈时发生错误，请重试。"
+  ],
+  [
+    "Thank you! Your feedback has been submitted successfully.",
+    "感谢您！您的反馈已成功提交。"
+  ],
+  [
+    "Send feedback or report a problem.",
+    "发送使用反馈或报告遇到的问题。"
+  ],
+  [
+    "Feedback is not available here",
+    "此处暂不支持提交反馈"
+  ],
+  [
+    "This plugin requires authentication before the agent can use its tools.",
+    "智能体需在此插件完成账号认证后方可使用其工具。"
+  ],
+  [
+    "No sign-in required. This app is ready to use.",
+    "无需登录认证，此应用已可直接使用。"
+  ],
+  [
+    "Connect an account so the agent can use this app.",
+    "请先连接账号，以便智能体使用此应用。"
+  ],
+  [
+    "Get notified when the agent needs your attention or completes a task.",
+    "当智能体需要您的确认或完成任务时接收通知。"
+  ],
+  [
+    "Download this site as an app to get notified when the agent needs your attention or completes a task.",
+    "将此站点安装为应用，即可在智能体需要您的操作或完成任务时接收通知。"
+  ],
+  [
+    "The conversation could not be loaded because its data was not found.",
+    "未能找到该对话的数据，无法加载。"
+  ],
+  [
+    "This conversation is not on disk. Delete it to remove it from your sidebar.",
+    "此对话未保存在本地磁盘中，可删除以从侧边栏移除。"
+  ],
+  [
+    "This conversation is also open in another app. Sending messages from both may cause conflicts.",
+    "此对话同时在另一个应用中打开，两边同时发送消息可能会产生冲突。"
+  ],
+  [
+    "Enable telemetry in Settings before changing per-conversation telemetry.",
+    "请先在设置中启用遥测功能，再调整单个对话的遥测选项。"
+  ],
+  [
+    "Search languages to add (e.g. English, Spanish, 中文, yue)...",
+    "搜索要添加的语言（如 English、中文、粤语 等）..."
+  ],
+  [
+    "Developer: Reset NUX",
+    "开发者：重置首次体验引导 (NUX)"
+  ],
+  [
+    "Developer: Reset Onboarding",
+    "开发者：重置新手引导"
+  ]
 ];
     const phrases = Array.isArray(rawPhrases) ? rawPhrases : Object.values(rawPhrases);
     const EXACT_MAP = new Map();
@@ -16707,7 +17427,11 @@ try {
       [/^Curated\s*collection\s*of\s*agent\s*skills\s*for\s*science.*?$/gi, '面向科学任务精选的智能体技能合集，加速科研发现。'],
       [/^Curated\s*collection\s*of\s*modern\s*fullstack\s*web\s*dev\s*agent\s*skills\.?$/gi, '精选的现代 Web 全栈开发智能体技能合集。'],
       [/^Automate,\s*inspect,\s*and\s*debug\s*with\s*Chrome\s*DevTools\s*and\s*Puppeteer\.?$/gi, '使用 Chrome DevTools 和 Puppeteer 执行自动化操作、页面审查与深度调试。'],
-      [/^Build\s*powerful\s*autonomous\s*AI\s*agents\s*with\s*the\s*Google\s*Antigravity\s*Python\s*SDK\.?$/gi, '使用 Google Antigravity Python SDK 构建强大的自主 AI 智能体。']
+      [/^Build\s*powerful\s*autonomous\s*AI\s*agents\s*with\s*the\s*Google\s*Antigravity\s*Python\s*SDK\.?$/gi, '使用 Google Antigravity Python SDK 构建强大的自主 AI 智能体。'],
+      [/^Redeemed\s+(.+?)!\s*(.+?)\s+(?:is|are)\s+back\s+to\s+100%\.?$/i, '已兑换 $1！$2 已恢复至 100%。'],
+      [/^Use\s+(\d+)\s+banked\s+resets?\??$/i, '使用 $1 次配额重置额度？'],
+      [/^Your\s+plan:\s*(.+)$/i, '当前套餐：$1'],
+      [/^Permission:\s*(.+)$/i, '所需权限：$1'],
     ];
 
     function escapeRegExp(value) {
