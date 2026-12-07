@@ -16631,6 +16631,270 @@ try {
   [
     "Failed to save configuration",
     "保存配置失败"
+  ],
+  [
+    "Allow read access to this path?",
+    "允许读取此路径吗？"
+  ],
+  [
+    "Allow write access to this path?",
+    "允许写入此路径吗？"
+  ],
+  [
+    "Allow reading this URL?",
+    "允许读取此网址吗？"
+  ],
+  [
+    "Allow executing actions on this URL?",
+    "允许在此网址上执行操作吗？"
+  ],
+  [
+    "Allow browser downloads from this site?",
+    "允许从此站点通过浏览器下载吗？"
+  ],
+  [
+    "Allow the browser agent to download a file?",
+    "允许浏览器智能体下载文件吗？"
+  ],
+  [
+    "Allow running this command outside the sandbox?",
+    "允许在沙盒外运行此命令吗？"
+  ],
+  [
+    "Allow a one-time administrator (UAC) elevation?",
+    "允许单次管理员权限 (UAC) 提权吗？"
+  ],
+  [
+    "Allow access to this resource?",
+    "允许访问此资源吗？"
+  ],
+  [
+    "Save rule to always allow read access to this path?",
+    "保存规则以始终允许读取此路径吗？"
+  ],
+  [
+    "Save rule to always allow write access to this path?",
+    "保存规则以始终允许写入此路径吗？"
+  ],
+  [
+    "Save rule to always allow reading this URL?",
+    "保存规则以始终允许读取此网址吗？"
+  ],
+  [
+    "Save rule to always allow executing actions on this URL?",
+    "保存规则以始终允许在此网址上执行操作吗？"
+  ],
+  [
+    "Save rule to always allow browser downloads from this site?",
+    "保存规则以始终允许从此站点下载文件吗？"
+  ],
+  [
+    "Save rule to always allow running this command?",
+    "保存规则以始终允许运行此命令吗？"
+  ],
+  [
+    "Save rule to always allow running this command outside the sandbox?",
+    "保存规则以始终允许在沙盒外运行此命令吗？"
+  ],
+  [
+    "Save rule to always allow using this MCP tool?",
+    "保存规则以始终允许使用此 MCP 工具吗？"
+  ],
+  [
+    "Save rule to always allow a one-time administrator (UAC) elevation?",
+    "保存规则以始终允许单次管理员权限提权吗？"
+  ],
+  [
+    "Save rule to always allow access to this resource?",
+    "保存规则以始终允许访问此资源吗？"
+  ],
+  [
+    "A sensitive action is waiting.",
+    "有一项敏感操作正等待确认。"
+  ],
+  [
+    "Yes, allow",
+    "是，允许"
+  ],
+  [
+    "Yes, allow this download",
+    "是，允许本次下载"
+  ],
+  [
+    "Yes, allow for this task",
+    "是，在当前任务中允许"
+  ],
+  [
+    "Yes, allow downloads from ",
+    "是，允许从 "
+  ],
+  [
+    " for this run",
+    " 下载（仅本次运行）"
+  ],
+  [
+    " in this conversation",
+    "（仅此对话）"
+  ],
+  [
+    "' in this conversation",
+    "'（仅此对话）"
+  ],
+  [
+    "in this conversation",
+    "在此对话中"
+  ],
+  [
+    "Yes, allow ",
+    "是，允许 "
+  ],
+  [
+    "Yes, always allow ",
+    "是，始终允许 "
+  ],
+  [
+    "Yes, always allow downloads from ",
+    "是，始终允许从 "
+  ],
+  [
+    "Yes, and always allow '",
+    "是，并始终允许 '"
+  ],
+  [
+    "Yes, save rule for '",
+    "是，为此操作保存规则 '"
+  ],
+  [
+    "' globally",
+    "'（全局生效）"
+  ],
+  [
+    "Yes, save rule in this conversation",
+    "是，在此对话中保存规则"
+  ],
+  [
+    "Yes, save rule globally",
+    "是，保存为全局规则"
+  ],
+  [
+    "Yes, allow for this conversation",
+    "是，在此对话中允许"
+  ],
+  [
+    "Yes, allow in this conversation",
+    "是，在此对话中允许"
+  ],
+  [
+    "Yes, always allow in this project",
+    "是，且在此项目中永久允许"
+  ],
+  [
+    "Yes, always allow",
+    "是，且全局永久允许"
+  ],
+  [
+    "Requires manual confirmation.",
+    "需要手动确认。"
+  ],
+  [
+    "Nothing is always allowed. You'll be asked before this plugin makes changes.",
+    "当前没有设为始终允许的项。此插件进行更改前都会向您询问。"
+  ],
+  [
+    "Permissions cannot be changed while the agent is running",
+    "智能体运行期间无法更改权限"
+  ],
+  [
+    "Auto",
+    "自动"
+  ],
+  [
+    "Pin Entire Project",
+    "置顶整个项目"
+  ],
+  [
+    "Unpin Project",
+    "取消置顶项目"
+  ],
+  [
+    "Pin Entire Workspace",
+    "置顶整个工作区"
+  ],
+  [
+    "Unpin Workspace",
+    "取消置顶工作区"
+  ],
+  [
+    "Creating Fork...",
+    "正在创建分叉..."
+  ],
+  [
+    "Creating workspace for the forked conversation...",
+    "正在为分叉对话创建工作区..."
+  ],
+  [
+    "Creating the forked conversation...",
+    "正在创建分叉对话..."
+  ],
+  [
+    "Shares this repository, with a working copy of its own. Uncommitted changes stay behind.",
+    "共享此代码仓库并拥有独立工作副本，未提交的更改将留在原处。"
+  ],
+  [
+    "A copy of the workspace snapshot recorded at this step.",
+    "此步骤记录的工作区快照副本。"
+  ],
+  [
+    "A full copy of this workspace, uncommitted changes included.",
+    "此工作区的完整副本（包含未提交的更改）。"
+  ],
+  [
+    "Rewinds the conversation only. Files in this workspace stay as they are now.",
+    "仅回溯对话上下文，工作区中的文件保持现状不变。"
+  ],
+  [
+    "Keeps working in this workspace. Nothing is copied.",
+    "继续在此工作区工作，不会复制文件。"
+  ],
+  [
+    "Context Window",
+    "上下文窗口"
+  ],
+  [
+    "Compacted since the last response; counts update after the next one.",
+    "上次回复后已压缩上下文，统计数将在下次回复后更新。"
+  ],
+  [
+    "Confirm before the agent continues",
+    "请在智能体继续前确认"
+  ],
+  [
+    "Loading what the agent wants to do…",
+    "正在加载智能体即将执行的操作..."
+  ],
+  [
+    "This request is no longer available.",
+    "此请求已失效。"
+  ],
+  [
+    "Agent's description (not verified)",
+    "智能体说明（未经核验）"
+  ],
+  [
+    "Checking app identity…",
+    "正在校验应用身份..."
+  ],
+  [
+    "App identity check is taking longer than expected",
+    "应用身份校验耗时超出预期"
+  ],
+  [
+    "Could not verify app identity",
+    "无法校验应用身份"
+  ],
+  [
+    "Choice already saved",
+    "选择已保存"
   ]
 ];
     const phrases = Array.isArray(rawPhrases) ? rawPhrases : Object.values(rawPhrases);
@@ -16701,6 +16965,19 @@ try {
       [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+High$/i, '$1 高'],
       [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Medium$/i, '$1 中'],
       [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Low$/i, '$1 低'],
+      [/^(\d+(?:\.\d+)?)%\s+of\s+the\s+context\s+window\s+used$/i, '上下文窗口已使用 $1%'],
+      [/^Already\s+saved\s+in\s+(.+)$/i, '已保存于 $1'],
+      [/^Save\s+rule\s+to\s+always\s+allow\s+(.+?)\?$/i, '保存规则以始终允许“$1”吗？'],
+      [/^Allow\s+(.+?)\?$/i, '允许“$1”吗？'],
+      [/^Yes,\s+and\s+always\s+allow\s+'([\s\S]+?)'\s+in\s+this\s+conversation$/i, "是，且在此对话中永久允许 '$1'"],
+      [/^Yes,\s+and\s+always\s+allow\s+'([\s\S]+?)'$/i, "是，且全局永久允许 '$1'"],
+      [/^Conflicts\s+with\s+your\s+configured\s+Ask\s+permission:\s*(.+)$/i, '与您配置的“每次询问”权限冲突：$1'],
+      [/^Requires\s+manual\s+confirmation:\s*(.+)$/i, '需要手动确认：$1'],
+      [/^Writing\s+(.+)$/i, '正在写入 $1'],
+      [/^Reading\s+(.+)$/i, '正在读取 $1'],
+      [/^Listing\s+(.+)$/i, '正在列出 $1'],
+      [/^Searching\s+(.+)$/i, '正在搜索 $1'],
+      [/^Pin\s+Entire\s+(.+)$/i, '置顶整个 $1'],
       [/^\s*Remote\s+Control\s+link\s*$/gi, '远程控制链接'],
       // 2.35.2 全新动态模式：新欢迎语、SSH 拼接与提示、面包屑与快捷键
       [/^\s*Hey\s+(.+?),\s*what\s+should\s+we\s+build\s+today\??\s*$/gi, '你好 $1，今天想构建什么？'],
@@ -17928,9 +18205,277 @@ try {
       } catch (e) {}
     }
 
+    // ========================================================================
+    // 【方案 B】100% 纯本地离线审批风险语义翻译器 (零联网 · 零外泄 · 零封号风险)
+    // ========================================================================
+    function translateOfflineApprovalReason(rawText) {
+      if (!rawText || typeof rawText !== 'string') return '';
+      const trimmed = rawText.trim();
+      if (!trimmed || trimmed.indexOf('【离线参考】') === 0) return '';
+
+      // 1. 冻结代码片段、命令参数、分支名、路径与网址为占位符
+      const tokens = [];
+      function saveToken(str) {
+        const idx = tokens.length;
+        tokens.push(str);
+        return '\uE000' + idx + '\uE001';
+      }
+
+      let work = trimmed
+        .replace(/`[^`]+`/g, saveToken)
+        .replace(/'[^'\r\n]+'/g, saveToken)
+        .replace(/"[^"\r\n]+"/g, saveToken)
+        .replace(/https?:\/\/[^\s,;'"）)]+/gi, saveToken)
+        .replace(/[A-Za-z]:[\\\/][^\s,;'"）)]+/g, saveToken)
+        .replace(/~[\\\/][^\s,;'"）)]+/g, saveToken);
+
+      // 2. 高频风险短语与句式（长短语与带占位符的介词优先，语序更自然）
+      const rules = [
+        [/\bpublishing\s+changes\s+and\s+(?:a\s+)?release\s+tags?\s+to\b/gi, '并将变更及发布标签推送至'],
+        [/\bpublishing\s+changes\s+to\b/gi, '并将变更发布至'],
+        [/\boutside\s+(?:of\s+)?the\s+sandbox\b/gi, '在沙盒隔离环境之外'],
+        [/\boutside\s+(?:of\s+)?the\s+workspace\b/gi, '在当前工作区之外'],
+        [/\bwith\s+administrator\s+(?:or\s+elevated\s+)?privileges?\b/gi, '以管理员权限'],
+        [/\bwith\s+elevated\s+privileges?\b/gi, '以提升的系统权限'],
+        [/\bwith\s+full\s+network\s+and\s+disk\s+access\b/gi, '且具备完整网络与磁盘访问权限'],
+        [/\bpermanently\s+deletes?\b/gi, '将永久删除'],
+        [/\brecursively\s+deletes?\b/gi, '将递归删除'],
+        [/\brecursively\s+removes?\b/gi, '将递归移除'],
+        [/\band\s+pushes\s+tags?\b/gi, '并推送标签'],
+        [/\band\s+pushes\s+changes\b/gi, '并推送变更'],
+        [/\band\s+pushes\s+commits?\b/gi, '并推送提交'],
+        [/\band\s+executes\b/gi, '并执行'],
+        [/\band\s+modifies\b/gi, '并修改'],
+        [/\band\s+deletes\b/gi, '并删除'],
+        [/\bin\s+the\s+background\b/gi, '在后台'],
+        [/\bto\s+a\s+remote\s+GitHub\s+repository\b/gi, '到远程 GitHub 仓库'],
+        [/\bto\s+the\s+remote\s+GitHub\s+repository\b/gi, '到该远程 GitHub 仓库'],
+        [/\ba\s+remote\s+GitHub\s+repository\b/gi, '远程 GitHub 仓库'],
+        [/\bremote\s+GitHub\s+repository\b/gi, '远程 GitHub 仓库'],
+        [/\bremote\s+repository\b/gi, '远程仓库'],
+        [/\blocal\s+repository\b/gi, '本地仓库'],
+        [/\bgit\s+repository\b/gi, 'Git 仓库'],
+        [/\brelease\s+tags?\b/gi, '发布标签'],
+        [/\bconfiguration\s+changes\b/gi, '配置变更'],
+        [/\benvironment\s+variables?\b/gi, '环境变量'],
+        [/\bregistry\s+keys?\b/gi, '注册表项'],
+        [/\bconfiguration\s+files?\b/gi, '配置文件'],
+        [/\btemporary\s+files?\b/gi, '临时文件'],
+        [/\bsensitive\s+files?\b/gi, '敏感文件'],
+        [/\bsystem\s+files?\b/gi, '系统文件'],
+        [/\bworking\s+directory\b/gi, '工作目录'],
+        [/\bremote\s+server\b/gi, '远程服务器'],
+        [/\bexternal\s+URLs?\b/gi, '外部网址'],
+        [/\bnetwork\s+access\b/gi, '网络访问权限'],
+        [/\bdisk\s+access\b/gi, '磁盘访问权限'],
+        [/\buser\s+credentials?\b/gi, '用户凭据'],
+        [/\bcredentials?\b/gi, '账号凭据'],
+        [/\bconfiguration\b/gi, '配置'],
+
+        [/\b(?:The|This)\s+script\b/gi, '此脚本'],
+        [/\b(?:The|This)\s+command\b/gi, '此命令'],
+        [/\b(?:The|This)\s+agent\b/gi, '智能体'],
+        [/\b(?:The|This)\s+action\b/gi, '此操作'],
+        [/\b(?:The|This)\s+operation\b/gi, '此操作'],
+        [/\b(?:The|This)\s+tool\b/gi, '此工具'],
+        [/\bThis\s+will\b/gi, '这将'],
+
+        [/\bpushes\s+tags?\b/gi, '并推送标签'],
+        [/\bpushes\s+changes\b/gi, '推送变更'],
+        [/\bpushes\s+commits?\b/gi, '推送提交'],
+        [/\bpushes\b/gi, '推送'],
+        [/\bpublishing\b/gi, '发布'],
+        [/\bpublishes\b/gi, '发布'],
+        [/\bexecutes\b/gi, '将执行'],
+        [/\bexecute\b/gi, '执行'],
+        [/\bruns\b/gi, '将运行'],
+        [/\brun\b/gi, '运行'],
+        [/\binvokes\b/gi, '将调用'],
+        [/\blaunches\b/gi, '将启动'],
+        [/\bstarts\b/gi, '将启动'],
+        [/\bdeletes\b/gi, '将删除'],
+        [/\bdelete\b/gi, '删除'],
+        [/\bremoves\b/gi, '将移除'],
+        [/\bremove\b/gi, '移除'],
+        [/\bwipes\b/gi, '将清空'],
+        [/\bclears\b/gi, '将清除'],
+        [/\bmodifies\b/gi, '将修改'],
+        [/\bmodify\b/gi, '修改'],
+        [/\bupdates\b/gi, '将更新'],
+        [/\bupdate\b/gi, '更新'],
+        [/\boverwrites\b/gi, '将覆盖'],
+        [/\boverwrite\b/gi, '覆盖'],
+        [/\breplaces\b/gi, '将替换'],
+        [/\bwrites\b/gi, '将写入'],
+        [/\bwrite\b/gi, '写入'],
+        [/\bcreates\b/gi, '将创建'],
+        [/\bcreate\b/gi, '创建'],
+        [/\bappends\b/gi, '将追加'],
+        [/\breads\b/gi, '将读取'],
+        [/\baccesses\b/gi, '将访问'],
+        [/\binspects\b/gi, '将检查'],
+        [/\blists\b/gi, '将列出'],
+        [/\bsearches\b/gi, '将搜索'],
+        [/\bchecks\b/gi, '将校验'],
+        [/\bqueries\b/gi, '将查询'],
+        [/\bfetches\b/gi, '将拉取'],
+        [/\bdownloads\b/gi, '将下载'],
+        [/\buploads\b/gi, '将上传'],
+        [/\binstalls\b/gi, '将安装'],
+        [/\buninstalls\b/gi, '将卸载'],
+        [/\bbuilds\b/gi, '将构建'],
+        [/\bcompiles\b/gi, '将编译'],
+        [/\bdeploys\b/gi, '将部署'],
+        [/\brestarts\b/gi, '将重启'],
+        [/\bkills\b/gi, '将终止'],
+        [/\bterminates\b/gi, '将终止'],
+        [/\bstops\b/gi, '将停止'],
+        [/\bgrants\b/gi, '将授予'],
+        [/\bescalates\b/gi, '将提升权限'],
+        [/\brequests\b/gi, '请求'],
+        [/\bbypasses\b/gi, '将绕过'],
+        [/\bdisables\b/gi, '将禁用'],
+        [/\benables\b/gi, '将启用'],
+        [/\bpotentially\s+affecting\b/gi, '可能会影响'],
+        [/\ballowing\b/gi, '允许'],
+        [/\bmaking\s+changes\s+to\b/gi, '更改'],
+
+        [/\bchanges\b/gi, '变更'],
+        [/\bcommits?\b/gi, '提交'],
+        [/\bfiles?\b/gi, '文件'],
+        [/\bdirector(?:y|ies)\b/gi, '目录'],
+        [/\bfolders?\b/gi, '文件夹'],
+        [/\bpaths?\b/gi, '路径'],
+        [/\bbranches?\b/gi, '分支'],
+        [/\btags?\b/gi, '标签'],
+        [/\bdesktop\b/gi, '桌面'],
+        [/\bprocesses\b/gi, '进程'],
+        [/\bprocess\b/gi, '进程'],
+        [/\bpackages?\b/gi, '依赖包'],
+        [/\bdependencies\b/gi, '依赖项'],
+        [/\bpermissions?\b/gi, '权限'],
+        [/\bsettings?\b/gi, '设置'],
+        [/\bsystem\b/gi, '系统'],
+        [/\bnetwork\b/gi, '网络'],
+        [/\blocal\b/gi, '本地'],
+        [/\bremote\b/gi, '远程'],
+        [/\bpotentially\b/gi, '可能'],
+        [/\bdirectly\b/gi, '直接'],
+        [/\band\b/gi, '并'],
+        [/\bfrom\b/gi, '从'],
+        [/\binto\b/gi, '至'],
+        [/\bto\b/gi, '到'],
+        [/\bin\s+(\uE000\d+\uE001)/gi, '（位于 $1）'],
+        [/\bon\b/gi, '在'],
+        [/\bin\b/gi, '中'],
+        [/\bfor\b/gi, '用于'],
+        [/\bwith\b/gi, '附带'],
+        [/\bwhich\s+may\b/gi, '这可能'],
+        [/\bthat\s+could\b/gi, '可能会']
+      ];
+
+      for (let i = 0; i < rules.length; i++) {
+        work = work.replace(rules[i][0], rules[i][1]);
+      }
+
+      if (!/[\u4e00-\u9fff]/.test(work)) return '';
+
+      // 3. 还原占位符并整理中英标点间距
+      work = work
+        .replace(/\uE000(\d+)\uE001/g, function(_, idxStr) {
+          const idx = parseInt(idxStr, 10);
+          return idx >= 0 && idx < tokens.length ? ' ' + tokens[idx] + ' ' : '';
+        })
+        .replace(/（位于\s+/g, '（位于 ')
+        .replace(/\s+）/g, '）')
+        .replace(/\s+,\s*/g, '，')
+        .replace(/\s*\.$/g, '。')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/([\u4e00-\u9fff])\s+([，。；：！？])/g, '$1$2')
+        .trim();
+
+      return work;
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__antigravityTranslateOfflineRisk = translateOfflineApprovalReason;
+    }
+
+    function isInsideApprovalCard(el) {
+      if (!el) return false;
+      if (el.closest && el.closest('[data-testid="inline-permission-card"], [data-testid="computer-confirmation-card"]')) {
+        return true;
+      }
+      let cur = el.parentElement;
+      for (let depth = 0; depth < 4 && cur; depth++) {
+        if (cur.querySelector && cur.querySelector('[data-testid="permission-title"], [data-testid="permission-target-editor"], [data-testid="permission-trigger-command"]')) {
+          return true;
+        }
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
     function checkCompositeElement(el) {
       try {
         if (!el) return;
+
+        // 作用域 A：上下文窗口弹窗（仅限 [data-testid="context-usage-panel"] 内，绝不误伤其他页面的 Free）
+        if (el.closest && el.closest('[data-testid="context-usage-panel"]')) {
+          if (el.tagName === 'SPAN' && el.childNodes && el.childNodes.length > 0) {
+            for (let i = 0; i < el.childNodes.length; i++) {
+              const cn = el.childNodes[i];
+              if (cn && cn.nodeType === Node.TEXT_NODE && cn.nodeValue) {
+                const tv = cn.nodeValue;
+                if (/^\s*%\s*used\s*$/i.test(tv)) {
+                  cn.nodeValue = '% 已用';
+                  cn.__zh_done_v4 = true;
+                  cn.__zh_last_val_v4 = cn.nodeValue;
+                } else if (/^\s*of\s*$/i.test(tv)) {
+                  cn.nodeValue = ' / ';
+                  cn.__zh_done_v4 = true;
+                  cn.__zh_last_val_v4 = cn.nodeValue;
+                } else if (/^\s*tokens?\s*$/i.test(tv)) {
+                  cn.nodeValue = ' Token';
+                  cn.__zh_done_v4 = true;
+                  cn.__zh_last_val_v4 = cn.nodeValue;
+                }
+              }
+            }
+          } else if (el.tagName === 'DT' && (el.textContent || '').trim() === 'Free') {
+            el.textContent = '剩余可用';
+            if (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) {
+              el.firstChild.__zh_done_v4 = true;
+              el.firstChild.__zh_last_val_v4 = '剩余可用';
+            }
+            el.__zh_patched = true;
+          }
+        }
+
+        // 作用域 B：审批卡片内的 Trigger Command 标签与动态英文风险说明（方案 B 离线参考）
+        if (el.getAttribute && el.getAttribute('data-testid') === 'permission-trigger-command') {
+          if (el.childNodes && el.childNodes.length > 0 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+            if (/^Command:\s*$/i.test(el.childNodes[0].nodeValue || '')) {
+              el.childNodes[0].nodeValue = '命令：';
+              el.childNodes[0].__zh_done_v4 = true;
+            }
+          }
+        } else if (el.tagName === 'P' && el.children && el.children.length === 0 && isInsideApprovalCard(el)) {
+          const rawReason = (el.textContent || '').trim();
+          if (rawReason && rawReason.indexOf('【离线参考】') !== 0 && /[A-Za-z]{2,}\s+[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(rawReason)) {
+            const zhReason = translateOfflineApprovalReason(rawReason);
+            if (zhReason) {
+              if (el.setAttribute) el.setAttribute('title', rawReason);
+              el.textContent = '【离线参考】' + zhReason;
+              if (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) {
+                el.firstChild.__zh_done_v4 = true;
+                el.firstChild.__zh_last_val_v4 = el.textContent;
+              }
+              el.__zh_patched = true;
+            }
+          }
+        }
+
         // 1. 单纯只有 1 个或没有子元素的叶子文本节点合并修正
         if (el.children.length === 0) {
           const tc = el.textContent;

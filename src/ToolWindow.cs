@@ -1437,7 +1437,27 @@ const __zh_native_menu_dict = {
   'Fork in New Git Worktree': '在新的 Git 工作树中分叉',
   'Reply in Thread': '在子线程中回复',
   'Needs confirmation': '需要确认',
-  'Needs permission': '需要权限'
+  'Needs permission': '需要权限',
+  'Pin Entire Project': '置顶整个项目',
+  'Unpin Project': '取消置顶项目',
+  'Pin Entire Workspace': '置顶整个工作区',
+  'Unpin Workspace': '取消置顶工作区',
+  'Fork': '分叉',
+  'Fork in Current Workspace': '在当前工作区中分叉',
+  'Fork in Shared Workspace': '在共享工作区中分叉',
+  'Fork in New Workspace': '在新工作区中分叉',
+  'Stop': '停止',
+  'Share': '分享',
+  'Restore': '恢复',
+  'Delete Permanently': '永久删除',
+  'View Debug': '查看调试信息',
+  'Open Trajectory Debug View': '打开执行轨迹调试视图',
+  'Copy Trajectory ID': '复制执行轨迹 ID',
+  'Move to New Group': '移动到新建分组',
+  'Jump to Previous Prompt': '跳转到上一条提示',
+  'Jump to Next Prompt': '跳转到下一条提示',
+  'Download Diagnostics': '下载诊断日志',
+  'Toggle Between Light/Dark Themes': '切换浅色/深色主题'
 };
 
 function __zh_translateMenuLabel(str) {
@@ -1447,6 +1467,8 @@ function __zh_translateMenuLabel(str) {
   if (/^Move\s+to\s+Group:\s*(.+)$/i.test(t)) return t.replace(/^Move\s+to\s+Group:\s*(.+)$/i, '移动到分组：$1');
   if (/^Remove\s+(.+?)\s+from\s+Recent$/i.test(t)) return t.replace(/^Remove\s+(.+?)\s+from\s+Recent$/i, '从最近使用中移除 $1');
   if (/^Open\s+in\s+(.+)$/i.test(t)) return t.replace(/^Open\s+in\s+(.+)$/i, '在 $1 中打开');
+  if (/^Pin\s+Entire\s+(.+)$/i.test(t)) return t.replace(/^Pin\s+Entire\s+(.+)$/i, '置顶整个 $1');
+  if (/^Unpin\s+(.+)$/i.test(t)) return t.replace(/^Unpin\s+(.+)$/i, '取消置顶 $1');
   return str;
 }
 
@@ -1649,7 +1671,7 @@ try {
         private System.Windows.Forms.Timer pollTimer;
         private bool memoryZhEnabled = true;
 
-        public const string APP_VERSION = "v2.38.1";
+        public const string APP_VERSION = "v2.38.2";
         private string latestVersion = "";
         private string latestDownloadUrl = "";
         private string latestReleaseNotes = "";
