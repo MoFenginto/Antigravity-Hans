@@ -16303,6 +16303,334 @@ try {
   [
     "Developer: Reset Onboarding",
     "开发者：重置新手引导"
+  ],
+  [
+    "Upgrade to AI Ultra",
+    "升级至 AI Ultra"
+  ],
+  [
+    "Higher limits on AI Ultra",
+    "AI Ultra 享有更高额度上限"
+  ],
+  [
+    "Hide snow",
+    "隐藏飘雪"
+  ],
+  [
+    "Environment",
+    "运行环境"
+  ],
+  [
+    "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.",
+    "负责规划任务、做出设计决策并审查最终结果，建议选择顶级旗舰模型。您也可以在模型菜单的“任务编排器”一行中为单个对话单独指定。"
+  ],
+  [
+    "your Google AI Studio key",
+    "您的 Google AI Studio 密钥"
+  ],
+  [
+    "to use Gemini models at API pricing for chats on this computer.",
+    "，即可在此电脑上按 API 计费标准调用 Gemini 模型进行对话。"
+  ],
+  [
+    "Enter API key",
+    "输入 API 密钥"
+  ],
+  [
+    "Configure global network secrets and environment variables for your remote environments.",
+    "为您的远程运行环境配置全局网络密钥与环境变量。"
+  ],
+  [
+    "Network secrets",
+    "网络密钥"
+  ],
+  [
+    "Network Secret",
+    "网络密钥"
+  ],
+  [
+    "network secret",
+    "网络密钥"
+  ],
+  [
+    "a Network Secret",
+    "一条网络密钥"
+  ],
+  [
+    "+ Add secret",
+    "+ 添加密钥"
+  ],
+  [
+    "Add secret",
+    "添加密钥"
+  ],
+  [
+    "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.",
+    "绝不会暴露在您的运行环境内部，仅由代理在向允许的主机发起请求时自动注入。"
+  ],
+  [
+    "No global network secrets saved yet.",
+    "尚未保存任何全局网络密钥。"
+  ],
+  [
+    "No network secrets saved for this project yet.",
+    "此项目尚未保存任何网络密钥。"
+  ],
+  [
+    "Environment variables",
+    "环境变量"
+  ],
+  [
+    "Environment Variable",
+    "环境变量"
+  ],
+  [
+    "environment variable",
+    "环境变量"
+  ],
+  [
+    "an Environment Variable",
+    "一条环境变量"
+  ],
+  [
+    "+ Add variable",
+    "+ 添加变量"
+  ],
+  [
+    "Add variable",
+    "添加变量"
+  ],
+  [
+    "Available directly inside your environment. Code running in the environment can read these values.",
+    "在您的运行环境内部直接可见，环境中运行的代码可以直接读取这些值。"
+  ],
+  [
+    "No global environment variables saved yet.",
+    "尚未保存任何全局环境变量。"
+  ],
+  [
+    "No environment variables saved for this project yet.",
+    "此项目尚未保存任何环境变量。"
+  ],
+  [
+    "Add Environment Variable",
+    "添加环境变量"
+  ],
+  [
+    "Edit Environment Variable",
+    "编辑环境变量"
+  ],
+  [
+    "Code in the environment can read this value directly. Use Network Secrets for API keys instead.",
+    "环境中的代码可直接读取此值；API 密钥请改用“网络密钥”保存。"
+  ],
+  [
+    "Paste a single KEY=VALUE line or fill fields below",
+    "粘贴单行 KEY=VALUE 格式，或在下方手动填写各字段"
+  ],
+  [
+    "Paste .env",
+    "粘贴 .env"
+  ],
+  [
+    "Paste .env entries",
+    "粘贴 .env 条目"
+  ],
+  [
+    "Parse .env",
+    "解析 .env"
+  ],
+  [
+    "No KEY=VALUE entries found in .env text.",
+    "在 .env 文本中未检测到 KEY=VALUE 条目。"
+  ],
+  [
+    "e.g. App Environment",
+    "例如：应用运行环境"
+  ],
+  [
+    "Key",
+    "键名 (Key)"
+  ],
+  [
+    "Value",
+    "变量值 (Value)"
+  ],
+  [
+    "New value",
+    "新变量值"
+  ],
+  [
+    "Enter value",
+    "输入值"
+  ],
+  [
+    "Save Variable",
+    "保存变量"
+  ],
+  [
+    "Replace Variable",
+    "替换变量"
+  ],
+  [
+    "Add Network Secret",
+    "添加网络密钥"
+  ],
+  [
+    "Edit Network Secret",
+    "编辑网络密钥"
+  ],
+  [
+    "Never exposed inside your environment. The proxy injects this secret only on requests to allowed hosts.",
+    "绝不会暴露在您的运行环境内部，代理仅在请求允许的主机时注入此密钥。"
+  ],
+  [
+    "e.g. Service API Key",
+    "例如：服务 API 密钥"
+  ],
+  [
+    "Secret value",
+    "密钥值"
+  ],
+  [
+    "New secret value",
+    "新密钥值"
+  ],
+  [
+    "Paste secret key (hidden after saving)",
+    "粘贴密钥内容（保存后将隐藏显示）"
+  ],
+  [
+    "Allowed hosts",
+    "允许的主机"
+  ],
+  [
+    "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.",
+    "至少需要填写一个主机（多个请用逗号分隔）；留空并不会放行所有主机。"
+  ],
+  [
+    "Auth format",
+    "认证格式"
+  ],
+  [
+    "Bearer",
+    "Bearer 令牌"
+  ],
+  [
+    "Basic",
+    "Basic 基础认证"
+  ],
+  [
+    "Custom Header",
+    "自定义请求头"
+  ],
+  [
+    "Header name",
+    "请求头名称"
+  ],
+  [
+    "Header prefix (optional)",
+    "请求头前缀（可选）"
+  ],
+  [
+    "Username (optional)",
+    "用户名（可选）"
+  ],
+  [
+    "Cookie name",
+    "Cookie 名称"
+  ],
+  [
+    "Query param",
+    "查询参数 (Query param)"
+  ],
+  [
+    "Placeholder env var",
+    "占位环境变量名"
+  ],
+  [
+    "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.",
+    "您的运行环境将在此变量名下获得一个伪占位值，代理仅在向允许的主机发送请求时将其替换为真实密钥。"
+  ],
+  [
+    "Save Secret",
+    "保存密钥"
+  ],
+  [
+    "Replace Secret",
+    "替换密钥"
+  ],
+  [
+    "Delete Environment Variable",
+    "删除环境变量"
+  ],
+  [
+    "Delete Network Secret",
+    "删除网络密钥"
+  ],
+  [
+    "Are you sure you want to delete",
+    "确定要删除以下项目吗："
+  ],
+  [
+    "Deleted environment variables cannot be recovered.",
+    "已删除的环境变量无法恢复。"
+  ],
+  [
+    "Deleted secrets cannot be recovered.",
+    "已删除的密钥无法恢复。"
+  ],
+  [
+    "Environment error",
+    "运行环境错误"
+  ],
+  [
+    "Failed to save credential.",
+    "保存凭据失败。"
+  ],
+  [
+    "Failed to delete credential.",
+    "删除凭据失败。"
+  ],
+  [
+    "Name is required.",
+    "名称不能为空。"
+  ],
+  [
+    "Key is required.",
+    "键名不能为空。"
+  ],
+  [
+    "Value is required.",
+    "值不能为空。"
+  ],
+  [
+    "Secret value is required.",
+    "密钥值不能为空。"
+  ],
+  [
+    "Placeholder env var is required.",
+    "占位环境变量名不能为空。"
+  ],
+  [
+    "At least one allowed host is required.",
+    "至少需要填写一个允许的主机。"
+  ],
+  [
+    "Key can only use letters, numbers, and underscores, and cannot start with a number or $.",
+    "键名只能包含字母、数字和下划线，且不能以数字或 $ 开头。"
+  ],
+  [
+    "Environment variable name can only use letters, numbers, and underscores, and cannot start with a number or $.",
+    "环境变量名只能包含字母、数字和下划线，且不能以数字或 $ 开头。"
+  ],
+  [
+    "another credential",
+    "另一条凭据"
+  ],
+  [
+    "Failed to save configuration",
+    "保存配置失败"
   ]
 ];
     const phrases = Array.isArray(rawPhrases) ? rawPhrases : Object.values(rawPhrases);
@@ -16370,6 +16698,9 @@ try {
       [/^选择模型，当前：(.+?)\s+Minimal$/i, '选择模型，当前：$1 (极简)'],
       [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Extra\s+High$/i, '$1 极高'],
       [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Minimal$/i, '$1 极简'],
+      [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+High$/i, '$1 高'],
+      [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Medium$/i, '$1 中'],
+      [/^(Gemini[^\n]*?|Claude[^\n]*?|GPT[^\n]*?)\s+Low$/i, '$1 低'],
       [/^\s*Remote\s+Control\s+link\s*$/gi, '远程控制链接'],
       // 2.35.2 全新动态模式：新欢迎语、SSH 拼接与提示、面包屑与快捷键
       [/^\s*Hey\s+(.+?),\s*what\s+should\s+we\s+build\s+today\??\s*$/gi, '你好 $1，今天想构建什么？'],
