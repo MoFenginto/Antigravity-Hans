@@ -18231,8 +18231,15 @@ try {
 
       // 2. 高频风险短语与句式（长短语与带占位符的介词优先，语序更自然）
       const rules = [
+        [/\blanding\s+work\s+on\s+a\s+shared\s+branch\b/gi, '将代码合入共享分支'],
+        [/\bthat\s+may\s+trigger\s+downstream\s+effects\b/gi, '这可能会触发下游联动影响'],
+        [/\bmay\s+trigger\s+downstream\s+effects\b/gi, '可能会触发下游联动影响'],
         [/\bpublishing\s+changes\s+and\s+(?:a\s+)?release\s+tags?\s+to\b/gi, '并将变更及发布标签推送至'],
         [/\bpublishing\s+changes\s+to\b/gi, '并将变更发布至'],
+        [/\bpublishing\s+a\s+tag\b/gi, '发布标签'],
+        [/\bshared\s+branch\b/gi, '共享分支'],
+        [/\bdownstream\s+effects?\b/gi, '下游影响'],
+        [/\bmay\s+trigger\b/gi, '可能触发'],
         [/\boutside\s+(?:of\s+)?the\s+sandbox\b/gi, '在沙盒隔离环境之外'],
         [/\boutside\s+(?:of\s+)?the\s+workspace\b/gi, '在当前工作区之外'],
         [/\bwith\s+administrator\s+(?:or\s+elevated\s+)?privileges?\b/gi, '以管理员权限'],
@@ -18391,6 +18398,7 @@ try {
         .replace(/\s+,\s*/g, '，')
         .replace(/\s*\.$/g, '。')
         .replace(/\s{2,}/g, ' ')
+        .replace(/([\u4e00-\u9fff])\s+(?:a|an)\s+([\u4e00-\u9fff])/gi, '$1$2')
         .replace(/([\u4e00-\u9fff])\s+([，。；：！？])/g, '$1$2')
         .trim();
 
@@ -18461,17 +18469,38 @@ try {
             }
           }
         } else if (el.tagName === 'P' && el.children && el.children.length === 0 && isInsideApprovalCard(el)) {
+          // 兼容恢复：若页内已有旧版覆盖式【离线参考】且 title 存有原文，先还原为英文原文
+          const prevText = (el.textContent || '').trim();
+          const savedOrig = el.getAttribute ? el.getAttribute('title') : null;
+          if (prevText.indexOf('【离线参考】') === 0 && savedOrig && /[A-Za-z]{2,}/.test(savedOrig)) {
+            el.textContent = savedOrig;
+            if (el.removeAttribute) el.removeAttribute('title');
+          }
+
           const rawReason = (el.textContent || '').trim();
           if (rawReason && rawReason.indexOf('【离线参考】') !== 0 && /[A-Za-z]{2,}\s+[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(rawReason)) {
-            const zhReason = translateOfflineApprovalReason(rawReason);
-            if (zhReason) {
-              if (el.setAttribute) el.setAttribute('title', rawReason);
-              el.textContent = '【离线参考】' + zhReason;
-              if (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) {
-                el.firstChild.__zh_done_v4 = true;
-                el.firstChild.__zh_last_val_v4 = el.textContent;
+            // 完整保留原文，锁定首个文本节点防止后续零散翻译污染原文
+            if (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) {
+              el.firstChild.__zh_done_v4 = true;
+              el.firstChild.__zh_last_val_v4 = el.firstChild.nodeValue;
+            }
+            if (el.__zh_offline_src !== rawReason) {
+              const zhReason = translateOfflineApprovalReason(rawReason);
+              if (zhReason && el.parentNode && typeof document !== 'undefined' && document.createElement) {
+                const nextSib = el.nextElementSibling;
+                let noteEl = (nextSib && nextSib.getAttribute && nextSib.getAttribute('data-zh-offline-risk') === '1') ? nextSib : null;
+                if (!noteEl) {
+                  noteEl = document.createElement('div');
+                  noteEl.setAttribute('data-zh-offline-risk', '1');
+                  noteEl.__zh_skip = true;
+                  noteEl.__zh_scanned_v4 = true;
+                  noteEl.setAttribute('style', 'font-size: 12px; line-height: 1.5; margin: 2px 4px 4px 4px; padding: 4px 8px; border-left: 2px solid rgba(96, 165, 250, 0.7); background: rgba(59, 130, 246, 0.08); border-radius: 4px; color: inherit; opacity: 0.9;');
+                  el.parentNode.insertBefore(noteEl, el.nextSibling);
+                }
+                noteEl.textContent = '【离线参考】' + zhReason;
+                el.__zh_offline_src = rawReason;
+                el.__zh_patched = true;
               }
-              el.__zh_patched = true;
             }
           }
         }

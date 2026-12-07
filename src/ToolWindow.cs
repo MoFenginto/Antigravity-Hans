@@ -1671,7 +1671,7 @@ try {
         private System.Windows.Forms.Timer pollTimer;
         private bool memoryZhEnabled = true;
 
-        public const string APP_VERSION = "v2.38.2";
+        public const string APP_VERSION = "v2.38.3";
         private string latestVersion = "";
         private string latestDownloadUrl = "";
         private string latestReleaseNotes = "";
