@@ -16895,6 +16895,646 @@ try {
   [
     "Choice already saved",
     "选择已保存"
+  ],
+  [
+    "Zoom",
+    "缩放"
+  ],
+  [
+    "Enlarged media",
+    "放大查看媒体"
+  ],
+  [
+    "Model Selection",
+    "模型选择"
+  ],
+  [
+    "Guided model selection",
+    "引导式模型选择"
+  ],
+  [
+    "Use each model's recommended thinking level. Turn off to choose thinking levels manually.",
+    "自动使用各模型推荐的思考强度；关闭后可手动选择思考强度。"
+  ],
+  [
+    "Agent emotes",
+    "智能体表情动效"
+  ],
+  [
+    "Play hover and status emotes on agent avatars",
+    "在智能体头像上播放悬停与状态表情动效"
+  ],
+  [
+    "Default (Gemini Pro)",
+    "默认 (Gemini Pro)"
+  ],
+  [
+    "Loading models…",
+    "正在加载模型..."
+  ],
+  [
+    "Snoozed",
+    "已延后"
+  ],
+  [
+    "Wake now",
+    "立即唤醒"
+  ],
+  [
+    "In 1 hour",
+    "1 小时后"
+  ],
+  [
+    "In 3 hours",
+    "3 小时后"
+  ],
+  [
+    "Next week",
+    "下周"
+  ],
+  [
+    "Automatically pin conversations when you send a message. Unpin as needed to keep your Pinned list focused.",
+    "发送消息时自动置顶对话，可按需取消置顶以保持置顶列表精简聚焦。"
+  ],
+  [
+    "Keep running conversations in a separate Working section instead of in the Inbox.",
+    "将正在运行的对话归入独立的“进行中”分组，而非留在收件箱内。"
+  ],
+  [
+    "Move idle Inbox conversations to Resolved automatically after the selected time.",
+    "在达到所选空闲时长后，自动将收件箱中闲置的对话移至“已解决”。"
+  ],
+  [
+    "Show in Sidebar",
+    "在侧边栏显示"
+  ],
+  [
+    "Choose which agents to show in your sidebar.",
+    "选择要在侧边栏显示的智能体。"
+  ],
+  [
+    "Other plan options",
+    "其他套餐选项"
+  ],
+  [
+    "Gemini Enterprise",
+    "Gemini 企业版"
+  ],
+  [
+    "Gemini platform API",
+    "Gemini 平台 API"
+  ],
+  [
+    "Use a Gemini Enterprise license purchased on your own Google Cloud project.",
+    "使用在您自有 Google Cloud 项目中购买的 Gemini 企业版许可。"
+  ],
+  [
+    "Pay only for the tokens you use, billed through Gemini platform API.",
+    "仅按实际使用的 Token 数量付费，通过 Gemini 平台 API 计费。"
+  ],
+  [
+    "Pay-as-you-go usage is not enabled",
+    "尚未启用按量付费模式"
+  ],
+  [
+    "Organization prepaid AI credits are empty",
+    "组织预付费 AI 积分已用尽"
+  ],
+  [
+    "5-hour usage limit reached",
+    "已达到 5 小时用量上限"
+  ],
+  [
+    "Get more access",
+    "获取更多访问权限"
+  ],
+  [
+    "AI Credits are used when you've exceeded your model quota.",
+    "当模型配额用尽时，将自动使用 AI 积分。"
+  ],
+  [
+    "I have a Gemini Enterprise plan or a Google Cloud project",
+    "我拥有 Gemini 企业版套餐或 Google Cloud 项目"
+  ],
+  [
+    "No plan found",
+    "未找到套餐"
+  ],
+  [
+    "No plan found for this account. Antigravity may not be set up or available for your organization yet.",
+    "未找到此账号的套餐方案，您的组织可能尚未配置或开通 Antigravity。"
+  ],
+  [
+    "Loading plans...",
+    "正在加载套餐..."
+  ],
+  [
+    "Covered by Banked Resets",
+    "已由攒次重置额度覆盖"
+  ],
+  [
+    "Your banked reset was applied. You can continue your conversation immediately.",
+    "您的攒次重置额度已生效，可立即继续对话。"
+  ],
+  [
+    "You still have at least 20% quota remaining. Unused quota won't carry over.",
+    "您仍剩余至少 20% 的配额，未使用的配额不会结转至下一周期。"
+  ],
+  [
+    "Google Cloud Project ID",
+    "Google Cloud 项目 ID"
+  ],
+  [
+    "Workforce Identity Federation URL",
+    "Workforce 身份联合网址"
+  ],
+  [
+    "Use enterprise SSO",
+    "使用企业单点登录 (SSO)"
+  ],
+  [
+    "Sign in directly on Google.",
+    "直接通过 Google 登录。"
+  ],
+  [
+    "Sign in needed",
+    "需要登录"
+  ],
+  [
+    "Authorization code",
+    "授权码"
+  ],
+  [
+    "Authentication",
+    "身份验证"
+  ],
+  [
+    "Computer Use",
+    "电脑操作"
+  ],
+  [
+    "Control which apps the agent can use without asking. Terminals, code editors, password managers, and System Settings are always blocked.",
+    "控制智能体无需询问即可操作哪些应用。终端、代码编辑器、密码管理器与系统设置始终处于禁止状态。"
+  ],
+  [
+    "Best of N is not supported on Remote Control conversations.",
+    "远程控制对话不支持 Best of N 模式。"
+  ],
+  [
+    "Never allow",
+    "永不允许"
+  ],
+  [
+    "Allowed by you",
+    "已由您允许"
+  ],
+  [
+    "App permissions were reset. Every app asks again.",
+    "应用权限已重置，所有应用将重新请求确认。"
+  ],
+  [
+    "No saved app permissions.",
+    "暂无已保存的应用权限。"
+  ],
+  [
+    "Computer is working",
+    "电脑正在执行操作"
+  ],
+  [
+    "Screen is locked",
+    "屏幕已锁定"
+  ],
+  [
+    "Screen locked: agents can't use this Mac until you unlock it",
+    "屏幕已锁定：在您解锁前，智能体无法操作此 Mac"
+  ],
+  [
+    "Window hidden for privacy",
+    "为保护隐私已隐藏窗口"
+  ],
+  [
+    "Open Desktop Hub window required",
+    "需要打开桌面主窗口"
+  ],
+  [
+    "Open a Desktop Hub window on your host machine to stream and control built-in browser tabs.",
+    "请在宿主机上打开桌面主窗口，以推流并控制内置浏览器标签页。"
+  ],
+  [
+    "Loading Remote Control QR code…",
+    "正在加载远程控制二维码..."
+  ],
+  [
+    "Go to the machine you are controlling and quit Antigravity. It installs pending updates the next time it starts.",
+    "请前往您正在控制的设备并退出 Antigravity，下次启动时将自动安装待处理更新。"
+  ],
+  [
+    "Available in Remote",
+    "远程可用"
+  ],
+  [
+    "Available Locally",
+    "本地可用"
+  ],
+  [
+    "Cloud Conversation",
+    "云端对话"
+  ],
+  [
+    "This project is in Restricted Mode",
+    "此项目正处于受限模式"
+  ],
+  [
+    "Stay restricted",
+    "保持受限"
+  ],
+  [
+    "Couldn't trust this project. Try again.",
+    "无法信任此项目，请重试。"
+  ],
+  [
+    "Access restricted",
+    "访问受限"
+  ],
+  [
+    "Confirmation",
+    "确认"
+  ],
+  [
+    "Quote in reply",
+    "引用回复"
+  ],
+  [
+    "Quoted message",
+    "引用的消息"
+  ],
+  [
+    "Copy message link",
+    "复制消息链接"
+  ],
+  [
+    "Copy thread link",
+    "复制子线程链接"
+  ],
+  [
+    "Copy text",
+    "复制文本"
+  ],
+  [
+    "Waiting for agent",
+    "正在等待智能体"
+  ],
+  [
+    "Forked conversation ready",
+    "分叉对话已就绪"
+  ],
+  [
+    "Open parent conversation",
+    "打开父级对话"
+  ],
+  [
+    "Original conversation was deleted",
+    "原对话已被删除"
+  ],
+  [
+    "Deleted conversation",
+    "已删除的对话"
+  ],
+  [
+    "The conversation this was forked from is no longer available.",
+    "此分叉所基于的原对话已不可用。"
+  ],
+  [
+    "The conversation was compacted to fit within the context window.",
+    "对话内容已压缩以适配上下文窗口。"
+  ],
+  [
+    "Dismiss routing error",
+    "关闭路由错误提示"
+  ],
+  [
+    "Dismiss matching open threads",
+    "关闭匹配的未解决子线程"
+  ],
+  [
+    "Possible matches in open threads · click to jump directly",
+    "未解决子线程中存在可能匹配项 · 点击直接跳转"
+  ],
+  [
+    "Create new thread instead",
+    "改为新建子线程"
+  ],
+  [
+    "Create new instead",
+    "改为新建"
+  ],
+  [
+    "Use /feedback on its own to open the feedback form",
+    "单独输入 /feedback 即可打开意见反馈表单"
+  ],
+  [
+    "Thanks for the feedback",
+    "感谢您的反馈"
+  ],
+  [
+    "Sending…",
+    "正在发送..."
+  ],
+  [
+    "Canceling",
+    "正在取消"
+  ],
+  [
+    "Verifying action…",
+    "正在校验操作..."
+  ],
+  [
+    "Summarizing call…",
+    "正在总结调用..."
+  ],
+  [
+    "Still running",
+    "仍在运行"
+  ],
+  [
+    "No longer active",
+    "已不再活跃"
+  ],
+  [
+    "Subagent worker",
+    "子智能体工作节点"
+  ],
+  [
+    "Expired · Action not taken",
+    "已过期 · 未执行操作"
+  ],
+  [
+    "Review details",
+    "查看详情"
+  ],
+  [
+    "Close split view",
+    "关闭分屏视图"
+  ],
+  [
+    "Delete all",
+    "全部删除"
+  ],
+  [
+    "This cannot be undone.",
+    "此操作无法撤销。"
+  ],
+  [
+    "Search settings...",
+    "搜索设置..."
+  ],
+  [
+    "Search Repositories…",
+    "搜索仓库..."
+  ],
+  [
+    "Search by name or username",
+    "按名称或用户名搜索"
+  ],
+  [
+    "Clone from",
+    "克隆自"
+  ],
+  [
+    "Global (all projects)",
+    "全局（所有项目）"
+  ],
+  [
+    "No project selected",
+    "未选择项目"
+  ],
+  [
+    "Select workspace",
+    "选择工作区"
+  ],
+  [
+    "Switch IDE Workspace",
+    "切换 IDE 工作区"
+  ],
+  [
+    "A workspace with this name already exists.",
+    "已存在同名工作区。"
+  ],
+  [
+    "Default workspace VCS",
+    "默认工作区版本控制 (VCS)"
+  ],
+  [
+    "Sync JJ worktrees to head",
+    "将 JJ 工作树同步至最新提交"
+  ],
+  [
+    "Your MCP servers",
+    "我的 MCP 服务器"
+  ],
+  [
+    "Add a remote MCP server by URL to use its tools in your agents.",
+    "通过网址添加远程 MCP 服务器，以便智能体调用其工具。"
+  ],
+  [
+    "If your server requires an OAuth redirect URI, register:",
+    "若您的服务器需要 OAuth 重定向 URI，请注册："
+  ],
+  [
+    "Add network secret:",
+    "添加网络密钥："
+  ],
+  [
+    "Dictation",
+    "语音听写"
+  ],
+  [
+    "Dictation languages",
+    "语音听写语言"
+  ],
+  [
+    "Constrain voice dictation to selected languages in priority order. Leave empty to auto-detect.",
+    "按优先级限定语音听写的识别语言，留空则自动检测。"
+  ],
+  [
+    "Auto-detect (browser defaults)",
+    "自动检测（浏览器默认）"
+  ],
+  [
+    "Finalizing transcription...",
+    "正在完成转写..."
+  ],
+  [
+    "Finalizing transcription…",
+    "正在完成转写..."
+  ],
+  [
+    "Sending transcribed message...",
+    "正在发送转写消息..."
+  ],
+  [
+    "Match Case (Aa)",
+    "区分大小写 (Aa)"
+  ],
+  [
+    "Match Whole Word (ab)",
+    "全字匹配 (ab)"
+  ],
+  [
+    "Use Regular Expression (.*)",
+    "使用正则表达式 (.*)"
+  ],
+  [
+    "Next Match (Enter)",
+    "下一个匹配项 (Enter)"
+  ],
+  [
+    "Previous Match (Shift+Enter)",
+    "上一个匹配项 (Shift+Enter)"
+  ],
+  [
+    "No matches on this page.",
+    "当前页面无匹配项。"
+  ],
+  [
+    "Import from Chrome",
+    "从 Chrome 导入"
+  ],
+  [
+    "Checking Chrome profiles...",
+    "正在检查 Chrome 配置文件..."
+  ],
+  [
+    "No local Chrome profile available. Managed and work profiles are excluded.",
+    "未找到可用的本地 Chrome 配置文件（受管与工作配置文件已排除）。"
+  ],
+  [
+    "No sites have cookies in this Chrome profile.",
+    "此 Chrome 配置文件中没有任何站点的 Cookie。"
+  ],
+  [
+    "Cookies and other site data",
+    "Cookie 及其他站点数据"
+  ],
+  [
+    "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.",
+    "包含 Cookie、站点存储与缓存。清理后内置浏览器中所有站点将退出登录并重新加载已打开的标签页。"
+  ],
+  [
+    "Visited URLs and autocomplete suggestions.",
+    "已访问的网址与自动补全建议。"
+  ],
+  [
+    "Back to Cookies by Site",
+    "返回按站点管理 Cookie"
+  ],
+  [
+    "Couldn't load cookies.",
+    "无法加载 Cookie。"
+  ],
+  [
+    "The browser session restarted; earlier tabs were closed.",
+    "浏览器会话已重启，先前的标签页已关闭。"
+  ],
+  [
+    "Could not load the plugin panel.",
+    "无法加载插件面板。"
+  ],
+  [
+    "Could not load plugin panels.",
+    "无法加载插件面板。"
+  ],
+  [
+    "Could not load plugin panels",
+    "无法加载插件面板"
+  ],
+  [
+    "Plugin panel is stopped.",
+    "插件面板已停止运行。"
+  ],
+  [
+    "Start it again.",
+    "重新启动。"
+  ],
+  [
+    "Included with plugin",
+    "随插件附带"
+  ],
+  [
+    "These come with the plugin and can't be revoked.",
+    "这些权限随插件附带，无法单独撤销。"
+  ],
+  [
+    "Live preview unavailable",
+    "实时预览暂不可用"
+  ],
+  [
+    "No automations yet",
+    "暂无自动化任务"
+  ],
+  [
+    "Set up or change a remote automation in chat",
+    "在对话中设置或修改远程自动化任务"
+  ],
+  [
+    "Each run continues this automation’s latest unarchived conversation, or starts one if there is none.",
+    "每次运行将接续此自动化任务最新的未归档对话；若不存在则新建对话。"
+  ],
+  [
+    "An automation with this name already exists on this computer. Run it remotely, or go back and rename it.",
+    "此电脑上已存在同名自动化任务。请改用远程运行，或返回重命名。"
+  ],
+  [
+    "Needs relaunch",
+    "需要重启生效"
+  ],
+  [
+    "Reload this window.",
+    "重新加载此窗口。"
+  ],
+  [
+    "Download failed · Retry",
+    "下载失败 · 重试"
+  ],
+  [
+    "Having trouble? Let us know",
+    "遇到问题？欢迎告知我们"
+  ],
+  [
+    "Couldn't load your SSH hosts",
+    "无法加载您的 SSH 主机列表"
+  ],
+  [
+    "No compatible devices found.",
+    "未找到兼容设备。"
+  ],
+  [
+    "Create a token",
+    "创建令牌"
+  ],
+  [
+    "Not available",
+    "暂不可用"
+  ],
+  [
+    "Select an option...",
+    "请选择一项..."
+  ],
+  [
+    "File Diff Comments",
+    "文件差异批注"
+  ],
+  [
+    "At Mention Code Block",
+    "@ 提及代码块"
+  ],
+  [
+    "Paste code",
+    "粘贴代码"
+  ],
+  [
+    "Stop all desktop agents",
+    "停止全部桌面智能体"
   ]
 ];
     const phrases = Array.isArray(rawPhrases) ? rawPhrases : Object.values(rawPhrases);
@@ -17890,10 +18530,16 @@ try {
 
       [/^(\d+)\s*turns?$/gi, '$1 轮对话'],
       [/^Turn\s+(\d+)\s+of\s+(\d+)$/gi, '第 $1 轮（共 $2 轮）'],
+      [/^(\d+)\s*mo\s+ago$/gi, '$1 个月前'],
+      [/^(\d+)\s*w\s+ago$/gi, '$1 周前'],
+      [/^(\d+)\s*y\s+ago$/gi, '$1 年前'],
       [/^(\d+)\s*d\s+ago$/gi, '$1 天前'],
       [/^(\d+)\s*h\s+ago$/gi, '$1 小时前'],
       [/^(\d+)\s*m\s+ago$/gi, '$1 分钟前'],
       [/^(\d+)\s*s\s+ago$/gi, '$1 秒前'],
+      [/^(\d+)\s*mo$/gi, '$1 个月'],
+      [/^(\d+)\s*w$/gi, '$1 周'],
+      [/^(\d+)\s*y$/gi, '$1 年'],
       [/^(\d+)\s*d$/gi, '$1 天'],
       [/^(\d+)\s*h$/gi, '$1 小时'],
       [/^(\d+)\s*m$/gi, '$1 分钟'],
@@ -18115,7 +18761,7 @@ try {
       // 【核心系统元数据/状态时间标签放行白名单】
       if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
         const nv = node.nodeValue.trim();
-        if (/^(\d+\s*[smhdw]|1mo|\d+mo|\d+y|just now)\s+ago$/i.test(nv) || /^Worked for\s+\d+/i.test(nv) || nv === 'Prompt Draft' || nv === 'Running' || nv === 'Copy' || nv === 'Rename' || nv === 'Delete' || nv === 'Connect') {
+        if (/^(\d+\s*[smhdw]|1mo|\d+mo|\d+y|just now)(\s+ago)?$/i.test(nv) || /^Worked for\s+\d+/i.test(nv) || nv === 'Prompt Draft' || nv === 'Running' || nv === 'Copy' || nv === 'Rename' || nv === 'Delete' || nv === 'Connect') {
           return false;
         }
       }

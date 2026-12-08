@@ -1457,7 +1457,25 @@ const __zh_native_menu_dict = {
   'Jump to Previous Prompt': '跳转到上一条提示',
   'Jump to Next Prompt': '跳转到下一条提示',
   'Download Diagnostics': '下载诊断日志',
-  'Toggle Between Light/Dark Themes': '切换浅色/深色主题'
+  'Toggle Between Light/Dark Themes': '切换浅色/深色主题',
+  'Zoom': '缩放',
+  'Reset Zoom': '重置界面缩放',
+  'Application Menu': '应用菜单',
+  'Snooze': '稍后提醒',
+  'Wake now': '立即唤醒',
+  'In 1 hour': '1 小时后',
+  'In 3 hours': '3 小时后',
+  'Tomorrow': '明天',
+  'Next week': '下周',
+  'Stop all desktop agents': '停止全部桌面智能体',
+  'Quote in reply': '引用回复',
+  'Copy message link': '复制消息链接',
+  'Copy thread link': '复制子线程链接',
+  'Copy text': '复制文本',
+  'Open parent conversation': '打开父级对话',
+  'Show in Sidebar': '在侧边栏显示',
+  'Never allow': '永不允许',
+  'Delete all': '全部删除'
 };
 
 function __zh_translateMenuLabel(str) {
@@ -1671,7 +1689,7 @@ try {
         private System.Windows.Forms.Timer pollTimer;
         private bool memoryZhEnabled = true;
 
-        public const string APP_VERSION = "v2.38.3";
+        public const string APP_VERSION = "v2.39.0";
         private string latestVersion = "";
         private string latestDownloadUrl = "";
         private string latestReleaseNotes = "";
