@@ -18056,10 +18056,10 @@ try {
       [/(\d+)\s+days?\s*(?=后完全刷新)/gi, '$1 天'],
       [/(\d+)\s+hours?\s*(?=后完全刷新)/gi, '$1 小时'],
       [/(\d+)\s+minutes?\s*(?=后完全刷新)/gi, '$1 分钟'],
-      [/(\d+)\s+days?/gi, '$1 天'],
-      [/(\d+)\s+hours?/gi, '$1 小时'],
-      [/(\d+)\s+minutes?/gi, '$1 分钟'],
-      [/(\d+)\s+seconds?/gi, '$1 秒'],
+      [/^\s*(\d+)\s+days?\s*$/gi, '$1 天'],
+      [/^\s*(\d+)\s+hours?\s*$/gi, '$1 小时'],
+      [/^\s*(\d+)\s+minutes?\s*$/gi, '$1 分钟'],
+      [/^\s*(\d+)\s+seconds?\s*$/gi, '$1 秒'],
       [/将在\s+([\d\w\s,天小时分钟秒]+?)\s*后完全刷新。/g, (m, p1) => '将在 ' + p1.trim() + '后完全刷新。'],
       [/\s+后完全刷新/g, '后完全刷新'],
 
@@ -18412,10 +18412,10 @@ try {
       [/管理 (.+) app settings\./g, '管理 $1 应用设置。'],
 
       // 相对时间与耗时
-      [/(\d+) seconds? ago/gi, '$1 秒前'],
-      [/(\d+) minutes? ago/gi, '$1 分钟前'],
-      [/(\d+) hours? ago/gi, '$1 小时前'],
-      [/(\d+) days? ago/gi, '$1 天前'],
+      [/^\s*(\d+)\s+seconds?\s+ago\s*$/gi, '$1 秒前'],
+      [/^\s*(\d+)\s+minutes?\s+ago\s*$/gi, '$1 分钟前'],
+      [/^\s*(\d+)\s+hours?\s+ago\s*$/gi, '$1 小时前'],
+      [/^\s*(\d+)\s+days?\s+ago\s*$/gi, '$1 天前'],
       [/Worked for (\d+)s/gi, '已工作 $1 秒'],
       [/Worked for (\d+)m/gi, '已工作 $1 分钟'],
       [/Refreshes in (\d+) hours?, (\d+) minutes?/gi, '$1 小时 $2 分钟后刷新'],
@@ -18530,20 +18530,20 @@ try {
 
       [/^(\d+)\s*turns?$/gi, '$1 轮对话'],
       [/^Turn\s+(\d+)\s+of\s+(\d+)$/gi, '第 $1 轮（共 $2 轮）'],
-      [/^(\d+)\s*mo\s+ago$/gi, '$1 个月前'],
-      [/^(\d+)\s*w\s+ago$/gi, '$1 周前'],
-      [/^(\d+)\s*y\s+ago$/gi, '$1 年前'],
-      [/^(\d+)\s*d\s+ago$/gi, '$1 天前'],
-      [/^(\d+)\s*h\s+ago$/gi, '$1 小时前'],
-      [/^(\d+)\s*m\s+ago$/gi, '$1 分钟前'],
-      [/^(\d+)\s*s\s+ago$/gi, '$1 秒前'],
-      [/^(\d+)\s*mo$/gi, '$1 个月'],
-      [/^(\d+)\s*w$/gi, '$1 周'],
-      [/^(\d+)\s*y$/gi, '$1 年'],
-      [/^(\d+)\s*d$/gi, '$1 天'],
-      [/^(\d+)\s*h$/gi, '$1 小时'],
-      [/^(\d+)\s*m$/gi, '$1 分钟'],
-      [/^(\d+)\s*s$/gi, '$1 秒'],
+      [/^(\d+)\s*mo\s+ago$/, '$1 个月前'],
+      [/^(\d+)\s*w\s+ago$/, '$1 周前'],
+      [/^(\d+)\s*y\s+ago$/, '$1 年前'],
+      [/^(\d+)\s*d\s+ago$/, '$1 天前'],
+      [/^(\d+)\s*h\s+ago$/, '$1 小时前'],
+      [/^(\d+)\s*m\s+ago$/, '$1 分钟前'],
+      [/^(\d+)\s*s\s+ago$/, '$1 秒前'],
+      [/^(\d+)mo$/, '$1 个月'],
+      [/^(\d+)w$/, '$1 周'],
+      [/^(\d+)y$/, '$1 年'],
+      [/^(\d+)d$/, '$1 天'],
+      [/^(\d+)h$/, '$1 小时'],
+      [/^(\d+)m$/, '$1 分钟'],
+      [/^(\d+)s$/, '$1 秒'],
 
       [/^Artifacts\s*\(\s*(\d+)\s+Files?\s+for\s+Conversation\s*\)$/gi, '产物文件 (本对话包含 $1 个文件)'],
       [/^Artifacts\s*\(\s*(\d+)\s+Files?\s*\)$/gi, '产物文件 ($1 个文件)'],
@@ -18755,16 +18755,25 @@ try {
     // 彻底根除超长历史对话加载时的 2~3 秒主线程阻塞卡顿，秒开性能与官方英文版完全持平！
     // ========================================================================
 
-    function shouldSkip(node) {
-      if (!node) return true;
+    const PROTECTED_CONTENT_SELECTOR = '[data-testid="agent-message-bubble"], [data-testid="agent-response"], [data-testid="user-message"], [data-testid="user-message-bubble"], [data-testid="user-message-content"], .agy-user-bubble, .agy-user-bubble-frame, [data-testid="user-input-step"], [aria-label="User message"], [aria-label="用户消息"], [data-testid="user-message-document-chip"], [data-testid="user-message-audio-display"], .cursor-edit, .md-code-surface, [data-testid="queued-messages-card"], [data-testid="pending-user-messages"], [data-testid="live-agent-turn"], [data-testid="live-user-turn"], [data-testid="step-plan-item"], [data-testid="artifact-view"], [data-testid="artifact-pdf-view"], [data-testid="markdown-code-block-preview"], [data-testid="markdown-frontmatter"], [data-testid="automation-instructions-markdown"], .markdown-body, .markdown-content, .prose, article, [data-testid*="preview"], [data-testid*="file-viewer"], .artifact-viewer, .artifact-view, .artifact-drawer';
+    const ALLOWED_MSG_UI_SELECTOR = '[role="tooltip"], [role="menu"], [role="menuitem"], [data-radix-popper-content-wrapper], [data-radix-menu-content], [data-testid="bubble-floating-actions"], [data-testid="bubble-inline-actions"], [data-testid="user-message-actions"], [data-testid="markdown-table-menu"], [data-testid="markdown-table-copy-markdown"], [data-testid="markdown-table-width-toggle"], [data-testid="selection-popup-quote-button"], [data-testid="selection-quote-button"], [data-testid="artifact-card-header"], .files-changed-header, .review-button';
 
-      // 【核心系统元数据/状态时间标签放行白名单】
-      if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
-        const nv = node.nodeValue.trim();
-        if (/^(\d+\s*[smhdw]|1mo|\d+mo|\d+y|just now)(\s+ago)?$/i.test(nv) || /^Worked for\s+\d+/i.test(nv) || nv === 'Prompt Draft' || nv === 'Running' || nv === 'Copy' || nv === 'Rename' || nv === 'Delete' || nv === 'Connect') {
+    function isProtectedDialogueElement(el) {
+      if (!el || !el.closest) return false;
+      if (el.closest('pre, code, [data-testid="user-message-content"], .cursor-edit')) {
+        return true;
+      }
+      if (el.closest(PROTECTED_CONTENT_SELECTOR)) {
+        if (el.closest(ALLOWED_MSG_UI_SELECTOR)) {
           return false;
         }
+        return true;
       }
+      return false;
+    }
+
+    function shouldSkip(node) {
+      if (!node) return true;
 
       const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
       if (!element) return false;
@@ -18778,7 +18787,8 @@ try {
       // 2. 纯代码块或真实终端流内部跳过文本子节点，但保留其直系交互按钮 (如 Copy / Run 按钮与 Tooltip)
       const isInteractiveBtnOrFloat = !!(element.closest && element.closest('button, [role="button"], [role="tooltip"], [role="menu"], [role="menuitem"], [role="dialog"], [data-radix-popper-content-wrapper], [data-radix-menu-content], .files-changed-header, .review-button'));
 
-      if (tagName === 'code' || tagName === 'pre') {
+      if (tagName === 'code' || tagName === 'pre' || (element.closest && element.closest('code, pre'))) {
+        if (node.nodeType === Node.TEXT_NODE) return true;
         if (!isInteractiveBtnOrFloat) return true;
       }
 
@@ -18804,17 +18814,32 @@ try {
         }
       }
 
-      // 4. 【核心用户数据保护】：保护对话行、用户消息正文、Markdown 正文与文档预览内的“纯文本内容”不被误译，
-      //    但**必须放行它们内部的按钮、角标、状态栏、表格工具栏与 Tooltip（否则 Copy/Archive/Pin/Undo/Table options 全漏翻！）**
+      // 4. 【核心用户数据与对话正文零污染铁幕】：统一收口，绝不允许任何正文、思考内容、气泡或引用芯片被误译！
       if (node.nodeType === Node.TEXT_NODE) {
+        // 4.1 统一判断对话气泡/正文/思考内容保护区
+        if (isProtectedDialogueElement(element)) {
+          return true;
+        }
+
+        // 4.2 侧边栏对话行 / 历史列表行精准白名单（仅放行真实按钮或严格小写紧凑相对时间/状态词，标题绝对保护）
+        if (element.closest && element.closest('[data-testid*="conversation-row"], [data-testid*="history-item"], [data-testid*="session-item"]')) {
+          if (isInteractiveBtnOrFloat && !element.closest('pre, code')) {
+            return false;
+          }
+          const nv = (node.nodeValue || '').trim();
+          if (/^(?:\d+(?:s|m|h|d|w|mo|y)|just now)(?:\s+ago)?$/.test(nv) || /^Worked for\s+\d+/i.test(nv) || nv === 'Prompt Draft' || nv === 'Running' || nv === 'Unsent draft') {
+            return false;
+          }
+          return true;
+        }
+
+        // 4.3 非正文区域的交互按钮/浮层菜单放行
         if (isInteractiveBtnOrFloat) {
-          // 只要在按钮/弹窗/菜单内部，先排除里面可能嵌套的多行代码块，其余全放行！
           if (element.closest && element.closest('pre, code')) return true;
           return false;
         }
-        if (element.closest && element.closest('[data-testid*="conversation-row"], [data-testid*="history-item"], [data-testid*="session-item"], [data-testid="user-input-step"], [aria-label="User message"], [aria-label="用户消息"], .markdown-body, .markdown-content, .prose, article, [data-testid*="preview"], [data-testid*="file-viewer"], .artifact-viewer, .artifact-view, .artifact-drawer')) {
-          return true;
-        }
+
+        // 4.4 对话流外层步骤容器兜底保护
         if (element.closest && element.closest('[data-testid*="chat-message"], [data-testid*="turn"], [data-testid*="step"], [role="log"]')) {
           if (element.closest('[class*="min-h-8"], [class*="select-none"], [data-testid*="collapsible"], [data-testid*="compact"], [data-testid*="step"] > div:first-child')) {
             return false;
@@ -18834,6 +18859,7 @@ try {
     function translateElement(element) {
       try {
         if (!element || !element.hasAttributes || !element.hasAttributes()) return;
+        if (isProtectedDialogueElement(element)) return;
         const attrs = ['aria-label', 'title', 'placeholder', 'alt', 'data-tooltip', 'data-placeholder'];
         for (let i = 0; i < attrs.length; i++) {
           const attr = attrs[i];
@@ -19073,6 +19099,9 @@ try {
     function checkCompositeElement(el) {
       try {
         if (!el) return;
+        if (isProtectedDialogueElement(el)) {
+          return;
+        }
 
         // 作用域 A：上下文窗口弹窗（仅限 [data-testid="context-usage-panel"] 内，绝不误伤其他页面的 Free）
         if (el.closest && el.closest('[data-testid="context-usage-panel"]')) {
@@ -19483,7 +19512,7 @@ try {
                   const val = target.nodeValue;
                   if (val && /[A-Za-z]/.test(val) && val !== target.__zh_last_val_v4) {
                     const p = target.parentElement;
-                    if (p && p.closest && p.closest('.markdown-body, pre, code, .terminal, .xterm, [data-testid="user-input-step"], [contenteditable="true"]')) {
+                    if (shouldSkip(target)) {
                       continue;
                     }
                     const trVal = translate(val);
