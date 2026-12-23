@@ -28,6 +28,18 @@ namespace AntigravityHansManager
         [STAThread]
         private static void Main(string[] args)
         {
+            if (args != null && args.Length > 0)
+            {
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (string.Equals(args[i], "--mcp", StringComparison.OrdinalIgnoreCase))
+                    {
+                        HansMcpServer.Run(args);
+                        return;
+                    }
+                }
+            }
+
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             Application.ThreadException += (s, e) => {
                 MessageBox.Show("程序发生异常: " + (e.Exception != null ? e.Exception.Message : "未知错误"), "提示", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -995,6 +1007,55 @@ namespace AntigravityHansManager
             catch {}
         }
 
+        public static void ReloadUserCustomFile()
+        {
+            try
+            {
+                customMap.Clear();
+                LoadUserCustomFile();
+
+                // 先更新现有词条并移除已被外部删除的用户自增词条
+                for (int i = allEntries.Count - 1; i >= 0; i--)
+                {
+                    DictEntry e = allEntries[i];
+                    if (customMap.ContainsKey(e.English))
+                    {
+                        e.CustomZh = customMap[e.English];
+                    }
+                    else
+                    {
+                        if (e.DefaultZh == "(用户自增词条)")
+                        {
+                            allEntries.RemoveAt(i);
+                        }
+                        else
+                        {
+                            e.CustomZh = null;
+                        }
+                    }
+                }
+
+                // 挂入外部新增的独有词条
+                foreach (var kvp in customMap)
+                {
+                    bool exists = false;
+                    for (int i = 0; i < allEntries.Count; i++)
+                    {
+                        if (allEntries[i].English == kvp.Key) { exists = true; break; }
+                    }
+                    if (!exists)
+                    {
+                        DictEntry ne = new DictEntry();
+                        ne.English = kvp.Key;
+                        ne.DefaultZh = "(用户自增词条)";
+                        ne.CustomZh = kvp.Value;
+                        allEntries.Add(ne);
+                    }
+                }
+            }
+            catch {}
+        }
+
         public static void SaveUserCustomFile()
         {
             try
@@ -1902,6 +1963,11 @@ try {
         private Label lblHookShortcutTitle;
         private Label lblHookShortcutDesc;
 
+        private M3Card cardSidebarPlugin;
+        private Label lblSidebarPluginHeader;
+        private Label lblSidebarPluginStatus;
+        private M3Button btnSidebarPlugin;
+
         private M3Card cardMaintenance;
         private Label lblMaintHeader;
         private Label lblCacheSize;
@@ -2446,35 +2512,35 @@ try {
             panelControl.Controls.Add(lblSecSafe);
 
             cardSafeMode = new M3Card();
-            cardSafeMode.Location = new Point(0, 22);
-            cardSafeMode.Size = new Size(560, 96);
+            cardSafeMode.Location = new Point(0, 20);
+            cardSafeMode.Size = new Size(560, 92);
 
             lblSafeModeHeader = new Label();
             lblSafeModeHeader.Text = "纯内存中文";
             lblSafeModeHeader.Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
             lblSafeModeHeader.ForeColor = Color.FromArgb(245, 245, 247);
-            lblSafeModeHeader.Location = new Point(18, 12);
+            lblSafeModeHeader.Location = new Point(18, 10);
             lblSafeModeHeader.AutoSize = true;
 
             lblSafeModeDesc = new Label();
             lblSafeModeDesc.Text = "不改原版签名，自动同步本机官方词典并补全漏译";
             lblSafeModeDesc.Font = new Font("Microsoft YaHei UI", 8.2f);
             lblSafeModeDesc.ForeColor = Color.FromArgb(156, 158, 168);
-            lblSafeModeDesc.Location = new Point(18, 33);
+            lblSafeModeDesc.Location = new Point(18, 30);
             lblSafeModeDesc.Size = new Size(524, 18);
 
             btnSafeStart = new M3Button();
             btnSafeStart.Text = "安全启动官方原版";
             btnSafeStart.IsPrimary = true;
-            btnSafeStart.Location = new Point(18, 56);
-            btnSafeStart.Size = new Size(408, 32);
+            btnSafeStart.Location = new Point(18, 52);
+            btnSafeStart.Size = new Size(408, 31);
             btnSafeStart.Click += BtnSafeStart_Click;
 
             btnReloadWindow = new M3Button();
             btnReloadWindow.Text = "刷新窗口";
             btnReloadWindow.IsPrimary = false;
-            btnReloadWindow.Location = new Point(436, 56);
-            btnReloadWindow.Size = new Size(106, 32);
+            btnReloadWindow.Location = new Point(436, 52);
+            btnReloadWindow.Size = new Size(106, 31);
             btnReloadWindow.Enabled = false;
             btnReloadWindow.Click += BtnReloadWindow_Click;
 
@@ -2489,40 +2555,40 @@ try {
             lblSecSolid.Text = "深度固化";
             lblSecSolid.Font = new Font("Microsoft YaHei UI", 8.6f, FontStyle.Bold);
             lblSecSolid.ForeColor = Color.FromArgb(168, 169, 178);
-            lblSecSolid.Location = new Point(2, 130);
+            lblSecSolid.Location = new Point(2, 120);
             lblSecSolid.AutoSize = true;
             panelControl.Controls.Add(lblSecSolid);
 
             cardSolidMode = new M3Card();
-            cardSolidMode.Location = new Point(0, 152);
-            cardSolidMode.Size = new Size(560, 96);
+            cardSolidMode.Location = new Point(0, 140);
+            cardSolidMode.Size = new Size(560, 92);
 
             lblSolidModeHeader = new Label();
             lblSolidModeHeader.Text = "微创固化补丁";
             lblSolidModeHeader.Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
             lblSolidModeHeader.ForeColor = Color.FromArgb(245, 245, 247);
-            lblSolidModeHeader.Location = new Point(18, 12);
+            lblSolidModeHeader.Location = new Point(18, 10);
             lblSolidModeHeader.AutoSize = true;
 
             lblSolidModeDesc = new Label();
             lblSolidModeDesc.Text = "支持原生右键汉化与直接启动，随时可一键还原";
             lblSolidModeDesc.Font = new Font("Microsoft YaHei UI", 8.2f);
             lblSolidModeDesc.ForeColor = Color.FromArgb(156, 158, 168);
-            lblSolidModeDesc.Location = new Point(18, 33);
+            lblSolidModeDesc.Location = new Point(18, 30);
             lblSolidModeDesc.Size = new Size(524, 18);
 
             btnInstall = new M3Button();
             btnInstall.Text = "深度固化";
             btnInstall.IsPrimary = false;
-            btnInstall.Location = new Point(18, 56);
-            btnInstall.Size = new Size(256, 32);
+            btnInstall.Location = new Point(18, 52);
+            btnInstall.Size = new Size(256, 31);
             btnInstall.Click += BtnInstall_Click;
 
             btnRestore = new M3Button();
             btnRestore.Text = "恢复原版";
             btnRestore.IsDanger = true;
-            btnRestore.Location = new Point(286, 56);
-            btnRestore.Size = new Size(256, 32);
+            btnRestore.Location = new Point(286, 52);
+            btnRestore.Size = new Size(256, 31);
             btnRestore.Click += BtnRestore_Click;
 
             cardSolidMode.Controls.Add(lblSolidModeHeader);
@@ -2536,20 +2602,20 @@ try {
             lblSettingsHeader.Text = "守护与偏好";
             lblSettingsHeader.Font = new Font("Microsoft YaHei UI", 8.6f, FontStyle.Bold);
             lblSettingsHeader.ForeColor = Color.FromArgb(168, 169, 178);
-            lblSettingsHeader.Location = new Point(2, 260);
+            lblSettingsHeader.Location = new Point(2, 240);
             lblSettingsHeader.AutoSize = true;
             panelControl.Controls.Add(lblSettingsHeader);
 
             cardSettings = new M3Card();
-            cardSettings.Location = new Point(0, 282);
-            cardSettings.Size = new Size(560, 156);
+            cardSettings.Location = new Point(0, 260);
+            cardSettings.Size = new Size(560, 146);
 
             // 第 1 行：开机静默托盘守护
             lblAutoHealTitle = new Label();
             lblAutoHealTitle.Text = "开机托盘守护";
             lblAutoHealTitle.ForeColor = Color.FromArgb(245, 245, 247);
             lblAutoHealTitle.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
-            lblAutoHealTitle.Location = new Point(18, 9);
+            lblAutoHealTitle.Location = new Point(18, 7);
             lblAutoHealTitle.AutoSize = true;
             lblAutoHealTitle.Cursor = Cursors.Hand;
 
@@ -2557,16 +2623,16 @@ try {
             lblAutoHealDesc.Text = "静默常驻托盘，重启客户端自动挂回中文";
             lblAutoHealDesc.Font = new Font("Microsoft YaHei UI", 8f);
             lblAutoHealDesc.ForeColor = Color.FromArgb(156, 158, 168);
-            lblAutoHealDesc.Location = new Point(18, 28);
+            lblAutoHealDesc.Location = new Point(18, 25);
             lblAutoHealDesc.Size = new Size(466, 16);
 
             chkAutoHeal = new M3ToggleSwitch();
-            chkAutoHeal.Location = new Point(502, 15);
+            chkAutoHeal.Location = new Point(502, 13);
             chkAutoHeal.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { SetAutoHealRegistry(chkAutoHeal.Checked); if (trayItemAutostart != null) trayItemAutostart.Checked = chkAutoHeal.Checked; } catch {} };
             lblAutoHealTitle.Click += (s, e) => { chkAutoHeal.Checked = !chkAutoHeal.Checked; };
 
             Panel sep1 = new Panel();
-            sep1.Location = new Point(18, 52);
+            sep1.Location = new Point(18, 48);
             sep1.Size = new Size(524, 1);
             sep1.BackColor = Color.FromArgb(38, 38, 44);
 
@@ -2575,7 +2641,7 @@ try {
             lblLargeMemoryTitle.Text = "V8 8GB 大内存";
             lblLargeMemoryTitle.ForeColor = Color.FromArgb(245, 245, 247);
             lblLargeMemoryTitle.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
-            lblLargeMemoryTitle.Location = new Point(18, 61);
+            lblLargeMemoryTitle.Location = new Point(18, 56);
             lblLargeMemoryTitle.AutoSize = true;
             lblLargeMemoryTitle.Cursor = Cursors.Hand;
 
@@ -2583,17 +2649,17 @@ try {
             lblLargeMemoryDesc.Text = "拉满 8GB 堆内存上限，减少长会话崩溃";
             lblLargeMemoryDesc.Font = new Font("Microsoft YaHei UI", 8f);
             lblLargeMemoryDesc.ForeColor = Color.FromArgb(156, 158, 168);
-            lblLargeMemoryDesc.Location = new Point(18, 80);
+            lblLargeMemoryDesc.Location = new Point(18, 74);
             lblLargeMemoryDesc.Size = new Size(466, 16);
 
             chkLargeMemory = new M3ToggleSwitch();
-            chkLargeMemory.Location = new Point(502, 67);
+            chkLargeMemory.Location = new Point(502, 62);
             chkLargeMemory.Checked = true;
             chkLargeMemory.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { ApplyAllShortcutArgs(chkLargeMemory.Checked, chkHookShortcut != null && chkHookShortcut.Checked); } catch {} };
             lblLargeMemoryTitle.Click += (s, e) => { chkLargeMemory.Checked = !chkLargeMemory.Checked; };
 
             Panel sep2 = new Panel();
-            sep2.Location = new Point(18, 104);
+            sep2.Location = new Point(18, 97);
             sep2.Size = new Size(524, 1);
             sep2.BackColor = Color.FromArgb(38, 38, 44);
 
@@ -2602,7 +2668,7 @@ try {
             lblHookShortcutTitle.Text = "接管官方快捷方式";
             lblHookShortcutTitle.ForeColor = Color.FromArgb(245, 245, 247);
             lblHookShortcutTitle.Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold);
-            lblHookShortcutTitle.Location = new Point(18, 113);
+            lblHookShortcutTitle.Location = new Point(18, 105);
             lblHookShortcutTitle.AutoSize = true;
             lblHookShortcutTitle.Cursor = Cursors.Hand;
 
@@ -2610,11 +2676,11 @@ try {
             lblHookShortcutDesc.Text = "自动写入 23664 调试与大内存参数";
             lblHookShortcutDesc.Font = new Font("Microsoft YaHei UI", 8f);
             lblHookShortcutDesc.ForeColor = Color.FromArgb(156, 158, 168);
-            lblHookShortcutDesc.Location = new Point(18, 132);
+            lblHookShortcutDesc.Location = new Point(18, 123);
             lblHookShortcutDesc.Size = new Size(466, 16);
 
             chkHookShortcut = new M3ToggleSwitch();
-            chkHookShortcut.Location = new Point(502, 119);
+            chkHookShortcut.Location = new Point(502, 111);
             chkHookShortcut.Checked = true;
             chkHookShortcut.CheckedChanged += (s, e) => { if (isInitializing) return; SaveConfig(); try { ApplyAllShortcutArgs(chkLargeMemory.Checked, chkHookShortcut.Checked); } catch {} };
             lblHookShortcutTitle.Click += (s, e) => { chkHookShortcut.Checked = !chkHookShortcut.Checked; };
@@ -2632,29 +2698,59 @@ try {
             cardSettings.Controls.Add(chkHookShortcut);
             panelControl.Controls.Add(cardSettings);
 
-            // 缓存维护单行卡片
+            // 底部对称双卡片网格：原生侧边栏面板（左） + 缓存清理（右）
+            cardSidebarPlugin = new M3Card();
+            cardSidebarPlugin.Location = new Point(0, 416);
+            cardSidebarPlugin.Size = new Size(274, 94);
+
+            lblSidebarPluginHeader = new Label();
+            lblSidebarPluginHeader.Text = "原生侧边栏面板";
+            lblSidebarPluginHeader.Font = new Font("Microsoft YaHei UI", 9.2f, FontStyle.Bold);
+            lblSidebarPluginHeader.ForeColor = Color.FromArgb(245, 245, 247);
+            lblSidebarPluginHeader.Location = new Point(16, 11);
+            lblSidebarPluginHeader.AutoSize = true;
+
+            lblSidebarPluginStatus = new Label();
+            lblSidebarPluginStatus.Text = "未安装，一键接入原生侧边栏";
+            lblSidebarPluginStatus.Font = new Font("Microsoft YaHei UI", 7.9f);
+            lblSidebarPluginStatus.ForeColor = Color.FromArgb(156, 158, 168);
+            lblSidebarPluginStatus.Location = new Point(16, 31);
+            lblSidebarPluginStatus.Size = new Size(242, 18);
+
+            btnSidebarPlugin = new M3Button();
+            btnSidebarPlugin.Text = "安装侧边栏";
+            btnSidebarPlugin.IsPrimary = true;
+            btnSidebarPlugin.Location = new Point(16, 53);
+            btnSidebarPlugin.Size = new Size(242, 30);
+            btnSidebarPlugin.Click += BtnSidebarPlugin_Click;
+
+            cardSidebarPlugin.Controls.Add(lblSidebarPluginHeader);
+            cardSidebarPlugin.Controls.Add(lblSidebarPluginStatus);
+            cardSidebarPlugin.Controls.Add(btnSidebarPlugin);
+            panelControl.Controls.Add(cardSidebarPlugin);
+
             cardMaintenance = new M3Card();
-            cardMaintenance.Location = new Point(0, 450);
-            cardMaintenance.Size = new Size(560, 62);
+            cardMaintenance.Location = new Point(286, 416);
+            cardMaintenance.Size = new Size(274, 94);
 
             lblMaintHeader = new Label();
             lblMaintHeader.Text = "缓存清理";
             lblMaintHeader.Font = new Font("Microsoft YaHei UI", 9.2f, FontStyle.Bold);
             lblMaintHeader.ForeColor = Color.FromArgb(245, 245, 247);
-            lblMaintHeader.Location = new Point(18, 12);
+            lblMaintHeader.Location = new Point(16, 11);
             lblMaintHeader.AutoSize = true;
 
             lblCacheSize = new Label();
             lblCacheSize.Text = "正在计算缓存体积...";
-            lblCacheSize.Font = new Font("Microsoft YaHei UI", 8.2f);
+            lblCacheSize.Font = new Font("Microsoft YaHei UI", 7.9f);
             lblCacheSize.ForeColor = Color.FromArgb(156, 158, 168);
-            lblCacheSize.Location = new Point(18, 34);
-            lblCacheSize.AutoSize = true;
+            lblCacheSize.Location = new Point(16, 31);
+            lblCacheSize.Size = new Size(242, 18);
 
             btnCleanCache = new M3Button();
             btnCleanCache.Text = "清理缓存";
-            btnCleanCache.Location = new Point(436, 15);
-            btnCleanCache.Size = new Size(106, 32);
+            btnCleanCache.Location = new Point(16, 53);
+            btnCleanCache.Size = new Size(242, 30);
             btnCleanCache.Click += BtnCleanCache_Click;
 
             cardMaintenance.Controls.Add(lblMaintHeader);
@@ -3122,6 +3218,7 @@ try {
 
             if (tabIndex == 1)
             {
+                CustomDictService.ReloadUserCustomFile();
                 FilterDictionary();
             }
             else if (tabIndex == 2 && !hasLoadedChangelog)
@@ -3999,6 +4096,7 @@ try {
                     pillStatus.IsSafeMode = false;
                     pillStatus.BadgeText = "未安装";
                     pillStatus.Invalidate();
+                RefreshSidebarPluginCard();
                     return;
                 }
 
@@ -4083,6 +4181,7 @@ try {
                     SetLabelSafely(lblSafeModeDesc, "不改原版签名，自动同步本机官方词典并补全漏译");
                 }
                 pillStatus.Invalidate();
+                RefreshSidebarPluginCard();
 
                 ThreadPool.QueueUserWorkItem((state) =>
                 {
@@ -4193,6 +4292,66 @@ try {
                     if (i == maxRetry - 1) throw;
                     Thread.Sleep(delayMs);
                 }
+            }
+        }
+
+        private void RefreshSidebarPluginCard()
+        {
+            if (btnSidebarPlugin == null || lblSidebarPluginStatus == null) return;
+            try
+            {
+                string currentExe = Application.ExecutablePath;
+                if (!SidebarPluginInstaller.IsInstalled())
+                {
+                    SetLabelSafely(lblSidebarPluginStatus, "未安装，一键接入原生侧边栏", Color.FromArgb(156, 158, 168));
+                    btnSidebarPlugin.Text = "安装侧边栏";
+                    btnSidebarPlugin.IsPrimary = true;
+                    btnSidebarPlugin.IsDanger = false;
+                }
+                else if (SidebarPluginInstaller.NeedsPathUpdate(currentExe))
+                {
+                    SetLabelSafely(lblSidebarPluginStatus, "路径已变更，点击同步更新", Color.FromArgb(243, 201, 73));
+                    btnSidebarPlugin.Text = "更新路径";
+                    btnSidebarPlugin.IsPrimary = true;
+                    btnSidebarPlugin.IsDanger = false;
+                }
+                else
+                {
+                    SetLabelSafely(lblSidebarPluginStatus, "已接入 Antigravity 左侧栏", Color.FromArgb(168, 218, 181));
+                    btnSidebarPlugin.Text = "卸载面板";
+                    btnSidebarPlugin.IsPrimary = false;
+                    btnSidebarPlugin.IsDanger = true;
+                }
+                btnSidebarPlugin.Invalidate();
+            }
+            catch {}
+        }
+
+        private void BtnSidebarPlugin_Click(object sender, EventArgs e)
+        {
+            string currentExe = Application.ExecutablePath;
+            string msg;
+            bool ok;
+            if (!SidebarPluginInstaller.IsInstalled() || SidebarPluginInstaller.NeedsPathUpdate(currentExe))
+            {
+                ok = SidebarPluginInstaller.Install(currentExe, out msg);
+            }
+            else
+            {
+                DialogResult res = MessageBox.Show(
+                    "确定卸载 Antigravity 原生侧边栏「汉化管理中心」面板吗？\n\n(卸载后不会影响你的自定义词库与桌面小工具)",
+                    "确认卸载侧边栏面板",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+                if (res != DialogResult.Yes) return;
+                ok = SidebarPluginInstaller.Uninstall(out msg);
+            }
+            RefreshSidebarPluginCard();
+            if (lblTip != null)
+            {
+                lblTip.Text = msg;
+                lblTip.ForeColor = ok ? Color.FromArgb(168, 218, 181) : Color.FromArgb(243, 174, 174);
             }
         }
 
