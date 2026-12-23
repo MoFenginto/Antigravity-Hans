@@ -4,7 +4,7 @@ title Antigravity 汉化小工具 一键脱机编译脚本
 echo =======================================================
 echo   Antigravity 汉化管理小工具 原生脱机编译流水线
 echo   100% 原生零依赖 · 系统自带 csc.exe 极速编译
-echo   内嵌全量 2.27.0 深度补丁与出厂备份 · 单文件绿色交付
+echo   双栖模式：单文件桌面 GUI + 原生侧边栏 MCP App
 echo =======================================================
 echo.
 
@@ -43,8 +43,23 @@ if not exist "resources\app.asar.official_backup" (
     pause
     exit /b 1
 )
+if not exist "resources\mcp_app.html" (
+    echo [错误] 未找到 resources\mcp_app.html 侧边栏单文件界面！
+    pause
+    exit /b 1
+)
+if not exist "resources\plugin_logo.svg" (
+    echo [错误] 未找到 resources\plugin_logo.svg 侧边栏矢量图标！
+    pause
+    exit /b 1
+)
 if not exist "src\ToolWindow.cs" (
     echo [错误] 未找到 src\ToolWindow.cs 源码！
+    pause
+    exit /b 1
+)
+if not exist "src\McpServer.cs" (
+    echo [错误] 未找到 src\McpServer.cs MCP 服务端源码！
     pause
     exit /b 1
 )
@@ -52,7 +67,7 @@ if not exist "src\ToolWindow.cs" (
 echo [2/3] 正在调用 csc.exe 编译生成单文件可执行程序...
 if exist "Antigravity-Hans-Manager.exe" del /f /q "Antigravity-Hans-Manager.exe" >nul 2>&1
 
-"%CSC%" /target:winexe /platform:anycpu /optimize+ /codepage:65001 /utf8output /win32icon:resources\app.ico /resource:resources\app.asar.patched,core_patched_asar /resource:resources\app.asar.official_backup,core_official_backup /resource:resources\zh_engine_snippet.js,zh_engine_snippet_js /resource:resources\sponsor_qr.png,sponsor_qr_png /out:Antigravity-Hans-Manager.exe src\ToolWindow.cs
+"%CSC%" /target:winexe /platform:anycpu /optimize+ /codepage:65001 /utf8output /reference:System.Web.Extensions.dll /win32icon:resources\app.ico /resource:resources\app.asar.patched,core_patched_asar /resource:resources\app.asar.official_backup,core_official_backup /resource:resources\zh_engine_snippet.js,zh_engine_snippet_js /resource:resources\sponsor_qr.png,sponsor_qr_png /resource:resources\mcp_app.html,mcp_app_html /resource:resources\plugin_logo.svg,plugin_logo_svg /out:Antigravity-Hans-Manager.exe src\ToolWindow.cs src\McpServer.cs
 
 if errorlevel 1 (
     echo.
